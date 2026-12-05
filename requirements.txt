@@ -1,0 +1,44 @@
+# ==============================================================================
+# BharatCredit Backend & Deterministic Tools (Python 3.11 — Exact Top-Level Pins)
+# Core FastAPI Runtime, Tools A-E, mock_dpi.py, VoiceAdapter & Offline Fairness
+#
+# Schema Validation Runtime:
+#   - FastAPI request/response models use Pydantic v2 (`ConfigDict(extra="forbid")`).
+#   - Raw Lyzr Agent 1-4 JSON outputs are validated via `jsonschema` (`Draft202012Validator`)
+#     in `backend/schemas/agent_contracts.py` against `AGENTS.md` §4.4 schemas.
+#
+# Freeze Workflow (T4.1 — 12 Dec 2026):
+#   1. Run `pip freeze > requirements.lock` inside the clean Python 3.11 venv/container.
+#   2. Build Railway/Docker image with `--build-arg REQ_FILE=requirements.lock`.
+#
+# Security & Size Rule:
+#   Keep `notebooklm-mcp-server` and local Whisper/PyTorch OUT of this production file.
+# ==============================================================================
+
+# --- Web Framework, ASGI Server, Settings & Strict Schema Validation ---
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+pydantic==2.9.2
+pydantic-settings==2.6.0
+jsonschema==4.23.0
+python-dotenv==1.0.1
+python-multipart==0.0.17
+
+# --- Async HTTP Client (Lyzr SuperFlow/Cognis & Bhashini ULCA/Dhruva) ---
+httpx==0.27.2
+
+# --- Deterministic Underwriting Math, Policy Graph & Offline Fairness ---
+numpy==2.1.3
+networkx==3.4.2
+
+# --- Tool E: Indic Kannada KFS PDF (WeasyPrint) & CMA Excel Export ---
+weasyprint==63.0
+Jinja2==3.1.4
+openpyxl==3.1.5
+
+# --- Primary Statutory PDF Text Extraction (Phase 0 /citations Helper) ---
+pypdf==5.1.0
+
+# --- Testing & Contract Verification Suite ---
+pytest==8.3.3
+pytest-asyncio==0.24.0

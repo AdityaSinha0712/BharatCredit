@@ -1,0 +1,123 @@
+# ==============================================================================
+# NOTE: `.gitignore` protects Git commits; `.dockerignore` (root) protects
+#       Docker image layers. Maintain both files in sync.
+# ==============================================================================
+
+# ==============================================================================
+# 1. SECRETS, API KEYS & LOCAL MCP CONFIG/AUTH TOKENS (NEVER COMMIT)
+# ==============================================================================
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials.json
+token.json
+mcp_config.json
+mcp_secrets.json
+*notebooklm*auth*
+.notebooklm-mcp/
+
+# ==============================================================================
+# 2. STRICT FIELD-INTERVIEW PII & RAW BORROWER MEDIA PROTECTION
+#    (Problem 3.2 Q1-Q6 + Q7 Compliance: Only anonymized Markdown in wiki/)
+# ==============================================================================
+raw_field_interviews/
+field_raw/
+pii_local/
+unredacted/
+private_notes/
+backend/tmp_uploads/
+uploads/
+ephemeral_cache/
+
+# Raw voice recordings (curated synthetic demo clips in backend/assets/demo_audio/ are allowed)
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.aac
+*.opus
+*.mpeg
+neuralobsidian/raw/
+!backend/assets/demo_audio/*.mp3
+!backend/assets/demo_audio/*.wav
+
+# ==============================================================================
+# 3. PYTHON RUNTIME, VIRTUAL ENVS & TEST CACHES
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ==============================================================================
+# 4. EPHEMERAL RUNTIME OUTPUTS, LOCAL DATABASES & TEMP ARTIFACTS
+# ==============================================================================
+backend/tmp/
+tmp/
+output/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+npm-debug.log*
+yarn-error.log*
+node_modules/
+
+# Prevent committing locally generated test PDFs/Excels outside curated fixtures
+verify_kannada_test.pdf
+test_output*.pdf
+test_output*.xlsx
+
+# ==============================================================================
+# 5. OBSIDIAN VIEWER STATE (KEEP /wiki CONTENT CLEAN IN GIT)
+# ==============================================================================
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+wiki/.obsidian/workspace.json
+wiki/.obsidian/workspace-mobile.json
+wiki/.obsidian/cache
+wiki/.trash/
+**/workspace.json
+**/workspace-mobile.json
+
+# ==============================================================================
+# 6. LARGE SUBMISSION VIDEO EXPORTS (HOST EXTERNALLY / UPLOAD TO HACKCULTURE)
+# ==============================================================================
+submission/*.mp4
+submission/*.mov
+submission/*.mkv
+
+# ==============================================================================
+# 7. OS & IDE LOCAL CONFIGURATION
+# ==============================================================================
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.agent/
+neuralobsidian/
+*.swp
+*.swo
+*~
