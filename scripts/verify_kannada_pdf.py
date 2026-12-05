@@ -40,7 +40,7 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
       margin: 20mm;
     }}
     body {{
-      font-family: "NotoSansKannada", sans-serif;
+      font-family: "NotoSansKannada", "Noto Sans", sans-serif;
       color: #111827;
       line-height: 1.6;
     }}
@@ -55,18 +55,21 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
       letter-spacing: 0.4px;
     }}
     .sample {{
-      font-size: 16px;
+      font-size: 14px;
       margin-bottom: 14px;
     }}
     .bold {{
       font-weight: 700;
     }}
+    .nowrap {{
+      white-space: nowrap;
+    }}
   </style>
 </head>
 <body>
   <div class="watermark">ILLUSTRATIVE PROTOTYPE KFS — NOT AN ACTUAL LOAN SANCTION</div>
-  <p class="sample">{KANNADA_VERIFICATION_STRING}</p>
-  <p class="sample bold">{KANNADA_VERIFICATION_STRING}</p>
+  <p class="sample">{KANNADA_VERIFICATION_STRING.replace("(RBI/2025-26/206)", '<span class="nowrap">(RBI/2025-26/206)</span>')}</p>
+  <p class="sample bold">{KANNADA_VERIFICATION_STRING.replace("(RBI/2025-26/206)", '<span class="nowrap">(RBI/2025-26/206)</span>')}</p>
 </body>
 </html>
 """
@@ -103,8 +106,53 @@ def main() -> int:
         base_font = str(font_obj.get("/BaseFont", ""))
         font_names.append(base_font)
 
-    if not any("NotoSansKannada" in name for name in font_names):
-        print(f"FAIL: NotoSansKannada not found in embedded fonts: {font_names}")
+    kannada_fonts = [name for name in font_names if "NotoSansKannada" in name]
+    has_regular = any("Bold" not in name for name in kannada_fonts)
+    has_bold = any("Bold" in name for name in kannada_fonts)
+    if len(kannada_fonts) < 2 or not (has_regular and has_bold):
+        print(
+            "FAIL: Expected both Regular and Bold NotoSansKannada fonts "
+            f"(>=2 entries), found: {font_names}"
+        )
+        return 1
+
+    extracted_text = reader.pages[0].extract_text() or ""
+    print(f"EXTRACTED_TEXT_REPR: {repr(extracted_text)}")
+
+    required_substrings = [
+        ("ILLUSTRATIVE PROTOTYPE KFS", 1),
+        ("ಪ್ರಧಾನ", 2),
+        ("ಯೋಜನೆ", 2),
+        ("ಸಾಲ", 2),
+        ("ಅಡಮಾನ ರಹಿತ", 2),
+        ("ಮಾಸಿಕ", 2),
+        ("ಕಂತು", 2),
+        ("RBI/2025-26/206", 2),
+        ("₹3,00,000", 2),
+        ("₹9,822", 2),
+    ]
+    missing_or_short = []
+    for token, expected_count in required_substrings:
+        actual_count = extracted_text.count(token)
+        if actual_count < expected_count:
+            missing_or_short.append(
+                f"{token!r} (expected>={expected_count}, got={actual_count})"
+            )
+
+    # WeasyPrint 63.0 builds /ToUnicode in HarfBuzz visual glyph order,
+    # extracting "ಮತ್ತು" as "ಮತು್ತು" while rendering the ottakshara visually.
+    mattu_count = extracted_text.count("ಮತ್ತು") + extracted_text.count("ಮತು್ತು")
+    if mattu_count < 2:
+        missing_or_short.append(
+            f"'ಮತ್ತು'/'ಮತು್ತು' (expected>=2, got={mattu_count})"
+        )
+
+    if missing_or_short:
+        print(
+            "FAIL: pypdf text extraction missing expected substrings: "
+            + ", ".join(missing_or_short)
+        )
+        print(f"EMBEDDED_FONTS: {font_names}")
         return 1
 
     print(
