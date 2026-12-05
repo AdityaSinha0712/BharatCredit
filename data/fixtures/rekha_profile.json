@@ -1,0 +1,191 @@
+{
+  "case_id": "REKHA_CASE_01",
+  "owner_id": "OWNER_REKHA_SYNTHETIC",
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "rebit_fixture_path": "data/fixtures/rekha_rebit_deposit.json",
+  "business_profile": {
+    "name": "Rekha Tailoring Unit (ILLUSTRATIVE SYNTHETIC)",
+    "district": "Bengaluru Rural",
+    "machine_count": 2,
+    "existing_unit": true,
+    "udyam_registered": true,
+    "active_gold_loan_overdue_inr": 1800.0
+  },
+  "cognis_scenario_4": {
+    "case_stage": "S6_COACHING",
+    "informal_debt_detected": false,
+    "target_loan_inr": 240000.0,
+    "pending_milestones": [
+      "Clear Rs 1,800 gold-loan overdue (RBI/2024-25/60 fortnightly CIC update in 12-27 days)",
+      "Right-size composite PMMY Kishore request from Rs 3.0L to Rs 2.4L",
+      "Route +Rs 18,000/month of cash stitching collections onto UPI QR"
+    ]
+  },
+  "seasonal_indices": [
+    0.95,
+    0.96,
+    0.94,
+    0.98,
+    1.04,
+    0.93,
+    0.92,
+    0.95,
+    1.02,
+    1.12,
+    1.15,
+    1.04
+  ],
+  "monthly_cloth_spend": [
+    38000.0,
+    38000.0,
+    38000.0,
+    38000.0,
+    38200.0,
+    38000.0,
+    38000.0,
+    38000.0,
+    38000.0,
+    39000.0,
+    39000.0,
+    39000.0
+  ],
+  "opex_annual": 895426.0,
+  "informal_debt_interest_annual": 0.0,
+  "owner_household_draw_annual": 97000.0,
+  "tax_annual": 0.0,
+  "annual_interest_rate": 0.11,
+  "tenure_months": 36,
+  "milestones": {
+    "T0": {
+      "loan_amount_inr": 300000.0,
+      "lambda_trust": 0.64,
+      "upi_qr_shifted_months": [],
+      "upi_qr_delta_per_month": 0.0,
+      "monthly_ledger_cash": [
+        79687.5,
+        78125.0,
+        79687.5,
+        78125.0,
+        77343.75,
+        79687.5,
+        78125.0,
+        78125.0,
+        76562.5,
+        77343.75,
+        75781.25,
+        78906.25
+      ],
+      "non_tool_c_features": {
+        "x1_seasonality_adj_cv": 0.3,
+        "x2_active_days_ratio": 0.48,
+        "x4_median_amb_emi_ratio": 0.85,
+        "x5_inward_bounces_12m": 0,
+        "x6_business_personal_sep": 0.54,
+        "x7_upi_entropy": 0.5,
+        "x8_repeat_customer_ratio": 0.31,
+        "x10_utility_regularity": 0.8,
+        "x12_bureau_or_ntc_subscore": 0.2
+      },
+      "actions": [
+        "Initial Rs 3.0L composite loan application with active Rs 1,800 gold-loan overdue"
+      ],
+      "expected": {
+        "emi": 9821.62,
+        "core_cfads": 155574.0,
+        "core_dscr": 1.32,
+        "dscr_pass": false,
+        "bcri": 46.01,
+        "delta_vs_t0": 0.0,
+        "tier": "TIER_3_COACHING"
+      }
+    },
+    "T+3M": {
+      "loan_amount_inr": 240000.0,
+      "lambda_trust": 0.7,
+      "upi_qr_shifted_months": [9, 10, 11],
+      "upi_qr_delta_per_month": 18000.0,
+      "monthly_ledger_cash": [
+        79687.5,
+        78125.0,
+        79687.5,
+        78125.0,
+        77343.75,
+        79687.5,
+        78125.0,
+        78125.0,
+        76562.5,
+        59343.75,
+        57781.25,
+        60906.25
+      ],
+      "non_tool_c_features": {
+        "x1_seasonality_adj_cv": 0.26,
+        "x2_active_days_ratio": 0.55,
+        "x4_median_amb_emi_ratio": 1.18,
+        "x5_inward_bounces_12m": 0,
+        "x6_business_personal_sep": 0.64,
+        "x7_upi_entropy": 0.59,
+        "x8_repeat_customer_ratio": 0.38,
+        "x10_utility_regularity": 0.86,
+        "x12_bureau_or_ntc_subscore": 0.45
+      },
+      "actions": [
+        "Right-size composite loan request from Rs 3.0L to Rs 2.4L",
+        "Clear Rs 1,800 gold-loan overdue (RBI/2024-25/60 fortnightly update; x12 capped at 0.45)",
+        "Route +Rs 18,000/mo cash stitching collections onto UPI QR"
+      ],
+      "expected": {
+        "emi": 7857.29,
+        "core_cfads": 155574.0,
+        "core_dscr": 1.65,
+        "dscr_pass": true,
+        "bcri": 60.68,
+        "delta_vs_t0": 14.67,
+        "tier": "TIER_2_MANUAL_REVIEW"
+      }
+    },
+    "T+6M": {
+      "loan_amount_inr": 240000.0,
+      "lambda_trust": 0.77,
+      "upi_qr_shifted_months": [6, 7, 8, 9, 10, 11],
+      "upi_qr_delta_per_month": 18000.0,
+      "monthly_ledger_cash": [
+        79687.5,
+        78125.0,
+        79687.5,
+        78125.0,
+        77343.75,
+        79687.5,
+        60125.0,
+        60125.0,
+        58562.5,
+        59343.75,
+        57781.25,
+        60906.25
+      ],
+      "non_tool_c_features": {
+        "x1_seasonality_adj_cv": 0.21,
+        "x2_active_days_ratio": 0.65,
+        "x4_median_amb_emi_ratio": 1.4,
+        "x5_inward_bounces_12m": 0,
+        "x6_business_personal_sep": 0.73,
+        "x7_upi_entropy": 0.67,
+        "x8_repeat_customer_ratio": 0.45,
+        "x10_utility_regularity": 0.91,
+        "x12_bureau_or_ntc_subscore": 0.65
+      },
+      "actions": [
+        "Sustain +Rs 18,000/mo UPI QR routing for 6 months (x12 conservatively capped at 0.65 due to 36m DPD history)"
+      ],
+      "expected": {
+        "emi": 7857.29,
+        "core_cfads": 155574.0,
+        "core_dscr": 1.65,
+        "dscr_pass": true,
+        "bcri": 69.66,
+        "delta_vs_t0": 23.65,
+        "tier": "TIER_1_BANK_READY"
+      }
+    }
+  }
+}
