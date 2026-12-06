@@ -1,0 +1,29 @@
+{
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "clips": {
+    "turn_01_intake_kn": {
+      "clip_id": "turn_01_intake_kn",
+      "filename": "turn_01_intake_kn.wav",
+      "speaker": "AGENT_2_KANNADA_INTAKE",
+      "kannada_transcript": "ನಮಸ್ಕಾರ ರೇಖಾ ಅವರೇ, ನಿಮ್ಮ ₹1,800 ಚಿನ್ನದ ಸಾಲ ಬಾಕಿ ಪಾವತಿ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು ₹18,000 ಯುಪಿಐ ಕ್ಯೂಆರ್ ಬಳಕೆ ಪ್ರಗತಿ ಹೇಗಿದೆ?",
+      "english_translation": "Hello Rekha, how is your progress on clearing the Rs 1,800 gold-loan overdue and routing Rs 18,000 per month onto UPI QR?",
+      "scenario_tag": "SCENARIO_4"
+    },
+    "turn_02_retake_kn": {
+      "clip_id": "turn_02_retake_kn",
+      "filename": "turn_02_retake_kn.wav",
+      "speaker": "AGENT_3_DOCUMENT_COACH",
+      "kannada_transcript": "ದಯವಿಟ್ಟು ನಾಪ್ ಪುಸ್ತಕದ ದಿನಾಂಕ ಕಾಲಮ್ ಕಾಣುವಂತೆ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ ಮತ್ತು ಸರಿಯಾದ 15-ಅಕ್ಷರಗಳ GSTIN ಇರುವ ಕೊಟೇಶನ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "english_translation": "Please retake a clear photo showing the naap ledger date column and upload a vendor quotation with a valid 15-character GSTIN.",
+      "scenario_tag": "SCENARIO_1"
+    },
+    "turn_03_kfs_readout_kn": {
+      "clip_id": "turn_03_kfs_readout_kn",
+      "filename": "turn_03_kfs_readout_kn.wav",
+      "speaker": "AGENT_4_KFS_ADVISOR",
+      "kannada_transcript": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಮುದ್ರಾ ಯೋಜನೆ - ಕಿಶೋರ್ ಸಾಲ ₹3,00,000, ವಾರ್ಷಿಕ ಬಡ್ಡಿದರ 11.0%, ಅಡಮಾನ ರಹಿತ ಹಕ್ಕು (RBI/2025-26/206), ಮತ್ತು ಮಾಸಿಕ ಕಂತು ₹9,822.",
+      "english_translation": "PMMY Kishore composite loan Rs 3,00,000 at 11.0% indicative APR, zero-collateral right under RBI/2025-26/206, and monthly EMI Rs 9,822.",
+      "scenario_tag": "SCENARIO_3"
+    }
+  }
+}

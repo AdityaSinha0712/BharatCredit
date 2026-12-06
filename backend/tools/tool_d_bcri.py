@@ -1,6 +1,7 @@
 """Deterministic Tool D: 12-Feature BCRI Scorecard & Counterfactual Engine."""
 
 from typing import Literal
+from fastapi import APIRouter, Depends
 import numpy as np
 
 from backend.schemas.bcri import (
@@ -12,6 +13,8 @@ from backend.schemas.bcri import (
     CounterfactualOutput,
 )
 from backend.schemas.cashflow import CashflowInput
+from backend.state_store import StateStore
+from backend.tools.tool_a_consent import discard_if_revoked, get_state_store
 from backend.tools.tool_c_cashflow import evaluate_cashflow
 
 BCRI_DISCLAIMER = (
@@ -198,3 +201,15 @@ def evaluate_counterfactual_milestones(
         pending_milestones=pending_milestones,
         disclaimer=BCRI_DISCLAIMER,
     )
+
+
+router = APIRouter(prefix="/api/v1/tools/d", tags=["tool-d"])
+
+
+@router.post("/bcri", response_model=BCRIOutput)
+def bcri_endpoint(
+    payload: BCRIInput,
+    store: StateStore = Depends(get_state_store),
+) -> BCRIOutput:
+    discard_if_revoked(case_id=payload.case_id, session_id=None, store=store)
+    return evaluate_bcri(payload)

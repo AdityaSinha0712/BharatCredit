@@ -2,6 +2,7 @@
 
 import calendar
 from datetime import date, datetime, timedelta
+from fastapi import APIRouter, Depends
 import numpy as np
 
 from backend.schemas.cashflow import (
@@ -12,6 +13,8 @@ from backend.schemas.cashflow import (
     MonthlyReconciliation,
 )
 from backend.schemas.rebit_deposit import ReBITTransaction
+from backend.state_store import StateStore
+from backend.tools.tool_a_consent import discard_if_revoked, get_state_store
 
 SELF_TRANSFER_MARKERS = (
     "SELF-TRF",
@@ -305,3 +308,15 @@ def evaluate_cashflow(payload: CashflowInput) -> CashflowOutput:
             citation="RBI/2025-26/36 Para 9",
         ),
     )
+
+
+router = APIRouter(prefix="/api/v1/tools/c", tags=["tool-c"])
+
+
+@router.post("/cashflow", response_model=CashflowOutput)
+def cashflow_endpoint(
+    payload: CashflowInput,
+    store: StateStore = Depends(get_state_store),
+) -> CashflowOutput:
+    discard_if_revoked(case_id=payload.case_id, session_id=None, store=store)
+    return evaluate_cashflow(payload)
