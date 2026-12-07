@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8" />
+  <title>BharatCredit Kannada KFS — {{ kfs.case_id }}</title>
+  <style>
+    @font-face {
+      font-family: "NotoSansKannada";
+      src: url("{{ regular_font_uri }}") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "NotoSansKannada";
+      src: url("{{ bold_font_uri }}") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+    body {
+      font-family: "NotoSansKannada", "Noto Sans", sans-serif;
+      color: #0f172a;
+      font-size: 10.5px;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .watermark-banner {
+      border: 1.5px solid #b45309;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #0f766e;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+    .sub-title {
+      font-size: 9.5px;
+      color: #334155;
+    }
+    .badge {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 3px 7px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .kannada-summary-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #134e4a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 9px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      width: 34%;
+      color: #1e293b;
+    }
+    .kn-label {
+      font-weight: 700;
+      display: block;
+    }
+    .en-sub {
+      font-size: 9px;
+      color: #475569;
+      display: block;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
+    .grievance-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 9.5px;
+    }
+    .disclaimer-footer {
+      border-top: 1px solid #94a3b8;
+      padding-top: 6px;
+      font-size: 9px;
+      color: #475569;
+    }
+    .status-pass {
+      color: #166534;
+      font-weight: 700;
+    }
+    .status-fail {
+      color: #991b1b;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark-banner">{{ kfs.prototype_watermark }}</div>
+
+  <div class="header-row">
+    <div>
+      <div class="brand-title">ಭಾರತ್‌ಕ್ರೆಡಿಟ್ — ಪ್ರಮುಖ ಮಾಹಿತಿ ಪತ್ರ (RBI Key Fact Statement)</div>
+      <div class="sub-title">Case ID: <span class="nowrap">{{ kfs.case_id }}</span> | Regulated Entity: {{ kfs.lender_name }} | Generated: <span class="nowrap">{{ kfs.generated_at_ist }}</span></div>
+    </div>
+    <div class="badge">{{ kfs.provenance_badge }}</div>
+  </div>
+
+  <div class="kannada-summary-box">
+    {{ kfs.scheme_name }} <span class="nowrap">{{ loan_amount_fmt }}</span>, ಅಡಮಾನ ರಹಿತ ಹಕ್ಕು (<span class="nowrap">{{ kfs.zero_collateral_citation }}</span>), ಮತ್ತು ಮಾಸಿಕ ಕಂತು (EMI) <span class="nowrap">{{ emi_kfs_fmt }}</span>.
+  </div>
+
+  <table>
+    <tr>
+      <th>
+        <span class="kn-label">ಸಾಲಗಾರರು ಮತ್ತು ಜಿಲ್ಲೆ</span>
+        <span class="en-sub">Borrower &amp; District</span>
+      </th>
+      <td>{{ kfs.borrower_name }} — {{ kfs.district }}</td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಒಟ್ಟು ಸಾಲದ ಮೊತ್ತ ಮತ್ತು ವಿಭಾಗ</span>
+        <span class="en-sub">Total Loan Quantum &amp; Split</span>
+      </th>
+      <td>
+        <span class="nowrap"><strong>{{ loan_amount_fmt }}</strong></span>
+        (ಯಂತ್ರೋಪಕರಣ ಅವಧಿ ಸಾಲ / Term Loan: <span class="nowrap">{{ term_loan_fmt }}</span> + ದುಡಿಯುವ ಬಂಡವಾಳ / Working Capital: <span class="nowrap">{{ working_capital_fmt }}</span>)
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಸೂಚಕ ವಾರ್ಷಿಕ ಬಡ್ಡಿದರ (APR) ಮತ್ತು ಅವಧಿ</span>
+        <span class="en-sub">Indicative PSB APR &amp; Tenure</span>
+      </th>
+      <td>
+        ವಾರ್ಷಿಕ <span class="nowrap"><strong>{{ "%.1f"|format(kfs.indicative_apr_pct) }}%</strong></span> |
+        <span class="nowrap">{{ kfs.tenure_months }}</span> ತಿಂಗಳುಗಳು ({{ kfs.tenure_months }} months amortizing)
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಮಾಸಿಕ ಕಂತು (EMI) ಮತ್ತು ವಾರ್ಷಿಕ ಪಾವತಿ</span>
+        <span class="en-sub">Monthly EMI, Annual Debt Service &amp; Core DSCR</span>
+      </th>
+      <td>
+        <strong>KFS EMI: <span class="nowrap">{{ emi_kfs_fmt }}</span></strong> (ನಿಖರ / Exact: <span class="nowrap">{{ emi_exact_fmt }}</span>) |
+        ವಾರ್ಷಿಕ ಸಾಲ ಪಾವತಿ / Annual Debt Service: <span class="nowrap">{{ annual_debt_service_fmt }}</span> |
+        Core DSCR: <span class="nowrap {% if kfs.dscr_pass %}status-pass{% else %}status-fail{% endif %}">{{ "%.2f"|format(kfs.core_dscr) }}x ({% if kfs.dscr_pass %}PASS >= 1.40x{% else %}COACHING < 1.40x{% endif %})</span>
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಅಡಮಾನ ರಹಿತ ಹಕ್ಕು (Zero Collateral)</span>
+        <span class="en-sub">Mandatory RBI MSE Collateral Mandate</span>
+      </th>
+      <td>
+        ₹20,00,000 ವರೆಗಿನ ಸೂಕ್ಷ್ಮ ಮತ್ತು ಸಣ್ಣ ಉದ್ಯಮ ಸಾಲಗಳಿಗೆ ಯಾವುದೇ ಆಸ್ತಿ ಅಡಮಾನ ಕಡ್ಡಾಯವಲ್ಲ
+        (Zero collateral up to Rs 20 lakh MSE limit — <span class="nowrap"><strong>{{ kfs.zero_collateral_citation }}</strong></span>).
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ನೇರ ಬಳಕೆ ನಿಯಂತ್ರಣ (End-Use Lock)</span>
+        <span class="en-sub">Direct Vendor NEFT &amp; Refinance Lock</span>
+      </th>
+      <td>
+        ಯಂತ್ರೋಪಕರಣ ಮೊತ್ತ <span class="nowrap">{{ term_loan_fmt }}</span> ನೇರವಾಗಿ GSTIN ಪರಿಶೀಲಿತ ಪೂರೈಕೆದಾರರಿಗೆ NEFT ಮೂಲಕ ಮಾತ್ರ ಪಾವತಿಸಲಾಗುತ್ತದೆ (<span class="nowrap">{{ kfs.end_use_disbursement_mode }}</span>). ಅನೌಪಚಾರಿಕ ಕೈಸಾಲ ಮರುಪಾವತಿಗೆ ಅನುಮತಿ ಇಲ್ಲ (<span class="nowrap"><strong>{{ kfs.end_use_citation }}</strong></span>).
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಸಾಲಗಾರರ ಶುಲ್ಕ (Borrower Fees)</span>
+        <span class="en-sub">RBI Digital Lending Fee Rule</span>
+      </th>
+      <td>
+        <span class="nowrap"><strong>{{ borrower_fee_fmt }}</strong></span> — ಸಾಲಗಾರರಿಂದ ಯಾವುದೇ ವೇದಿಕೆ ಅಥವಾ ಸಂಸ್ಕರಣಾ ಶುಲ್ಕವಿಲ್ಲ (Zero borrower fees; LSP paid strictly by Regulated Entity — <span class="nowrap"><strong>{{ kfs.borrower_fee_citation }}</strong></span>).
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ದಂಡ-ರಹಿತ ನಿರ್ಗಮನ ಅವಧಿ (Cooling-Off)</span>
+        <span class="en-sub">Penalty-Free Look-Up Window</span>
+      </th>
+      <td>
+        ಸಾಲ ವಿತರಣೆಯಾದ <span class="nowrap"><strong>{{ kfs.cooling_off_days }}</strong></span> ದಿನಗಳೊಳಗೆ (ಕನಿಷ್ಠ <span class="nowrap">&gt;= 1</span> ದಿನ) ದಂಡವಿಲ್ಲದೆ ಸಾಲ ರದ್ದುಗೊಳಿಸುವ ಹಕ್ಕು (Penalty-free exit on principal + proportionate APR — <span class="nowrap"><strong>{{ kfs.cooling_off_citation }}</strong></span>).
+      </td>
+    </tr>
+    <tr>
+      <th>
+        <span class="kn-label">ಖಾತರಿ ಯೋಜನೆ ಸಾರಾಂಶ</span>
+        <span class="en-sub">Guarantee Election Summary</span>
+      </th>
+      <td>{{ kfs.guarantee_summary }}</td>
+    </tr>
+  </table>
+
+  <div class="grievance-box">
+    <strong>ನೋಡಲ್ ಕುಂದುಕೊರತೆ ಅಧಿಕಾರಿ / Nodal Grievance Redressal Officer:</strong>
+    {{ kfs.nodal_grievance_officer.officer_name }} ({{ kfs.nodal_grievance_officer.designation }}) |
+    Email: <span class="nowrap">{{ kfs.nodal_grievance_officer.email }}</span> |
+    Tel: <span class="nowrap">{{ kfs.nodal_grievance_officer.phone }}</span> |
+    Portal: <span class="nowrap">{{ kfs.nodal_grievance_officer.portal_url }}</span>
+  </div>
+
+  <div class="disclaimer-footer">
+    <strong>Prototype Notice:</strong> {{ kfs.non_sanction_disclaimer }}
+  </div>
+</body>
+</html>
