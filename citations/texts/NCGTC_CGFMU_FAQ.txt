@@ -1,0 +1,65 @@
+=== [PAGE 1] ===
+8. If I have an outstanding loan under Mudra Loan scheme, am I eligible to apply 
+for another guarantee with a diƯerent FI? 
+ 
+ Yes, as long as you meet the eligibility criteria and you have not fully utilized the total 
+exposure limit eligible to be covered under CGFMU. You may also take loan under 
+ECLGS, as per eligibility. Please note that the total outstanding loan at any point of 
+time (except with support under ECLGS) should not exceed the maximum eligible limit 
+under the Scheme. 
+ 
+16. What is the extent of Credit Guarantee Cover (Example on claim eligibility 
+given in Table below)  
+For Micro loans sanctioned up to March 31, 2020       
+ First Loss to the extent of 5% of the crystallized portfolio of the MLI will be borne 
+by the MLI and therefore, will be excluded for the claim. Out of the balance portion, the 
+‘extent of guarantee’ will be to a maximum extent of 50% of ‘Amount in Default’ , subject 
+to maximum cap of 15% of the crystallized portfolio.  
+For Micro Loans sanctioned during FY 2020-21 and after     
+ First loss to the extent of 3% of the amount in default will be borne by the MLI and 
+therefore, will be excluded for the claim. Out of the balance portion, the “extent of 
+guarantee‟ will be to 75% of “Amount in Default‟, subject to maximum pay out cap of 
+15% of the crystallized portfolio.  
+For Guaranteed Portfolio on Loans extended to SHGs      
+ Extent of guarantee will be 75% of amount in default. No ﬁrst Loss. The maximum 
+pay out cap of 15% stipulated for micro loans shall not be applicable on SHG portfolio. 
+ 
+ 
+ 
+NCGTC Official CGFMU FAQ (18 Feb 2025 — Q8, Q16, Q34, Q42 
+Q42)
+
+=== [PAGE 2] ===
+Example 1: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Example 2:
+
+=== [PAGE 3] ===
+34. Whether registration under MSMED Act is necessary for micro loans covered 
+under CGFMU?  
+No. 
+ 
+42. The Scheme does not permit obtention of insurance / Guarantee cover in 
+which risks are additionally covered by Government or by any general insurer or 
+any other person or association of persons carrying on the business of insurance, 
+guarantee or indemnity to the extent they are so covered. However, the Borrower 
+has taken life / health insurance which is not a credit risk cover. Will this 
+disqualify the loan from Guarantee cover under CGFMU?  
+In this case, it is clariﬁed that the insurance obtained is not a credit/default risk 
+insurance in the normal course, but insurance against death/permanent 
+disability/critical illness/hospitalization, in which case the borrower and his family 
+gets relief and the lender would be restricted to recover only balance loan, part of 
+which shall be recovered under CGFMU cover. The default amount shall be reduced by 
+the claim received from insurance company for working out the eligible claim payout.
