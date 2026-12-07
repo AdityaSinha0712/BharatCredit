@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.3.0",
+  "graph_name": "BharatCredit_Temporal_Policy_Graph",
+  "nodes": [
+    {
+      "id": "CGFMU_PRE_NOV2026",
+      "node_type": "SchemeVersion",
+      "name": "Credit Guarantee Fund for Micro Units (Pre-11 Nov 2026 Regime)",
+      "effective_from": "2025-02-18",
+      "superseded_on": "2026-11-11",
+      "valid_until": "2026-11-10",
+      "fee_pct": 1.0,
+      "cover_pct": 72.75,
+      "dual_coverage_basis": false,
+      "udyam_required": false,
+      "circular_id": "NCGTC_CGFMU_FAQ",
+      "secondary_circular_ids": [
+        "PIB_PRID_2334976"
+      ],
+      "verbatim_excerpts": [
+        "First loss to the extent of 3% of the amount in default will be borne by the MLI and therefore, will be excluded for the claim. Out of the balance portion, the “extent of guarantee‟ will be to 75% of “Amount in Default‟, subject to maximum pay out cap of 15% of the crystallized portfolio.",
+        "34. Whether registration under MSMED Act is necessary for micro loans covered under CGFMU? No.",
+        "42. The Scheme does not permit obtention of insurance / Guarantee cover in which risks are additionally covered by Government or by any general insurer or any other person or association of persons carrying on the business of insurance, guarantee or indemnity to the extent they are so covered."
+      ]
+    },
+    {
+      "id": "CGFMU_POST_NOV2026",
+      "node_type": "SchemeVersion",
+      "name": "Credit Guarantee Fund for Micro Units (Post-11 Nov 2026 Cabinet Extension)",
+      "effective_from": "2026-11-11",
+      "superseded_on": null,
+      "valid_until": "2031-03-31",
+      "fee_pct": 0.75,
+      "cover_pct": 72.75,
+      "dual_coverage_basis": true,
+      "udyam_required": false,
+      "circular_id": "PIB_PRID_2334976",
+      "secondary_circular_ids": [
+        "NCGTC_CGFMU_FAQ"
+      ],
+      "verbatim_excerpts": [
+        "approved the continuation of Credit Guarantee Fund for Micro Units (CGFMU) for a period of five years upto 31.03.2031.",
+        "Loans extended to eligible micro enterprises under Pradhan Mantri Mudra Yojana (PMMY) upto Rs.20 lakh;",
+        "Guarantee coverage: Linked to the disbursement amount in case of working capital limits and outstanding amount for term loan accounts to reflect the actual risk exposure of LIs.",
+        "Guarantee Fee: Decrease in guarantee fee from @1% p.a. to @ 0.75% p.a."
+      ]
+    },
+    {
+      "id": "CGTMSE_CGS1_WOMEN_90",
+      "node_type": "SchemeVersion",
+      "name": "CGTMSE Revamped CGS-I (90% Women Entrepreneur Coverage)",
+      "effective_from": "2025-04-01",
+      "superseded_on": null,
+      "valid_until": null,
+      "fee_pct": 0.333,
+      "cover_pct": 90.0,
+      "dual_coverage_basis": false,
+      "udyam_required": true,
+      "circular_id": "CGTMSE_CGS1_CLAUSE_III",
+      "secondary_circular_ids": [
+        "CGTMSE_FEE_2025"
+      ],
+      "verbatim_excerpts": [
+        "enhance the extent of guarantee coverage for credit facilities extended to Women Entrepreneurs to 90%.",
+        "0 - 10 lakh 0.37",
+        "Women-owned enterprises are eligible for 90% guarantee coverage and a 10% concession in the annual guarantee fee",
+        "Obtention of Udyam Registration Number is mandatory for obtaining Guarantee Cover.",
+        "(iii) Any Credit facility shall not be eligible to be covered under the Scheme if the said credit facility has been covered for guarantee through NCGTC Ltd."
+      ]
+    },
+    {
+      "id": "PMMY_KISHORE",
+      "node_type": "SchemeVersion",
+      "name": "Pradhan Mantri Mudra Yojana (Kishore Rs 50,001 to Rs 5,00,000)",
+      "effective_from": "2025-02-18",
+      "superseded_on": null,
+      "valid_until": null,
+      "min_loan_inr": 50001,
+      "max_loan_inr": 500000,
+      "fee_pct": null,
+      "cover_pct": null,
+      "dual_coverage_basis": null,
+      "udyam_required": false,
+      "circular_id": "NCGTC_CGFMU_FAQ",
+      "secondary_circular_ids": [
+        "PIB_PRID_2334976"
+      ],
+      "verbatim_excerpts": [
+        "8. If I have an outstanding loan under Mudra Loan scheme, am I eligible to apply for another guarantee with a",
+        "not fully utilized the total exposure limit eligible to be covered under CGFMU."
+      ]
+    },
+    {
+      "id": "RBI_COLLATERAL_FREE_20L",
+      "node_type": "SchemeVersion",
+      "name": "RBI Mandatory Collateral-Free MSE Loan Directive (Up to Rs 20 Lakh)",
+      "effective_from": "2026-04-01",
+      "superseded_on": null,
+      "valid_until": null,
+      "max_loan_inr": 2000000,
+      "fee_pct": null,
+      "cover_pct": null,
+      "dual_coverage_basis": null,
+      "udyam_required": false,
+      "circular_id": "RBI_2025_26_206",
+      "secondary_circular_ids": [],
+      "verbatim_excerpts": [
+        "(a) Banks are mandated not to accept collateral security in the case of loans up to ₹20 lakh extended to units in the MSE sector.",
+        "Timeline for credit decisions for loans up to ₹25 lakh to units in the MSE borrowers shall not be more than 14 working days.",
+        "4. The above amendment shall come into force for all loans to MSE borrowers sanctioned or renewed on or after April 01, 2026."
+      ]
+    },
+    {
+      "id": "STAND_UP_INDIA_2026",
+      "node_type": "SchemeVersion",
+      "name": "Stand-Up India Scheme (Greenfield Above Rs 10 Lakh to Rs 1 Crore)",
+      "effective_from": "2026-11-11",
+      "superseded_on": null,
+      "valid_until": "2031-03-31",
+      "min_loan_inr": 1000001,
+      "max_loan_inr": 10000000,
+      "greenfield_only": true,
+      "fee_pct": 0.5,
+      "cover_pct": 85.0,
+      "dual_coverage_basis": false,
+      "udyam_required": false,
+      "circular_id": "PIB_PRID_2334978",
+      "secondary_circular_ids": [],
+      "verbatim_excerpts": [
+        "approved the continuation of Stand-Up India Scheme for a period of 5 years upto 31.03.2031.",
+        "Eligible borrowers: Women, SC and ST entrepreneurs for setting up new/green field enterprises",
+        "Quantum of Support: The loan can be in the form of either Composite (Working Capital and Term Loan) or Term loan for amounts above Rs.10.00 lakh and upto Rs.1.00 crore (upto 85% of the project cost)."
+      ]
+    },
+    {
+      "id": "CCME_5L_CARD",
+      "node_type": "SchemeVersion",
+      "name": "Customised Credit Cards for Micro Enterprises (Up to Rs 5 Lakh - Draft / Conditional)",
+      "effective_from": "2026-03-11",
+      "superseded_on": null,
+      "valid_until": null,
+      "max_loan_inr": 500000,
+      "operationalised": false,
+      "fee_pct": null,
+      "cover_pct": null,
+      "dual_coverage_basis": null,
+      "udyam_required": true,
+      "circular_id": "CCME_PMEGP_BUDGET2CR",
+      "secondary_circular_ids": [],
+      "verbatim_excerpts": [
+        "3 Credit cards for micro enterprises Customised credit cards with ₹5 lakh limit for Udyam - registered micro enterprises; ten lakh cards targeted in first year DFS (Lead) / Ministry of MSME (Support) Draft scheme prepared; stakeholder consultations held; inter -ministerial meeting conducted. Not operationalised"
+      ]
+    },
+    {
+      "id": "PMEGP_2_0_CONDITIONAL",
+      "node_type": "SchemeVersion",
+      "name": "Prime Minister's Employment Generation Programme (New Micro-Enterprise Margin Money)",
+      "effective_from": "2026-02-12",
+      "superseded_on": null,
+      "valid_until": null,
+      "greenfield_only": true,
+      "fee_pct": null,
+      "cover_pct": null,
+      "dual_coverage_basis": null,
+      "udyam_required": false,
+      "circular_id": "PIB_PRID_2334978",
+      "secondary_circular_ids": [
+        "CCME_PMEGP_BUDGET2CR"
+      ],
+      "verbatim_excerpts": [
+        "setting up of new micro enterprises, in the non - farm sector with project cost of Rs. 50 lakh for Manufacturing and Rs. 20 lakh for Service enterprises."
+      ]
+    },
+    {
+      "id": "BUDGET_2CR_UNNOTIFIED",
+      "node_type": "SchemeVersion",
+      "name": "Budget Rs 2 Crore Term Loan Scheme for First-Time Women / SC / ST Entrepreneurs (Hard Unnotified Guardrail)",
+      "effective_from": "2026-03-11",
+      "superseded_on": null,
+      "valid_until": null,
+      "operationalised": false,
+      "hard_do_not_route": true,
+      "fee_pct": null,
+      "cover_pct": null,
+      "dual_coverage_basis": null,
+      "udyam_required": false,
+      "circular_id": "CCME_PMEGP_BUDGET2CR",
+      "secondary_circular_ids": [],
+      "verbatim_excerpts": [
+        "₹2 crore for five lakh women and SC/ST first-time entrepreneurs over five years DFS (Lead) / Ministry of MSME (Support) EFC memorandum under examination; stakeh older inputs shared. Not operationalised"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "CGFMU_POST_NOV2026",
+      "target": "CGFMU_PRE_NOV2026",
+      "relation": "SUPERSEDES",
+      "effective_date": "2026-11-11",
+      "circular_id": "PIB_PRID_2334976"
+    },
+    {
+      "source": "CGTMSE_CGS1_WOMEN_90",
+      "target": "CGFMU_POST_NOV2026",
+      "relation": "MUTUALLY_EXCLUSIVE_WITH",
+      "circular_id": "CGTMSE_CGS1_CLAUSE_III",
+      "secondary_circular_id": "NCGTC_CGFMU_FAQ",
+      "clause_ref": "SBI CGTMSE CGS-I Clause (iii) & NCGTC CGFMU FAQ Q42"
+    },
+    {
+      "source": "CGFMU_POST_NOV2026",
+      "target": "CGTMSE_CGS1_WOMEN_90",
+      "relation": "MUTUALLY_EXCLUSIVE_WITH",
+      "circular_id": "CGTMSE_CGS1_CLAUSE_III",
+      "secondary_circular_id": "NCGTC_CGFMU_FAQ",
+      "clause_ref": "SBI CGTMSE CGS-I Clause (iii) & NCGTC CGFMU FAQ Q42"
+    },
+    {
+      "source": "CGTMSE_CGS1_WOMEN_90",
+      "target": "CGFMU_PRE_NOV2026",
+      "relation": "MUTUALLY_EXCLUSIVE_WITH",
+      "circular_id": "CGTMSE_CGS1_CLAUSE_III",
+      "secondary_circular_id": "NCGTC_CGFMU_FAQ",
+      "clause_ref": "SBI CGTMSE CGS-I Clause (iii) & NCGTC CGFMU FAQ Q42"
+    },
+    {
+      "source": "CGFMU_PRE_NOV2026",
+      "target": "CGTMSE_CGS1_WOMEN_90",
+      "relation": "MUTUALLY_EXCLUSIVE_WITH",
+      "circular_id": "CGTMSE_CGS1_CLAUSE_III",
+      "secondary_circular_id": "NCGTC_CGFMU_FAQ",
+      "clause_ref": "SBI CGTMSE CGS-I Clause (iii) & NCGTC CGFMU FAQ Q42"
+    }
+  ]
+}

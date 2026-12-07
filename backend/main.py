@@ -8,7 +8,13 @@ from pydantic import BaseModel, ConfigDict
 
 from backend.routers import mock_dpi, voice
 from backend.state_store import StateStore
-from backend.tools import tool_a_consent, tool_c_cashflow, tool_d_bcri, tool_e_dossier
+from backend.tools import (
+    tool_a_consent,
+    tool_b_policy,
+    tool_c_cashflow,
+    tool_d_bcri,
+    tool_e_dossier,
+)
 from backend.tools.tool_a_consent import get_state_store
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +44,7 @@ def health_check(
 
 
 app.include_router(tool_a_consent.router)
+app.include_router(tool_b_policy.router)
 app.include_router(tool_c_cashflow.router)
 app.include_router(tool_d_bcri.router)
 app.include_router(tool_e_dossier.router)
