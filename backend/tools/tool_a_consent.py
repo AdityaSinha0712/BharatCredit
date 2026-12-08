@@ -100,24 +100,14 @@ def get_superflow_canceller() -> SuperflowCanceller:
 
 def make_default_cognis_purger(store: StateStore) -> CognisPurger:
     async def _purge(owner_id: str, case_id: str) -> bool:
-        settings = get_settings()
-        store.purge_local_cognis_facts(owner_id, case_id)
-        if not settings.LYZR_COGNIS_API_URL:
-            return True
-        headers = {}
-        if settings.LYZR_API_KEY:
-            headers["x-api-key"] = settings.LYZR_API_KEY
-        async with httpx.AsyncClient(timeout=3.5) as client:
-            response = await client.post(
-                f"{settings.LYZR_COGNIS_API_URL.rstrip('/')}/purge",
-                json={
-                    "namespace": "bharatcredit_case_financials",
-                    "owner_id": owner_id,
-                    "case_id": case_id,
-                },
-                headers=headers,
-            )
-            return response.status_code < 400
+        from backend.services.cognis_client import CognisClient
+
+        client = CognisClient(store=store)
+        return await client.purge_financial_facts(
+            owner_id=owner_id,
+            case_id=case_id,
+            max_retries=1,
+        )
 
     return _purge
 

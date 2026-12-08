@@ -1,0 +1,300 @@
+{
+  "flow_name": "BharatCredit_Underwriting_SuperFlow",
+  "version": "1.3.0",
+  "orchestrator_agent": "agent_1_orchestrator",
+  "max_js_code_node_timeout_sec": 10,
+  "zero_llm_math_enforced": true,
+  "cognis_namespace": "bharatcredit_case_financials",
+  "tool_registry_source": "backend/tool_registry.py",
+  "approval_gates": {
+    "GATE_S1": {
+      "gate_id": "GATE_S1_CONSENT",
+      "type": "WAIT_FOR_APPROVAL",
+      "resolve_endpoint": "https://inference.studio.lyzr.ai/api/approvals/{approval_id}/resolve",
+      "purpose_code": "103",
+      "fetch_type": "ONETIME"
+    },
+    "GATE_S8": {
+      "gate_id": "GATE_S8_KFS_OTP",
+      "type": "WAIT_FOR_APPROVAL",
+      "resolve_endpoint": "https://inference.studio.lyzr.ai/api/approvals/{approval_id}/resolve",
+      "requires_kfs_audio_and_pdf": true,
+      "requires_explicit_otp": true
+    }
+  },
+  "cancellation_webhook": {
+    "target_node": "S_HALT",
+    "backend_revoke_purge_endpoint": "/api/v1/tools/a/consent/revoke-purge",
+    "superflow_cancel_timeout_sec": 3.5,
+    "fail_closed_http_status": 403,
+    "error_code": "CONSENT_REVOKED",
+    "purged_stores": [
+      "rebit_raw",
+      "ocr_images",
+      "cognis_financial_facts"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "S0",
+      "type": "WEBHOOK_TRIGGER",
+      "name": "Case Initiation Webhook Trigger",
+      "required_inputs": [
+        "case_id",
+        "owner_id",
+        "district",
+        "policy_as_of_date",
+        "voice_mode"
+      ],
+      "description": "Starts journaled underwriting workflow and passes case context to Agent 1 and Agent 2."
+    },
+    {
+      "id": "S1",
+      "type": "AGENT",
+      "name": "Kannada Discovery and Standalone DPDP Rule 3 Notice",
+      "agent_ref": "agent_2_intake_consent",
+      "voice_adapter": "backend/services/voice_adapter.py",
+      "notes": "Captures tailoring business slots, probes informal hand loans and household draw, presents DPDP Rule 3 notice. consent_ready never authorizes AA access."
+    },
+    {
+      "id": "GATE_S1",
+      "type": "WAIT_FOR_APPROVAL",
+      "gate_id": "GATE_S1_CONSENT",
+      "name": "Durable Wait for Approval — AA Purpose Code 103 ONETIME Consent",
+      "resolve_endpoint": "https://inference.studio.lyzr.ai/api/approvals/{approval_id}/resolve",
+      "purpose_code": "103",
+      "fetch_type": "ONETIME",
+      "sahamati_flags_required": [
+        "CC016_revocable",
+        "CC017_data_life_separated",
+        "CC032_no_wrapper_consent"
+      ]
+    },
+    {
+      "id": "S2",
+      "type": "CUSTOM_TOOL_HTTP",
+      "name": "Tool A Fail-Closed Consent Verification",
+      "tool_name": "tool_a",
+      "endpoint": "/api/v1/tools/a/consent/verify",
+      "method": "POST",
+      "on_403_or_revoked": "S_HALT"
+    },
+    {
+      "id": "S2b",
+      "type": "CUSTOM_TOOL_BATCH",
+      "name": "Consent-Gated Sandbox DPI Fetch (AA ReBIT DEPOSIT + ULI/DIC)",
+      "tool_calls": [
+        {
+          "tool_name": "mock_aa",
+          "endpoint": "/api/v1/mock/aa",
+          "method": "POST"
+        },
+        {
+          "tool_name": "mock_uli_dic",
+          "endpoint": "/api/v1/mock/uli-dic",
+          "method": "POST"
+        }
+      ],
+      "on_403_or_revoked": "S_HALT"
+    },
+    {
+      "id": "S3",
+      "type": "AGENT_PLUS_DETERMINISTIC_GATE",
+      "name": "Agent 3 OCR Extraction and Deterministic Python GSTIN/UPI/PASS Gate",
+      "agent_ref": "agent_3_document_recovery",
+      "deterministic_validator": "backend/services/gstin_validator.py",
+      "fail_conditions": [
+        "ocr_confidence < 0.75",
+        "gstin_mod36_checksum_invalid",
+        "upi_variance_pct > 15.0"
+      ],
+      "on_fail_loop_to": "S3"
+    },
+    {
+      "id": "S4",
+      "type": "CUSTOM_TOOL_HTTP",
+      "name": "Tool C Deterministic Cashflow, Nayak MPBF and Strict Core DSCR",
+      "tool_name": "tool_c",
+      "endpoint": "/api/v1/tools/c/cashflow",
+      "method": "POST",
+      "llm_math_prohibited": true
+    },
+    {
+      "id": "S5",
+      "type": "CUSTOM_TOOL_HTTP_AND_AGENT_GATE",
+      "name": "Tool B Temporal Policy Graph, Agent 4 Draft and Authoritative Verbatim Gate",
+      "tool_name": "tool_b",
+      "endpoint": "/api/v1/tools/b/policy/verify",
+      "method": "POST",
+      "agent_ref": "agent_4_scheme_advisory",
+      "explicit_claimed_citations_required": true,
+      "null_claimed_citations_forbidden": true,
+      "empty_citations_blocks_rendering": true
+    },
+    {
+      "id": "S6",
+      "type": "CUSTOM_TOOL_HTTP",
+      "name": "Tool D BCRI Scorecard and Counterfactual Recourse Engine",
+      "tool_name": "tool_d",
+      "endpoint": "/api/v1/tools/d/bcri",
+      "method": "POST",
+      "demographic_blind": true,
+      "tier_3_branch": {
+        "condition": "tier == 'TIER_3_COACHING'",
+        "cognis_namespace": "bharatcredit_case_financials",
+        "allowlisted_fields_only": [
+          "case_stage",
+          "informal_debt_detected",
+          "target_loan_inr",
+          "pending_milestones"
+        ],
+        "target_node": "S_NUDGE",
+        "simulated_delay_days": 7
+      }
+    },
+    {
+      "id": "S_NUDGE",
+      "type": "AGENT",
+      "name": "Scenario 4 Simulated +7d Cognis Nudge Follow-Up",
+      "agent_refs": [
+        "agent_1_orchestrator",
+        "agent_2_intake_consent"
+      ],
+      "cognis_client": "backend/services/cognis_client.py",
+      "cognis_namespace": "bharatcredit_case_financials",
+      "consent_revocation_fail_closed": true
+    },
+    {
+      "id": "S7",
+      "type": "CUSTOM_TOOL_HTTP",
+      "name": "Tool E Compile Dossier (2 Downloads, 3 UI Cards, 15 Checklist Items, DIC Routing)",
+      "tool_name": "tool_e",
+      "endpoint": "/api/v1/tools/e/dossier",
+      "method": "POST",
+      "live_download_files_limit": 2,
+      "live_downloads": [
+        "/api/v1/tools/e/download/kfs/{case_id}.pdf",
+        "/api/v1/tools/e/download/cma/{case_id}.xlsx"
+      ]
+    },
+    {
+      "id": "GATE_S8",
+      "type": "WAIT_FOR_APPROVAL",
+      "gate_id": "GATE_S8_KFS_OTP",
+      "name": "Durable Wait for Approval — Kannada KFS Audio + PDF + OTP Sign-Off",
+      "resolve_endpoint": "https://inference.studio.lyzr.ai/api/approvals/{approval_id}/resolve",
+      "requires_kfs_audio_and_pdf": true,
+      "requires_explicit_otp": true
+    },
+    {
+      "id": "S9",
+      "type": "CUSTOM_TOOL_HTTP",
+      "name": "RBI Para 6 Unbiased Multi-Lender Selection and Sandbox CBS Receipt",
+      "tool_name": "mock_cbs",
+      "endpoint": "/api/v1/mock/cbs",
+      "method": "POST",
+      "rbi_para_6_multi_lender": true,
+      "non_sanction_disclaimer_required": true
+    },
+    {
+      "id": "S_HALT",
+      "type": "FAIL_CLOSED_HALT",
+      "name": "Fail-Closed Revocation Cancel and DPDP Purge Handler",
+      "cancel_and_purge_endpoint": "/api/v1/tools/a/consent/revoke-purge",
+      "late_response_discard": true,
+      "re_audit_log_retention_days": 365
+    }
+  ],
+  "edges": [
+    {
+      "from": "S0",
+      "to": "S1",
+      "condition": "always"
+    },
+    {
+      "from": "S1",
+      "to": "GATE_S1",
+      "condition": "consent_ready == true"
+    },
+    {
+      "from": "GATE_S1",
+      "to": "S2",
+      "condition": "approval_resolved == 'APPROVED'"
+    },
+    {
+      "from": "GATE_S1",
+      "to": "S_HALT",
+      "condition": "approval_resolved == 'REJECTED_OR_REVOKED'"
+    },
+    {
+      "from": "S2",
+      "to": "S2b",
+      "condition": "consent_status == 'ACTIVE'"
+    },
+    {
+      "from": "S2",
+      "to": "S_HALT",
+      "condition": "consent_status in ['REVOKED', 'EXPIRED'] or http_status == 403"
+    },
+    {
+      "from": "S2b",
+      "to": "S3",
+      "condition": "aa_and_uli_fetched == true"
+    },
+    {
+      "from": "S3",
+      "to": "S3",
+      "condition": "python_audit_status == 'FAIL'"
+    },
+    {
+      "from": "S3",
+      "to": "S4",
+      "condition": "python_audit_status == 'PASS'"
+    },
+    {
+      "from": "S4",
+      "to": "S5",
+      "condition": "cashflow_computed == true"
+    },
+    {
+      "from": "S5",
+      "to": "S6",
+      "condition": "tool_b_rendering_blocked == false"
+    },
+    {
+      "from": "S6",
+      "to": "S7",
+      "condition": "bcri_tier in ['TIER_1_BANK_READY', 'TIER_2_MANUAL_REVIEW']"
+    },
+    {
+      "from": "S6",
+      "to": "S_NUDGE",
+      "condition": "bcri_tier == 'TIER_3_COACHING' and simulated_plus_7d_trigger == true"
+    },
+    {
+      "from": "S_NUDGE",
+      "to": "S_HALT",
+      "condition": "consent_status == 'REVOKED' or http_status == 403"
+    },
+    {
+      "from": "S_NUDGE",
+      "to": "S7",
+      "condition": "rekha_milestones_graduated == true"
+    },
+    {
+      "from": "S7",
+      "to": "GATE_S8",
+      "condition": "dossier_compiled == true"
+    },
+    {
+      "from": "GATE_S8",
+      "to": "S9",
+      "condition": "approval_resolved == 'APPROVED' and otp_verified == true"
+    },
+    {
+      "from": "GATE_S8",
+      "to": "S_HALT",
+      "condition": "approval_resolved == 'REJECTED_OR_REVOKED'"
+    }
+  ]
+}
