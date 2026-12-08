@@ -4,19 +4,775 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BharatCredit — Verified Agentic MSME Underwriting Co-Pilot</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header>
-    <h1>BharatCredit — Verified Agentic MSME Underwriting Co-Pilot</h1>
-    <div>
-      <span>ILLUSTRATIVE (SYNTHETIC) BORROWER DATA</span> |
-      <span>SANDBOX / SIMULATED DPI RAILS</span> |
-      <span>MODELED ROI (PENDING FIELD CALIBRATION)</span> |
-      <span>PROTOTYPE — NOT AN ACTUAL LOAN SANCTION</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+            <circle cx="18" cy="18" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">BharatCredit — Verified Agentic MSME Underwriting Co-Pilot</h1>
+          <p class="brand-sub">Neuro-Symbolic Kannada MSME Packaging &amp; Statutory Compliance Workbench</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group">
+          <label for="persona-select">Case Fixture</label>
+          <select id="persona-select" class="select-input" data-control="persona">
+            <option value="SAVITHA" selected>Savitha (Tier 1 — ₹3.0L Kishore)</option>
+            <option value="REKHA">Rekha (Tier 3 — Coaching)</option>
+          </select>
+        </div>
+
+        <label class="toggle-check" for="missing-udyam-toggle">
+          <input id="missing-udyam-toggle" type="checkbox" data-control="missing-udyam" />
+          <span>Missing Udyam</span>
+        </label>
+
+        <div class="control-group">
+          <label for="policy-date-toggle">Policy Date</label>
+          <select id="policy-date-toggle" class="select-input mono" data-control="policy-date">
+            <option value="2026-11-01">2026-11-01 (Pre-Revision)</option>
+            <option value="2026-11-15" selected>2026-11-15 (Post-11 Nov CGFMU)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="voice-mode-select">Voice</label>
+          <select id="voice-mode-select" class="select-input mono" data-control="voice-mode">
+            <option value="LIVE_BHASHINI">LIVE_BHASHINI</option>
+            <option value="FALLBACK_ASR_TTS">FALLBACK_ASR_TTS</option>
+            <option value="DEMO_CACHED_AUDIO" selected>DEMO_CACHED_AUDIO</option>
+          </select>
+        </div>
+
+        <span id="connectivity-badge" class="badge badge-primary mono" data-connectivity="LIVE_CLOUD">LIVE_CLOUD</span>
+      </div>
     </div>
   </header>
-  <main>
-    <p>Unified 2-Tab responsive shell placeholder (Tab 1 Facilitator &amp; Tab 2 Branch Manager Co-Pilot).</p>
+
+  <nav class="role-bar" aria-label="Workspace View Switcher">
+    <div class="role-bar-inner">
+      <div class="tab-list" role="tablist">
+        <button
+          id="tab-btn-facilitator"
+          class="tab-btn is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-tab1"
+          data-tab-target="panel-tab1"
+        >
+          Tab 1: Facilitator &amp; Borrower (Kannada)
+        </button>
+        <button
+          id="tab-btn-branch"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-tab2"
+          data-tab-target="panel-tab2"
+        >
+          Tab 2: Branch Manager Co-Pilot
+        </button>
+      </div>
+      <span class="badge badge-neutral mono">Bengaluru Rural &amp; Ramanagara Pilot</span>
+    </div>
+  </nav>
+
+  <section id="disclosure-strip" class="disclosure-strip" aria-label="Prototype Disclosures">
+    <div class="disclosure-inner">
+      <span class="badge badge-warning">ILLUSTRATIVE (SYNTHETIC) BORROWER DATA</span>
+      <span class="badge badge-warning">SANDBOX / SIMULATED DPI RAILS</span>
+      <span id="roi-calibration-badge" class="badge badge-warning">MODELED ROI (PENDING FIELD CALIBRATION)</span>
+      <span class="badge badge-danger">PROTOTYPE — NOT AN ACTUAL LOAN SANCTION</span>
+      <p class="disclosure-note">
+        BharatCredit is a hackathon prototype. Completing this workflow or receiving a sandbox receipt does NOT constitute an actual loan sanction, binding credit offer, or fund disbursement.
+      </p>
+    </div>
+  </section>
+
+  <main class="app-shell">
+    <!-- TAB 1: FACILITATOR & BORROWER (KANNADA) -->
+    <section id="panel-tab1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-facilitator">
+      <div class="grid-12">
+        <!-- Sticky Left Operational Rail: 8-Step Progress Stepper -->
+        <aside class="col-3 sticky-rail stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">8-Step Case Progress</h2>
+                <p class="card-subtitle">SuperFlow DAG S1 → S9</p>
+              </div>
+              <span id="cognis-session-pill" class="badge badge-primary mono" data-cognis-status="IDLE">Cognis: Ready</span>
+            </div>
+            <ol id="stepper-steps" class="stepper">
+              <li class="stepper-item is-active" data-step="1"><span class="stepper-num">1</span><span>Kannada Voice Intake &amp; Informal Debt</span></li>
+              <li class="stepper-item" data-step="2"><span class="stepper-num">2</span><span>Gate S1: DPDP Rule 3 Consent (Code 103)</span></li>
+              <li class="stepper-item" data-step="3"><span class="stepper-num">3</span><span>ReBIT AA Cashflow &amp; Naap Verification</span></li>
+              <li class="stepper-item" data-step="4"><span class="stepper-num">4</span><span>Tool C Core DSCR &amp; Nayak MPBF</span></li>
+              <li class="stepper-item" data-step="5"><span class="stepper-num">5</span><span>Tool B Statutory Policy Graph</span></li>
+              <li class="stepper-item" data-step="6"><span class="stepper-num">6</span><span>Tool D BCRI (0–100) Tiering</span></li>
+              <li class="stepper-item" data-step="7"><span class="stepper-num">7</span><span>Udyam / DIC Hand-Off &amp; KFS PDF</span></li>
+              <li class="stepper-item" data-step="8"><span class="stepper-num">8</span><span>Gate S8: Kannada KFS OTP &amp; CBS</span></li>
+            </ol>
+          </div>
+        </aside>
+
+        <!-- Main Workspace Column -->
+        <div class="col-9 stack">
+          <!-- Module 1: Voice Intake & Informal Debt -->
+          <article class="card" id="module-tab1-voice">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1. Kannada Voice Intake &amp; Informal Debt Capture</h2>
+                <p class="card-subtitle kn">ಕನ್ನಡ ಧ್ವನಿ ಸಂದರ್ಶನ ಮತ್ತು ಕೈಸಾಲದ ವಿವರಗಳು</p>
+              </div>
+              <span class="badge badge-neutral mono">Agent 2 · Intake</span>
+            </div>
+            <div class="row">
+              <button id="btn-mic-toggle" class="btn-mic" type="button" aria-label="Push to talk Kannada microphone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3" />
+                  <path d="M5 10a7 7 0 0 0 14 0" />
+                  <line x1="12" y1="17" x2="12" y2="22" />
+                  <line x1="8" y1="22" x2="16" y2="22" />
+                </svg>
+              </button>
+              <div class="stack" style="flex: 1; min-width: 240px;">
+                <div id="voice-transcript-feed" class="transcript-feed" aria-live="polite">
+                  <div class="transcript-entry">
+                    <div class="kn-lg">ನಮಸ್ಕಾರ, ನನ್ನ ಹೆಸರು ಸವಿತಾ. ರಾಮನಗರದಲ್ಲಿ ಲೇಡೀಸ್ ಟೈಲರಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3,00,000 ಕಿಶೋರ್ ಸಾಲ ಬೇಕು.</div>
+                    <div class="card-subtitle">English summary: Savitha (Ramanagara ladies tailoring unit) requests ₹3,00,000 PMMY Kishore composite loan.</div>
+                  </div>
+                </div>
+                <div id="informal-debt-card" class="callout callout-warning">
+                  <strong>Informal Hand-Loan Disclosed:</strong> Principal <span class="mono">₹50,000</span> at <span class="mono">5%/mo</span> (<span class="mono">₹2,500/mo</span> | <span class="mono">₹30,000/yr</span>). Included strictly in Tool C Core DSCR numerator.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 2: Gate S1 DPDP Rule 3 Consent & ReBIT AA -->
+          <article class="card" id="gate-s1-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. Gate S1 — DPDP Rule 3 Consent &amp; ReBIT AA Fetch</h2>
+                <p class="card-subtitle">Sahamati v2.2.0 Purpose Code 103 (ONETIME) · RBI Digital Lending Para 12–13</p>
+              </div>
+              <span class="badge badge-primary mono">Tool A · Authority</span>
+            </div>
+
+            <div class="callout">
+              <div class="kn">
+                <strong>ಒಪ್ಪಿಗೆ ಸೂಚನೆ (DPDP ನಿಯಮ 3):</strong> 12 ತಿಂಗಳ ಬ್ಯಾಂಕ್ UPI ವಹಿವಾಟು (ReBIT DEPOSIT v1.1.3) ಪರಿಶೀಲನೆಗೆ ಮಾತ್ರ ಒಂದು ಬಾರಿಯ (Purpose Code 103) ಒಪ್ಪಿಗೆ. ನೀವು ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಒಪ್ಪಿಗೆಯನ್ನು ಹಿಂಪಡೆಯಬಹುದು ಮತ್ತು ನಿಮ್ಮ ಹಣಕಾಸಿನ ಡೇಟಾವನ್ನು ತಕ್ಷಣವೇ ಅಳಿಸಬಹುದು.
+              </div>
+              <p style="margin: 8px 0 0;">
+                <strong>Itemized Notice:</strong> One-time fetch of 12-month deposit statement for MSME underwriting only. Zero biometric capture; immediate LSP purge upon revocation.
+              </p>
+            </div>
+
+            <div class="row" style="margin-top: 12px;">
+              <button id="btn-approve-consent-103" class="btn btn-primary" type="button">
+                Approve Purpose Code 103 Fetch
+              </button>
+              <button id="btn-revoke-purge" class="btn btn-danger" type="button">
+                Revoke Consent &amp; Delete My Data
+              </button>
+            </div>
+
+            <div id="rebit-summary-preview" class="card-subtle" style="margin-top: 12px;">
+              <div class="row-between">
+                <strong>ReBIT DEPOSIT v1.1.3 Summary (Sandbox)</strong>
+                <span class="badge badge-neutral mono">ONETIME · Purpose 103</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 6px;">Awaiting Purpose Code 103 approval to load masked 12-month UPI inflow and active EMI debit summary.</p>
+            </div>
+
+            <div id="revoked-403-banner" class="callout callout-danger hidden" style="margin-top: 12px;" role="alert">
+              <strong>HTTP 403 CONSENT_REVOKED:</strong> Active session halted fail-closed. Raw ReBIT payloads, OCR images, and Cognis financial facts purged; non-financial RE audit log retained per DPDP Rule 6(1)(e)/8(3).
+            </div>
+
+            <div id="erasure-receipt-modal" class="modal-card hidden" role="dialog" aria-label="DPDP Erasure Receipt">
+              <div class="row-between">
+                <strong>DPDP Erasure &amp; Revocation Receipt</strong>
+                <span class="badge badge-danger mono">PURGE_CONFIRMED</span>
+              </div>
+              <p style="margin: 8px 0 0; font-size: 12px;">Receipt details populate upon Tool A revocation confirmation.</p>
+            </div>
+          </article>
+
+          <!-- Module 3: Document Upload & Autonomous Retake Coach -->
+          <article class="card" id="module-tab1-docs">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">3. Document Upload &amp; Autonomous Retake Coach</h2>
+                <p class="card-subtitle">Tailor Naap Ledger &amp; Machine Vendor Quotation · Deterministic Python GSTIN Checksum</p>
+              </div>
+              <span id="gstin-status-badge" class="badge badge-neutral mono">GSTIN: PENDING</span>
+            </div>
+
+            <div class="row">
+              <input id="doc-upload-input" class="text-input" type="file" accept="image/*" aria-label="Upload naap ledger or quotation image" />
+              <button id="btn-load-cropped-fixture" class="btn btn-warning" type="button" data-fixture="/assets/test_docs/cropped_naap_14digit_gstin.png">
+                Load Cropped Ledger + 14-Digit GSTIN
+              </button>
+              <button id="btn-load-clean-fixture" class="btn btn-primary" type="button" data-fixture="/assets/test_docs/clean_naap_15digit_gstin.png">
+                Load Clean Retake + 15-Digit GSTIN
+              </button>
+            </div>
+
+            <div class="grid-12" style="margin-top: 14px; gap: 14px;">
+              <div class="col-6">
+                <div class="doc-preview-frame">
+                  <img
+                    id="doc-preview-img"
+                    src="/assets/test_docs/clean_naap_15digit_gstin.png"
+                    alt="Illustrative synthetic tailor naap book and vendor quotation fixture"
+                  />
+                </div>
+              </div>
+              <div class="col-6 stack">
+                <div>
+                  <div class="row-between" style="margin-bottom: 6px;">
+                    <span class="kpi-label">OCR Confidence</span>
+                    <span class="mono" style="font-size: 12px;">0.94 (Threshold ≥ 0.75)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="ocr-confidence-bar" class="progress-fill" style="width: 94%;"></div>
+                  </div>
+                </div>
+                <div id="retake-coach-bubble" class="callout">
+                  <div class="kn">ದಾಖಲೆ ಸ್ಪಷ್ಟವಾಗಿದೆ. 15 ಅಂಕಿಯ GSTIN ಚೆಕ್‌ಸಮ್ ಸರಿಯಾಗಿದೆ.</div>
+                  <div class="card-subtitle" style="margin-top: 4px;">Agent 3 Retake Coach: Document clear; deterministic Python GSTIN checksum verified.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 4: Cited Eligibility Card -->
+          <article class="card" id="module-tab1-eligibility">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">4. What You Qualify For &amp; Why (Tool B Statutory Verification)</h2>
+                <p class="card-subtitle">Authoritative verbatim substring match against primary Government / RBI circulars</p>
+              </div>
+              <span class="badge badge-primary mono">Tool B · Verbatim Guard</span>
+            </div>
+
+            <div class="grid-12" style="gap: 14px;">
+              <div class="col-6">
+                <h3 class="kpi-label" style="margin: 0 0 8px;">Eligible Schemes (Verified)</h3>
+                <div id="eligible-schemes-list" class="scheme-list">
+                  <div class="scheme-item is-eligible">
+                    <div class="row-between">
+                      <strong>PMMY Kishore Composite (₹3.0L)</strong>
+                      <span class="badge badge-primary mono">ELIGIBLE</span>
+                    </div>
+                    <p class="kn" style="margin: 6px 0 0;">₹1.80 ಲಕ್ಷ ಯಂತ್ರ ಸಾಲ + ₹1.20 ಲಕ್ಷ ದುಡಿಯುವ ಬಂಡವಾಳ.</p>
+                    <details class="verbatim-snippet">
+                      <summary>Verbatim Primary Source Snippet (PMMY)</summary>
+                      <blockquote>Kishore: Covering loans above ₹50,000/- and up to ₹5 lakh.</blockquote>
+                    </details>
+                  </div>
+                  <div class="scheme-item is-eligible">
+                    <div class="row-between">
+                      <strong>RBI ₹20L Zero-Collateral Right</strong>
+                      <span class="badge badge-primary mono">RBI/2025-26/206</span>
+                    </div>
+                    <p class="kn" style="margin: 6px 0 0;">₹20 ಲಕ್ಷದವರೆಗಿನ MSE ಸಾಲಗಳಿಗೆ ಯಾವುದೇ ಅಡಮಾನ (Collateral) ಅಗತ್ಯವಿಲ್ಲ.</p>
+                    <details class="verbatim-snippet">
+                      <summary>Verbatim Primary Source Snippet (RBI/2025-26/206)</summary>
+                      <blockquote>Banks are mandated not to accept collateral security in the case of loans up to ₹20 lakh extended to units in the MSE sector (w.e.f. 01 April 2026).</blockquote>
+                    </details>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <h3 class="kpi-label" style="margin: 0 0 8px;">Cited Disqualifications</h3>
+                <div id="disqualified-schemes-list" class="scheme-list">
+                  <div class="scheme-item is-disqualified">
+                    <div class="row-between">
+                      <strong>Stand-Up India</strong>
+                      <span class="badge badge-danger mono">DISQUALIFIED</span>
+                    </div>
+                    <p style="margin: 6px 0 0; font-size: 12px;">Existing boutique &amp; ₹3.0L below &gt;₹10L greenfield floor.</p>
+                    <details class="verbatim-snippet">
+                      <summary>Verbatim Primary Source Snippet (PIB PRID 2334978)</summary>
+                      <blockquote>Composite loans between ₹10 lakh and ₹100 lakh for setting up a greenfield enterprise.</blockquote>
+                    </details>
+                  </div>
+                  <div class="scheme-item is-disqualified">
+                    <div class="row-between">
+                      <strong>Budget ₹2 Cr Scheme</strong>
+                      <span class="badge badge-danger mono">NOT NOTIFIED</span>
+                    </div>
+                    <p style="margin: 6px 0 0; font-size: 12px;">Not yet notified — do not route.</p>
+                    <details class="verbatim-snippet">
+                      <summary>Verbatim Primary Source Snippet (333rd Standing Committee)</summary>
+                      <blockquote>Scheme operational guidelines pending formal Gazette notification.</blockquote>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Module 5: Conditional Udyam / DIC Hand-Off Card -->
+          <article class="card" id="udyam-dic-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">5. Udyam / DIC Hand-Off Packet (Conditional on Missing Udyam)</h2>
+                <p class="card-subtitle">NIC 14105 (Custom Tailoring) · Ramanagara &amp; Bengaluru Rural DIC Routing</p>
+              </div>
+              <span class="badge badge-warning mono">SANDBOX / SIMULATED</span>
+            </div>
+            <p style="margin: 0;">
+              Toggle <strong>Missing Udyam</strong> in the top bar to activate parallel SIDBI Udyam Assist Platform (UAP) / DIC pre-filled hand-off while preserving zero-delay sanction via CGFMU.
+            </p>
+          </article>
+
+          <!-- Module 6: Gate S8 Kannada KFS Readout, Multi-Lender View & OTP -->
+          <article class="card" id="module-tab1-gate-s8">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">6. Gate S8 — Kannada KFS Readout, Multi-Lender View &amp; OTP Approval</h2>
+                <p class="card-subtitle">RBI Digital Lending Directions 2025 (Para 6 &amp; Para 8) · Zero Borrower Fees</p>
+              </div>
+              <span class="badge badge-primary mono">GATE_S8_KFS_OTP</span>
+            </div>
+
+            <div class="row" style="margin-bottom: 14px;">
+              <button id="btn-play-kfs-audio" class="btn btn-primary" type="button">Play Kannada KFS Readout</button>
+              <audio id="kfs-audio-player" controls aria-label="Kannada Key Fact Statement audio readout"></audio>
+              <a id="link-tab1-kfs-pdf" class="btn" href="/api/v1/tools/e/download/kfs/SAVITHA_CASE_01.pdf" target="_blank" rel="noopener">
+                Preview Kannada KFS PDF
+              </a>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom: 14px;">
+              <table id="multi-lender-table" class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Regulated Entity (Lender)</th>
+                    <th>Status</th>
+                    <th class="num">Indicative APR</th>
+                    <th class="num">Monthly EMI (36m)</th>
+                    <th>Guarantee / Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Karnataka Grameena Bank (KaGB — Sandbox)</strong></td>
+                    <td><span class="badge badge-primary">MATCHED</span></td>
+                    <td class="num">11.00%</td>
+                    <td class="num">₹9,822</td>
+                    <td>PMMY Kishore · Zero Collateral (RBI/2025-26/206)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Canara Bank MSME Hub (Sandbox)</strong></td>
+                    <td><span class="badge badge-primary">MATCHED</span></td>
+                    <td class="num">11.25%</td>
+                    <td class="num">₹9,858</td>
+                    <td>PMMY Kishore · Direct Vendor NEFT</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Regional NBFC-MFI Partner (Sandbox)</strong></td>
+                    <td><span class="badge badge-neutral">UNMATCHED</span></td>
+                    <td class="num">—</td>
+                    <td class="num">—</td>
+                    <td>Transparently listed per RBI Para 6 (ticket exceeds unsecured group cap)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="row">
+              <label for="gate-s8-otp-input" class="kpi-label">Borrower KFS Consent OTP</label>
+              <input id="gate-s8-otp-input" class="text-input mono" type="text" maxlength="6" placeholder="6-digit OTP" value="482910" />
+              <button id="btn-submit-sandbox-cbs" class="btn btn-primary" type="button">
+                Approve &amp; Submit Sandbox Application
+              </button>
+            </div>
+
+            <div id="sandbox-receipt-card" class="callout callout-primary hidden" style="margin-top: 12px;">
+              <strong>Sandbox CBS Submission Receipt:</strong> Prototype acknowledgement only — NOT an actual loan sanction or binding credit offer.
+            </div>
+          </article>
+
+          <!-- Module 7: Rekha Tier 3 Coaching & +7d Nudge Panel -->
+          <article class="card" id="rekha-coaching-panel">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">7. Tier 3 Coaching &amp; +7 Days Cognis Follow-Up (Rekha)</h2>
+                <p class="card-subtitle">Right-Sized ₹2.4L EMI Comparison &amp; 3-to-6-Month Progression Ladder</p>
+              </div>
+              <span class="badge badge-warning mono">Scenario 4 · Cognis</span>
+            </div>
+
+            <div id="rekha-progression-ladder" class="ladder">
+              <div class="ladder-step">
+                <div class="kpi-label">T0 · Current Baseline</div>
+                <div class="kpi-value">46.01</div>
+                <div class="card-subtitle">Tier 3 · Coaching &amp; Right-Size ₹2.4L</div>
+              </div>
+              <div class="ladder-step">
+                <div class="kpi-label">T+3 Months · Target</div>
+                <div class="kpi-value">60.68</div>
+                <div class="card-subtitle">Tier 2 · Cleared Overdue + UPI Discipline</div>
+              </div>
+              <div class="ladder-step">
+                <div class="kpi-label">T+6 Months · Graduation</div>
+                <div class="kpi-value">69.66</div>
+                <div class="card-subtitle">Tier 1 · Sustained Cashflow Readiness</div>
+              </div>
+            </div>
+
+            <div class="disclaimer-box">
+              Reaching Tier 2 (~60.7 at 3 months) or Tier 1 (~69.7 at 6 months) qualifies the dossier for lender re-application if sustained; final sanction and credit-bureau adjudication remain strictly the lending institution's independent decision.
+            </div>
+
+            <div class="row" style="margin-top: 12px;">
+              <button id="btn-simulate-7d-nudge" class="btn btn-warning" type="button">
+                Simulate +7 Days Cognis Follow-Up
+              </button>
+            </div>
+
+            <div id="rekha-nudge-output" class="callout hidden" style="margin-top: 10px;"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BRANCH MANAGER CO-PILOT -->
+    <section id="panel-tab2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-branch">
+      <div class="grid-12">
+        <!-- Module 1: Credit Appraisal & Core DSCR Panel -->
+        <article class="card col-6" id="module-tab2-dscr">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">1. Credit Appraisal &amp; Core DSCR (Tool C)</h2>
+              <p class="card-subtitle">Deterministic Turnover Synthesis, Nayak MPBF &amp; Informal Debt Stress</p>
+            </div>
+            <span id="tab2-dscr-badge" class="badge badge-primary mono">Core DSCR 1.52x · PASS</span>
+          </div>
+
+          <div id="tab2-turnover-breakdown" class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Synthesized Turnover</div>
+              <div class="kpi-value">₹6,00,000</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Nayak 20% MPBF (WC)</div>
+              <div class="kpi-value">₹1,20,000</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Post-EMI Free Surplus</div>
+              <div id="tab2-free-surplus" class="kpi-value">₹60,941/yr</div>
+            </div>
+          </div>
+
+          <div id="tab2-omitted-interest-callout" class="callout callout-warning" style="margin-top: 12px;">
+            <strong>Informal Interest Sensitivity Callout:</strong> Omitting ₹30,000/yr informal hand-loan interest falsely inflates Core DSCR to <span class="mono">1.77x</span> (True Core DSCR: <span class="mono">1.52x</span>).
+          </div>
+
+          <div class="row" style="margin-top: 12px;">
+            <span id="tab2-end-use-lock-badge" class="badge badge-primary mono">LOCKED: 100% DIRECT VENDOR NEFT (₹1.80L MACHINE TL)</span>
+          </div>
+        </article>
+
+        <!-- Module 2: BCRI (0-100) Scorecard & Attribution Chart -->
+        <article class="card col-6" id="module-tab2-bcri">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. BCRI (0–100) Scorecard &amp; Attribution (Tool D)</h2>
+              <p class="card-subtitle">Demographic-Blind Additive Feature Deltas vs. Median (53.26)</p>
+            </div>
+            <div class="row">
+              <span id="tab2-bcri-score" class="badge badge-primary mono">78.64 / 100</span>
+              <span id="tab2-bcri-tier" class="badge badge-primary mono">TIER 1</span>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="bcri-attribution-chart" aria-label="BCRI additive feature attribution chart"></canvas>
+          </div>
+
+          <div class="disclaimer-box">
+            BCRI (0–100) measures alternative cashflow readiness for branch packaging — it is NOT a Credit Bureau / CIBIL score or a calibrated probability-of-default model. Phase 1 uses transparent expert-assigned heuristic priors.
+          </div>
+        </article>
+
+        <!-- Module 3: Mutually Exclusive Guarantee Election Panel -->
+        <article class="card col-12" id="module-tab2-guarantee">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3. Mutually Exclusive Guarantee Election (Either/Or Lock)</h2>
+              <p class="card-subtitle">Tool B Reciprocal [:MUTUALLY_EXCLUSIVE_WITH] Enforcement · SBI Clause (iii) &amp; NCGTC FAQ Q42</p>
+            </div>
+            <span class="badge badge-neutral mono">NO DOUBLE COVERAGE</span>
+          </div>
+
+          <div id="policy-date-diff-banner" class="callout callout-primary" style="margin-bottom: 12px;">
+            <strong>Active Policy Date (2026-11-15):</strong> Post-11 Nov 2026 CGFMU revision active (PIB PRID 2334976/2334977) — annual guarantee fee reduced from <span class="mono">1.00%</span> to <span class="mono">0.75%</span> with dual coverage basis (disbursement on ₹1.20L WC; outstanding on ₹1.80L TL).
+          </div>
+
+          <div id="zero-delay-fallback-banner" class="callout callout-warning hidden" style="margin-bottom: 12px;">
+            <strong>Zero-Delay Credit Fallback Active (Missing Udyam):</strong> Option A (CGTMSE) disabled pending Udyam/UAC. Sanction immediately under Option B (CGFMU — Udyam not required per NCGTC FAQ Q34) while Ramanagara/Bengaluru Rural DIC registration runs in parallel.
+          </div>
+
+          <div class="guarantee-grid">
+            <label class="guarantee-card" for="guarantee-radio-cgtmse">
+              <div class="row-between">
+                <span>
+                  <input id="guarantee-radio-cgtmse" type="radio" name="guarantee_election" value="CGTMSE" checked />
+                  <strong>Option A — CGTMSE Revamped CGS-I</strong>
+                </span>
+                <span class="badge badge-primary mono">90% Women Cover</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 8px;">
+                0% first-loss · ~0.333% base AGF (0.37% less 10% women concession) · Mandatory Udyam/UAC · Citing DCMSME Cir. 251/2024-25 &amp; SBI Clause (iii).
+              </p>
+            </label>
+
+            <label class="guarantee-card" for="guarantee-radio-cgfmu">
+              <div class="row-between">
+                <span>
+                  <input id="guarantee-radio-cgfmu" type="radio" name="guarantee_election" value="CGFMU" />
+                  <strong>Option B — CGFMU (Post-11 Nov 2026)</strong>
+                </span>
+                <span class="badge badge-warning mono">0.75% Fee · Dual Basis</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 8px;">
+                72.75% baseline effective cover (3% first-loss + 75% of 97%, 15% cap) · Dual basis (₹1.20L WC disbursement / ₹1.80L TL outstanding) · Udyam NOT required (NCGTC FAQ Q34).
+              </p>
+            </label>
+          </div>
+        </article>
+
+        <!-- Module 4: Dossier Artifacts & 15-Item Statutory Checklist -->
+        <article class="card col-12" id="module-tab2-dossier">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">4. Bank-Ready Dossier Artifacts &amp; 15-Item Statutory Checklist (Tool E)</h2>
+              <p class="card-subtitle">Strictly 2 Live Downloadable Files + 3 Printable Institutional Summary Cards</p>
+            </div>
+            <div class="row">
+              <a id="btn-download-kfs-pdf" class="btn btn-primary" href="/api/v1/tools/e/download/kfs/SAVITHA_CASE_01.pdf" download>
+                Download Kannada KFS PDF (.pdf)
+              </a>
+              <a id="btn-download-cma-xlsx" class="btn btn-primary" href="/api/v1/tools/e/download/cma/SAVITHA_CASE_01.xlsx" download>
+                Download CMA &amp; Guarantee Workbook (.xlsx)
+              </a>
+            </div>
+          </div>
+
+          <div class="printable-grid" style="margin-bottom: 16px;">
+            <div id="card-tev-dpr" class="card-subtle">
+              <div class="row-between">
+                <strong>Zero-Diversion TEV-DPR</strong>
+                <span class="badge badge-neutral mono">PRINTABLE CARD 1</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 6px;">3 Juki DDL-8700 + 1 Overlock machine via 100% Direct Vendor NEFT (₹1.80L) + Nayak 20% WC (₹1.20L).</p>
+            </div>
+            <div id="card-net-worth" class="card-subtle">
+              <div class="row-between">
+                <strong>Net-Worth Statement</strong>
+                <span class="badge badge-neutral mono">PRINTABLE CARD 2</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 6px;">Self-declared tailoring equipment, inventory, and disclosed ₹50,000 informal liability reconciled.</p>
+            </div>
+            <div id="card-udyam-dic" class="card-subtle">
+              <div class="row-between">
+                <strong>Udyam / DIC Packet</strong>
+                <span class="badge badge-neutral mono">PRINTABLE CARD 3</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 6px;">Jurisdictional NIC 14105 filing packet for Ramanagara / Bengaluru Rural DIC hand-off.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Statutory / Credit Checklist Item</th>
+                  <th>Source / Circular</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="statutory-checklist-tbody">
+                <tr>
+                  <td class="mono">01</td>
+                  <td>DPDP Rule 3 Purpose Code 103 One-Time AA Consent</td>
+                  <td class="mono">Sahamati v2.2.0 / DPDP 2025</td>
+                  <td><span class="badge badge-primary">VERIFIED</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">02</td>
+                  <td>Zero-Collateral MSE Mandate (≤ ₹20 Lakh)</td>
+                  <td class="mono">RBI/2025-26/206</td>
+                  <td><span class="badge badge-primary">VERIFIED</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">03</td>
+                  <td>Direct Vendor NEFT End-Use Lock (₹1.80L Machine TL)</td>
+                  <td class="mono">RBI/2025-26/36 Para 9</td>
+                  <td><span class="badge badge-primary">VERIFIED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Module 5: Amortizing Credit-Cost P&L & Officer Capacity Calculator -->
+        <article class="card col-6" id="module-tab2-pnl">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">5. Amortizing Credit-Cost P&amp;L &amp; Officer Capacity Calculator</h2>
+              <p class="card-subtitle">600-Enquiry Hub Branch Model · Single-Cohort Amortizing Headline</p>
+            </div>
+            <span class="badge badge-warning mono">MODELED ROI</span>
+          </div>
+
+          <div class="slider-grid" style="margin-bottom: 14px;">
+            <label class="slider-field" for="slider-hourly-rate">
+              <span class="kpi-label">Officer Rate (₹/hr)</span>
+              <input id="slider-hourly-rate" type="range" min="500" max="1500" step="50" value="750" />
+              <span class="mono" data-slider-display="slider-hourly-rate">₹750/hr</span>
+            </label>
+            <label class="slider-field" for="slider-annual-enquiries">
+              <span class="kpi-label">Annual Enquiries</span>
+              <input id="slider-annual-enquiries" type="range" min="200" max="1200" step="50" value="600" />
+              <span class="mono" data-slider-display="slider-annual-enquiries">600 / yr</span>
+            </label>
+            <label class="slider-field" for="slider-npa-stress">
+              <span class="kpi-label">NPA Stress (%)</span>
+              <input id="slider-npa-stress" type="range" min="2.0" max="8.0" step="0.25" value="4.0" />
+              <span class="mono" data-slider-display="slider-npa-stress">4.00%</span>
+            </label>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Officer Hours Freed</div>
+              <div id="pnl-hours-freed" class="kpi-value">4,984.8 hrs/yr</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Officer Capacity Value</div>
+              <div id="pnl-capacity-value" class="kpi-value">₹33.86L/yr</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Single-Cohort Value</div>
+              <div id="pnl-single-cohort-value" class="kpi-value">₹44.30L–₹45.16L</div>
+            </div>
+          </div>
+
+          <details class="verbatim-snippet" style="margin-top: 12px;">
+            <summary>Steady-State Maturity Reference (Secondary Footnote — ₹4.50 Cr Avg. Balance)</summary>
+            <blockquote>CGTMSE 90% Women (4.00% NPA stress): ₹55.31L/branch/yr | CGFMU 72.75% effective cover (0.75% post-11 Nov fee): ₹50.33L/branch/yr.</blockquote>
+          </details>
+        </article>
+
+        <!-- Module 6: Offline Synthetic Fairness Audit Chart -->
+        <article class="card col-6" id="module-tab2-fairness">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">6. Offline Synthetic Fairness Audit (DIR ≥ 0.80 Guardrail)</h2>
+              <p class="card-subtitle">Baseline Distorted vs. Normalized BCRI Disparate Impact Ratios</p>
+            </div>
+            <span class="badge badge-neutral mono">N=2,000 · seed=42</span>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="fairness-audit-chart" aria-label="Offline synthetic fairness audit chart"></canvas>
+          </div>
+
+          <div class="disclaimer-box">
+            Generated from an offline synthetic dataset (N=2,000, seed=42) with injected distortions to validate our normalization and audit pipeline — not real-world empirical default fairness.
+          </div>
+        </article>
+
+        <!-- Module 7: Collapsible Back-Stage Audit & Citations Drawer -->
+        <article class="card col-12" id="module-tab2-audit">
+          <div class="row-between">
+            <div>
+              <h2 class="card-title">7. Back-Stage Audit &amp; Citations Drawer</h2>
+              <p class="card-subtitle">Tool B Verbatim Logs, ReBIT Raw JSON, Compliance Matrix &amp; SuperFlow Trace Metadata</p>
+            </div>
+            <button
+              id="btn-toggle-audit-drawer"
+              class="btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="audit-drawer-panel"
+            >
+              Open Back-Stage Audit Drawer
+            </button>
+          </div>
+
+          <div id="audit-drawer-panel" class="grid-12 hidden" style="margin-top: 16px; gap: 14px;">
+            <div class="col-6">
+              <h3 class="kpi-label" style="margin: 0 0 6px;">Tool B Verbatim Match Logs</h3>
+              <pre id="audit-verbatim-logs" class="code-block">Awaiting live Tool B policy verification output...</pre>
+            </div>
+            <div class="col-6">
+              <h3 class="kpi-label" style="margin: 0 0 6px;">ReBIT DEPOSIT v1.1.3 Raw JSON Inspector</h3>
+              <pre id="audit-rebit-json" class="code-block">Awaiting Purpose Code 103 ReBIT AA fetch...</pre>
+            </div>
+            <div class="col-6">
+              <h3 class="kpi-label" style="margin: 0 0 6px;">Sahamati / RBI / DPDP Compliance Matrix</h3>
+              <pre id="audit-compliance-matrix" class="code-block">DPDP Rule 3/6(1)(e)/8(3) · Sahamati Purpose 103 · RBI/2025-26/36 &amp; 206</pre>
+            </div>
+            <div class="col-6">
+              <h3 class="kpi-label" style="margin: 0 0 6px;">Lyzr SuperFlow Trace Metadata</h3>
+              <pre id="audit-trace-meta" class="code-block">SuperFlow trace metadata populates during live or replay run.</pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <script src="/assets/vendor/chart.umd.min.js"></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll("[data-tab-target]");
+      var panels = document.querySelectorAll(".tab-panel");
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("data-tab-target");
+          tabs.forEach(function (t) {
+            var active = t === btn;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle("is-active", p.id === targetId);
+          });
+        });
+      });
+
+      var drawerBtn = document.getElementById("btn-toggle-audit-drawer");
+      var drawerPanel = document.getElementById("audit-drawer-panel");
+      if (drawerBtn && drawerPanel) {
+        drawerBtn.addEventListener("click", function () {
+          var willOpen = drawerPanel.classList.contains("hidden");
+          drawerPanel.classList.toggle("hidden", !willOpen);
+          drawerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          drawerBtn.textContent = willOpen ? "Close Back-Stage Audit Drawer" : "Open Back-Stage Audit Drawer";
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
