@@ -1,13 +1,13 @@
 ---
 title: Wiki Index
 type: index
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Wiki Index
 
 Master content-oriented catalog of the knowledge base. Updated on every `ingest`, `query` (when filed), and `lint`.
-See [[CLAUDE|Operating Schema]] for rules and [[log|Activity Log]] for chronological history.
+See `AGENTS.md` (Operating Schema) for rules and [[log|Activity Log]] for chronological history.
 
 ---
 

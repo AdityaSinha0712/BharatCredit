@@ -1,7 +1,7 @@
 ---
 title: Wiki Activity Log
 type: log
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # Wiki Activity Log
@@ -51,3 +51,8 @@ Format: `## [YYYY-MM-DD] <operation> | <title>`
   - `citations/texts/PIB_PRID_2334978.txt` (Page 1: `PIB PRID 2334978` Stand-Up India extension `upto 31.03.2031`, `Rs.10.00 lakh` to `Rs.1.00 crore` greenfield rule prepended before unmodified Pages 2-4 `Lok Sabha USQ 2243`, status `OK_WITH_OCR_PAGES`).
   - `citations/texts/CGTMSE_CGS1_CLAUSE_III.txt` (Pages 9-10: `PIB PRID 2157443` and SBI CGTMSE CGS-I Clause `(iii)` excluding credit facilities covered via NCGTC Ltd appended after unmodified Pages 1-8, status `OK_WITH_OCR_PAGES`).
 - **Updated:** `citations/manifest.json`, `wiki/policies/cgfmu-nov11-2026.md`, `wiki/policies/cgtmse-cgs1-exclusivity.md`, `wiki/policies/schemes-pmmy-standup-ccme-pmegp-udyam.md`, `wiki/index.md`, and `wiki/log.md`; deleted `tmp/ocr_pages/`.
+
+## [2026-12-09] lint | Mid-Sprint Wiki, Citations & Policy Graph Integrity Audit
+- **Auditor:** Added deterministic `scripts/lint_wiki.py` and locked automated checks in `tests/test_wiki_and_repo_integrity.py`.
+- **Wiki Fixes Applied:** Replaced stale broken `[[CLAUDE|Operating Schema]]` wikilinks in `wiki/index.md` and `wiki/overview.md` with canonical `AGENTS.md` references; updated `updated: 2026-12-09` frontmatter.
+- **Verified Clean:** Zero broken wikilinks, zero orphan wiki pages, valid YAML frontmatter across all `wiki/**/*.md`, all 14 `citations/manifest.json` SHA-256 hashes and PDF paths verified, all 9 `schemes_temporal_graph.json` nodes linked to valid manifest IDs with verbatim local excerpts, zero forbidden secondary URLs or hype claims, and zero tracked `.env` or raw `.mp4`/`.m4a` field media.

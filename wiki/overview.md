@@ -2,7 +2,7 @@
 title: Knowledge Base Overview
 type: overview
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-09
 tags:
   - overview
   - moc
@@ -22,5 +22,5 @@ This page is the living map and high-level synthesis of the entire vault. It evo
 ## Key Hubs
 - [[index|Master Index]]
 - [[log|Activity Log]]
-- [[CLAUDE|Operating Schema]]
+- Operating Schema (`AGENTS.md` at repository root)
 - [[llm-wiki|LLM Wiki]]
