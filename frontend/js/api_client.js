@@ -196,6 +196,10 @@
       });
     },
 
+    getFairnessAudit: function () {
+      return requestJson("/api/v1/economics/fairness-audit");
+    },
+
     voiceAsr: function (payload) {
       return requestJson("/api/v1/voice/asr", {
         method: "POST",

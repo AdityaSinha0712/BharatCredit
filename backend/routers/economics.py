@@ -1,10 +1,15 @@
 """Deterministic Tab 2 Amortizing Credit-Cost P&L & Officer Capacity Calculator."""
 
 from decimal import Decimal, ROUND_HALF_UP
+import json
+from pathlib import Path
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+FAIRNESS_AUDIT_PATH = REPO_ROOT / "data" / "generated" / "fairness_audit_results.json"
 
 GuaranteeModelChoice = Literal[
     "CGTMSE_WOMEN_90", "CGFMU_POST_NOV2026", "CGFMU_PRE_NOV2026"
@@ -143,6 +148,56 @@ class PlatformMarginSummary(BaseModel):
     gross_margin_on_gross_billings_pct: float
     gross_margin_on_gross_billings_exact_pct: float
     gross_margin_on_net_revenue_pct: float
+
+
+class InjectedDistortions(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    rural_revenue_deflation_pct: float
+    rural_seasonal_variance_inflation_pct: float
+    rural_women_ntc_share_pct: float
+    urban_men_ntc_share_pct: float
+
+
+class FairnessGroupMetric(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    baseline_selection_rate_unprivileged: float
+    baseline_selection_rate_privileged: float
+    baseline_dir: float
+    bcri_selection_rate_unprivileged: float
+    bcri_selection_rate_privileged: float
+    bcri_dir: float
+    passes_guardrail: bool
+
+
+class FairnessGroups(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    rural_vs_urban: FairnessGroupMetric
+    women_vs_men: FairnessGroupMetric
+
+
+class FairnessSummaryStats(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mean_bcri_score: float
+    overall_baseline_pass_rate: float
+    overall_bcri_pass_rate: float
+
+
+class FairnessAuditResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    provenance_badge: Literal["ILLUSTRATIVE (SYNTHETIC)"]
+    sample_size: int
+    seed: int
+    guardrail_dir_threshold: float
+    injected_distortions: InjectedDistortions
+    groups: FairnessGroups
+    summary_stats: FairnessSummaryStats
+    disclaimer: str
 
 
 class BranchPnlResponse(BaseModel):
@@ -429,3 +484,27 @@ def compute_branch_pnl(payload: BranchPnlRequest) -> BranchPnlResponse:
 @router.post("/pnl", response_model=BranchPnlResponse)
 def branch_pnl_endpoint(payload: BranchPnlRequest) -> BranchPnlResponse:
     return compute_branch_pnl(payload)
+
+
+def load_fairness_audit_results(
+    results_path: Path | None = None,
+) -> FairnessAuditResponse:
+    target = results_path or FAIRNESS_AUDIT_PATH
+    if not target.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "error_code": "FAIRNESS_ARTIFACT_MISSING",
+                "message": (
+                    f"Pre-computed offline fairness artifact not found at {target}. "
+                    "Run scripts/fairness_audit.py offline to generate it."
+                ),
+            },
+        )
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    return FairnessAuditResponse.model_validate(raw)
+
+
+@router.get("/fairness-audit", response_model=FairnessAuditResponse)
+def fairness_audit_endpoint() -> FairnessAuditResponse:
+    return load_fairness_audit_results()

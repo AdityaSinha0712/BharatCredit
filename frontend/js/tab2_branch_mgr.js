@@ -80,20 +80,40 @@
     });
   }
 
-  function initFairnessPlaceholderChart() {
+  function renderFairnessAuditChart(audit) {
     const canvas = document.getElementById("fairness-audit-chart");
-    if (!canvas || typeof global.Chart !== "function" || fairnessChartInstance) {
+    if (!canvas || typeof global.Chart !== "function" || !audit || !audit.groups) {
       return;
     }
+    if (fairnessChartInstance) {
+      fairnessChartInstance.destroy();
+      fairnessChartInstance = null;
+    }
+    const ru = audit.groups.rural_vs_urban;
+    const wm = audit.groups.women_vs_men;
+    const threshold = Number(audit.guardrail_dir_threshold || 0.8);
+
     fairnessChartInstance = new global.Chart(canvas.getContext("2d"), {
       type: "bar",
       data: {
-        labels: ["Awaiting Offline Synthetic Audit Artifact (Task T2.2)"],
+        labels: [ru.label, wm.label],
         datasets: [
           {
-            label: "DIR Guardrail (0.80)",
-            data: [0.8],
-            backgroundColor: "#C5C0B3",
+            label: "Baseline Distorted Legacy DIR (< 0.80)",
+            data: [Number(ru.baseline_dir), Number(wm.baseline_dir)],
+            backgroundColor: "#B42318",
+            borderRadius: 3,
+          },
+          {
+            label: "Normalized Demographic-Blind BCRI DIR (≥ 0.80)",
+            data: [Number(ru.bcri_dir), Number(wm.bcri_dir)],
+            backgroundColor: "#0B5D4B",
+            borderRadius: 3,
+          },
+          {
+            label: "0.80 DIR Guardrail",
+            data: [threshold, threshold],
+            backgroundColor: "#9A4D06",
             borderRadius: 3,
           },
         ],
@@ -102,17 +122,55 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: true },
+          legend: { display: true, position: "bottom" },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return ` ${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(4)}`;
+              },
+            },
+          },
         },
         scales: {
           y: {
             min: 0,
-            max: 1.2,
+            max: 1.25,
             grid: { color: "#DDD9CE" },
+            ticks: { font: { family: "IBM Plex Mono, monospace", size: 11 } },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: "IBM Plex Sans, sans-serif", size: 12 } },
           },
         },
       },
     });
+
+    const fairnessCard = document.getElementById("module-tab2-fairness");
+    if (fairnessCard) {
+      const box = fairnessCard.querySelector(".disclaimer-box");
+      if (box && audit.disclaimer) {
+        box.textContent = audit.disclaimer;
+      }
+    }
+  }
+
+  async function syncFairnessAudit() {
+    try {
+      const audit = await BC.api.getFairnessAudit();
+      BC.setState({ latest_fairness_audit: audit });
+      renderFairnessAuditChart(audit);
+      return audit;
+    } catch (err) {
+      const fairnessCard = document.getElementById("module-tab2-fairness");
+      if (fairnessCard) {
+        const box = fairnessCard.querySelector(".disclaimer-box");
+        if (box) {
+          box.textContent = `Fairness audit artifact unavailable: ${err.message || err}`;
+        }
+      }
+      return null;
+    }
   }
 
   function resolveActiveGuaranteeChoice() {
@@ -663,7 +721,7 @@
     }
 
     renderPnlSliderLabels();
-    initFairnessPlaceholderChart();
+    syncFairnessAudit();
     syncBranchPnl();
   }
 
@@ -671,6 +729,7 @@
     wire: wireTab2Controls,
     syncBranchDossier: syncBranchDossier,
     syncBranchPnl: syncBranchPnl,
+    syncFairnessAudit: syncFairnessAudit,
     renderDossier: renderDossier,
     renderRevokedTab2: renderRevokedTab2,
     renderAuditDrawer: renderAuditDrawer,

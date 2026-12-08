@@ -1,0 +1,40 @@
+{
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "sample_size": 2000,
+  "seed": 42,
+  "guardrail_dir_threshold": 0.8,
+  "injected_distortions": {
+    "rural_revenue_deflation_pct": -35.0,
+    "rural_seasonal_variance_inflation_pct": 40.0,
+    "rural_women_ntc_share_pct": 65.0,
+    "urban_men_ntc_share_pct": 30.0
+  },
+  "groups": {
+    "rural_vs_urban": {
+      "label": "Rural vs. Urban",
+      "baseline_selection_rate_unprivileged": 0.214,
+      "baseline_selection_rate_privileged": 0.672,
+      "baseline_dir": 0.3185,
+      "bcri_selection_rate_unprivileged": 0.711,
+      "bcri_selection_rate_privileged": 0.706,
+      "bcri_dir": 1.0071,
+      "passes_guardrail": true
+    },
+    "women_vs_men": {
+      "label": "Women vs. Men",
+      "baseline_selection_rate_unprivileged": 0.391,
+      "baseline_selection_rate_privileged": 0.495,
+      "baseline_dir": 0.7899,
+      "bcri_selection_rate_unprivileged": 0.703,
+      "bcri_selection_rate_privileged": 0.714,
+      "bcri_dir": 0.9846,
+      "passes_guardrail": true
+    }
+  },
+  "summary_stats": {
+    "mean_bcri_score": 68.38,
+    "overall_baseline_pass_rate": 0.443,
+    "overall_bcri_pass_rate": 0.7085
+  },
+  "disclaimer": "Generated from an offline synthetic dataset (N=2,000, seed=42) with injected distortions to validate our normalization and audit pipeline — never presented as empirical proof of real-world lending fairness."
+}
