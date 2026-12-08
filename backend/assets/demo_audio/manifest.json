@@ -24,6 +24,14 @@
       "kannada_transcript": "ಪ್ರಧಾನ ಮಂತ್ರಿ ಮುದ್ರಾ ಯೋಜನೆ - ಕಿಶೋರ್ ಸಾಲ ₹3,00,000, ವಾರ್ಷಿಕ ಬಡ್ಡಿದರ 11.0%, ಅಡಮಾನ ರಹಿತ ಹಕ್ಕು (RBI/2025-26/206), ಮತ್ತು ಮಾಸಿಕ ಕಂತು ₹9,822.",
       "english_translation": "PMMY Kishore composite loan Rs 3,00,000 at 11.0% indicative APR, zero-collateral right under RBI/2025-26/206, and monthly EMI Rs 9,822.",
       "scenario_tag": "SCENARIO_3"
+    },
+    "turn_04_rekha_nudge_kn": {
+      "clip_id": "turn_04_rekha_nudge_kn",
+      "filename": "turn_04_rekha_nudge_kn.wav",
+      "speaker": "AGENT_2_COGNIS_FOLLOWUP",
+      "kannada_transcript": "ನಮಸ್ಕಾರ ರೇಖಾ ಅವರೇ (+7 ದಿನಗಳ Cognis ಅನುಸರಣೆ): ₹1,800 ಚಿನ್ನದ ಸಾಲದ ಬಾಕಿ ಪಾವತಿ (RBI/2024-25/60), ₹2,40,000 ಸಾಲದ ಹೊಂದಾಣಿಕೆ, ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು +₹18,000 ಯುಪಿಐ ಕ್ಯೂಆರ್ ಬಳಕೆ ಪ್ರಗತಿ ಹೇಗಿದೆ?",
+      "english_translation": "Hello Rekha (+7 days Cognis follow-up): How is your progress on clearing the Rs 1,800 gold-loan overdue (RBI/2024-25/60), right-sizing to Rs 2,40,000, and routing +Rs 18,000/month onto UPI QR?",
+      "scenario_tag": "SCENARIO_4"
     }
   }
 }

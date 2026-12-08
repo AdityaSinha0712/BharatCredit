@@ -1,0 +1,53 @@
+{
+  "trace_origin": "OFFLINE_REPLAY_SYNTHETIC",
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "scenario": "SCENARIO_2_DPDP_REVOKE_AND_PURGE",
+  "flow_name": "BharatCredit_Underwriting_SuperFlow",
+  "flow_version": "1.3.0",
+  "case_id": "SAVITHA_REPLAY_S2",
+  "persona_id": "SAVITHA",
+  "steps": [
+    {
+      "node_id": "S0",
+      "type": "WEBHOOK_TRIGGER",
+      "status": "COMPLETED"
+    },
+    {
+      "node_id": "GATE_S1",
+      "type": "WAIT_FOR_APPROVAL",
+      "gate_id": "GATE_S1_CONSENT",
+      "purpose_code": "103",
+      "fetch_type": "ONETIME",
+      "decision": "APPROVED"
+    },
+    {
+      "node_id": "S2",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_a",
+      "endpoint": "/api/v1/tools/a/consent/verify",
+      "http_status": 200,
+      "consent_status": "ACTIVE"
+    },
+    {
+      "node_id": "S_HALT",
+      "type": "FAIL_CLOSED_HALT",
+      "endpoint": "/api/v1/tools/a/consent/revoke-purge",
+      "http_status": 200,
+      "purge_completion_status": "COMPLETED",
+      "purged_stores": [
+        "rebit_raw",
+        "ocr_images",
+        "cognis_financial_facts"
+      ],
+      "erasure_receipt_id": "ER-REPLAY-S2-0001",
+      "re_audit_log_retention_days": 365,
+      "re_audit_log_identifier_mode": "SHA256_CASE_ID_HASH_ONLY",
+      "downstream_probe": {
+        "endpoint": "/api/v1/mock/aa",
+        "http_status": 403,
+        "error_code": "CONSENT_REVOKED"
+      }
+    }
+  ],
+  "disclaimer": "Recorded offline synthetic replay trace for venue connectivity failover — confirms BharatCredit store purge and fail-closed 403 blocking."
+}

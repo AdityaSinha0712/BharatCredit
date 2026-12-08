@@ -515,7 +515,7 @@ def build_default_kfs_request(
             designation="Principal Nodal Officer — MSME & Digital Lending",
             email="grievance-msme-sandbox@bharatcredit.example.in",
             phone="1800-000-0103",
-            portal_url="https://sachet.rbi.org.in (RBI CMS Sandbox Reference)",
+            portal_url="https://cms.rbi.org.in (RBI Complaint Management System — Sandbox Reference)",
         ),
         non_sanction_disclaimer=NON_SANCTION_DISCLAIMER,
         generated_at_ist=now_ist().strftime("%Y-%m-%d %H:%M IST"),

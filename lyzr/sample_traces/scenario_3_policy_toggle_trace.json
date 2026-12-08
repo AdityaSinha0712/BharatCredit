@@ -1,0 +1,89 @@
+{
+  "trace_origin": "OFFLINE_REPLAY_SYNTHETIC",
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "scenario": "SCENARIO_3_POLICY_TOGGLE_DOSSIER_AND_GATE_S8",
+  "flow_name": "BharatCredit_Underwriting_SuperFlow",
+  "flow_version": "1.3.0",
+  "case_id": "SAVITHA_REPLAY_S3",
+  "persona_id": "SAVITHA",
+  "district": "Ramanagara",
+  "steps": [
+    {
+      "node_id": "S4",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_c",
+      "endpoint": "/api/v1/tools/c/cashflow",
+      "core_dscr": 1.52,
+      "core_dscr_raw": 1.5170620916,
+      "dscr_pass": true,
+      "omitted_interest_false_pass_dscr": 1.77,
+      "post_emi_free_surplus_annual": 60940.62,
+      "end_use_mode": "DIRECT_NEFT_TO_GSTIN_VENDOR"
+    },
+    {
+      "node_id": "S5",
+      "type": "CUSTOM_TOOL_HTTP_AND_AGENT_GATE",
+      "tool_name": "tool_b",
+      "endpoint": "/api/v1/tools/b/policy/verify",
+      "policy_date_comparison": {
+        "pre_revision_2026_11_01": {
+          "active_cgfmu_node": "CGFMU_PRE_NOV2026",
+          "cgfmu_fee_pct": 1.0,
+          "cgfmu_dual_coverage_basis": false
+        },
+        "post_revision_2026_11_15": {
+          "active_cgfmu_node": "CGFMU_POST_NOV2026",
+          "cgfmu_fee_pct": 0.75,
+          "cgfmu_dual_coverage_basis": true
+        }
+      },
+      "disqualified_schemes": [
+        "STAND_UP_INDIA_2026",
+        "BUDGET_2CR_UNNOTIFIED",
+        "PMEGP_2_0_CONDITIONAL"
+      ],
+      "all_citations_verbatim_match": true
+    },
+    {
+      "node_id": "S6",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_d",
+      "endpoint": "/api/v1/tools/d/bcri",
+      "bcri": 78.64,
+      "population_median": 53.26,
+      "delta_vs_median": 25.38,
+      "tier": "TIER_1_BANK_READY",
+      "demographic_blind": true
+    },
+    {
+      "node_id": "S7",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_e",
+      "endpoint": "/api/v1/tools/e/dossier",
+      "live_download_count": 2,
+      "checklist_item_count": 15,
+      "missing_udyam_dic_office": "Ramanagara DIC",
+      "zero_delay_fallback_guarantee": "CGFMU_POST_NOV2026"
+    },
+    {
+      "node_id": "GATE_S8",
+      "type": "WAIT_FOR_APPROVAL",
+      "gate_id": "GATE_S8_KFS_OTP",
+      "kfs_audio_played": true,
+      "kfs_pdf_verified": true,
+      "otp_verified": true
+    },
+    {
+      "node_id": "S9",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "mock_cbs",
+      "endpoint": "/api/v1/mock/cbs",
+      "regulatory_citation": "RBI/2025-26/36 Para 6",
+      "sandbox_badge": "SANDBOX / SIMULATED",
+      "selected_lender": "Karnataka Grameena Bank",
+      "sandbox_submission_id": "CBS-SANDBOX-REPLAY03",
+      "non_sanction_disclaimer_present": true
+    }
+  ],
+  "disclaimer": "Recorded offline synthetic replay trace for venue connectivity failover — prototype only, not an actual loan sanction."
+}

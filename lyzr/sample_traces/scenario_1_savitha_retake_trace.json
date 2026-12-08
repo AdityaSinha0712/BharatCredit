@@ -1,0 +1,81 @@
+{
+  "trace_origin": "OFFLINE_REPLAY_SYNTHETIC",
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "scenario": "SCENARIO_1_SAVITHA_RETAKE_RECOVERY",
+  "flow_name": "BharatCredit_Underwriting_SuperFlow",
+  "flow_version": "1.3.0",
+  "case_id": "SAVITHA_REPLAY_S1",
+  "persona_id": "SAVITHA",
+  "district": "Ramanagara",
+  "steps": [
+    {
+      "node_id": "S0",
+      "type": "WEBHOOK_TRIGGER",
+      "status": "COMPLETED",
+      "voice_mode": "DEMO_CACHED_AUDIO"
+    },
+    {
+      "node_id": "S1",
+      "type": "AGENT",
+      "agent_ref": "agent_2_intake_consent",
+      "status": "COMPLETED",
+      "informal_debt_detected": true,
+      "informal_principal_inr": 100000.0,
+      "informal_annual_interest_inr": 30000.0,
+      "consent_ready": true
+    },
+    {
+      "node_id": "GATE_S1",
+      "type": "WAIT_FOR_APPROVAL",
+      "gate_id": "GATE_S1_CONSENT",
+      "purpose_code": "103",
+      "fetch_type": "ONETIME",
+      "decision": "APPROVED"
+    },
+    {
+      "node_id": "S2",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_a",
+      "endpoint": "/api/v1/tools/a/consent/verify",
+      "http_status": 200,
+      "consent_status": "ACTIVE"
+    },
+    {
+      "node_id": "S2b",
+      "type": "CUSTOM_TOOL_BATCH",
+      "tool_names": ["mock_aa", "mock_uli_dic"],
+      "http_status": 200,
+      "rebit_schema_version": "1.1.3",
+      "sandbox_badge": "SANDBOX / SIMULATED"
+    },
+    {
+      "node_id": "S3",
+      "attempt": 1,
+      "type": "AGENT_PLUS_DETERMINISTIC_GATE",
+      "agent_ref": "agent_3_document_recovery",
+      "endpoint": "/api/v1/tools/doc-audit",
+      "fixture_id": "CROPPED_LEDGER_14_DIGIT_GSTIN",
+      "ocr_confidence": 0.61,
+      "python_verdict": "FAIL",
+      "defect_codes": [
+        "LOW_OCR_CONFIDENCE",
+        "CROPPED_DATE_COLUMN",
+        "INVALID_GSTIN_LENGTH"
+      ],
+      "retake_loop_triggered": true
+    },
+    {
+      "node_id": "S3",
+      "attempt": 2,
+      "type": "AGENT_PLUS_DETERMINISTIC_GATE",
+      "agent_ref": "agent_3_document_recovery",
+      "endpoint": "/api/v1/tools/doc-audit",
+      "fixture_id": "CLEAN_RETAKE_SAVITHA",
+      "ocr_confidence": 0.94,
+      "python_verdict": "PASS",
+      "gstin_valid": true,
+      "defect_codes": []
+    }
+  ],
+  "disclaimer": "Recorded offline synthetic replay trace for venue connectivity failover — not a live borrower session."
+}

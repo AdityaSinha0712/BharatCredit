@@ -345,6 +345,7 @@ def test_demo_cached_audio_manifest_streaming_and_traversal_guard(
         "turn_01_intake_kn",
         "turn_02_retake_kn",
         "turn_03_kfs_readout_kn",
+        "turn_04_rekha_nudge_kn",
     }
 
     demo_asr = client.post(

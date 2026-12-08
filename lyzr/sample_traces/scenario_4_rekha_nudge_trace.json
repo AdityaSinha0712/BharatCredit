@@ -1,0 +1,64 @@
+{
+  "trace_origin": "OFFLINE_REPLAY_SYNTHETIC",
+  "provenance_badge": "ILLUSTRATIVE (SYNTHETIC)",
+  "scenario": "SCENARIO_4_REKHA_TIER3_COGNIS_7D_NUDGE",
+  "flow_name": "BharatCredit_Underwriting_SuperFlow",
+  "flow_version": "1.3.0",
+  "case_id": "REKHA_REPLAY_S4",
+  "persona_id": "REKHA",
+  "district": "Bengaluru Rural",
+  "steps": [
+    {
+      "node_id": "S6",
+      "type": "CUSTOM_TOOL_HTTP",
+      "tool_name": "tool_d",
+      "endpoint": "/api/v1/tools/d/bcri",
+      "bcri": 46.01,
+      "core_dscr": 1.32,
+      "dscr_pass": false,
+      "tier": "TIER_3_COACHING",
+      "cognis_namespace": "bharatcredit_case_financials",
+      "cognis_save_endpoint": "/api/v1/cognis/milestones/save",
+      "saved_milestones": [
+        "Clear Rs 1,800 gold-loan overdue (RBI/2024-25/60 fortnightly CIC update)",
+        "Right-size loan request from Rs 3.0L to Rs 2.4L (Core DSCR 1.65x PASS)",
+        "Route +Rs 18,000/month tailoring collections onto UPI QR"
+      ]
+    },
+    {
+      "node_id": "S_NUDGE",
+      "type": "AGENT",
+      "agent_refs": [
+        "agent_1_orchestrator",
+        "agent_2_intake_consent"
+      ],
+      "cognis_nudge_endpoint": "/api/v1/cognis/nudge-7d",
+      "simulated_days_elapsed": 7,
+      "progression_ladder": [
+        {
+          "milestone": "T0",
+          "loan_amount_inr": 300000.0,
+          "core_dscr": 1.32,
+          "bcri": 46.01,
+          "tier": "TIER_3_COACHING"
+        },
+        {
+          "milestone": "T+3M",
+          "loan_amount_inr": 240000.0,
+          "core_dscr": 1.65,
+          "bcri": 60.68,
+          "tier": "TIER_2_MANUAL_REVIEW"
+        },
+        {
+          "milestone": "T+6M",
+          "loan_amount_inr": 240000.0,
+          "core_dscr": 1.65,
+          "bcri": 69.66,
+          "tier": "TIER_1_BANK_READY"
+        }
+      ],
+      "recourse_disclaimer": "Reaching Tier 2 (~60.7 at 3 months) or Tier 1 (~69.7 at 6 months) qualifies the dossier for lender re-application if sustained; final sanction and credit-bureau adjudication remain strictly the lending institution's independent decision."
+    }
+  ],
+  "disclaimer": "Recorded offline synthetic replay trace for venue connectivity failover — final sanction remains strictly the lending institution's independent decision."
+}
