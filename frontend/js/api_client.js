@@ -200,6 +200,20 @@
       return requestJson("/api/v1/economics/fairness-audit");
     },
 
+    saveCognisMilestones: function (payload) {
+      return requestJson("/api/v1/cognis/milestones/save", {
+        method: "POST",
+        body: payload,
+      });
+    },
+
+    triggerCognis7dNudge: function (payload) {
+      return requestJson("/api/v1/cognis/nudge-7d", {
+        method: "POST",
+        body: payload,
+      });
+    },
+
     voiceAsr: function (payload) {
       return requestJson("/api/v1/voice/asr", {
         method: "POST",

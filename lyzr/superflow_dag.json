@@ -149,7 +149,8 @@
           "pending_milestones"
         ],
         "target_node": "S_NUDGE",
-        "simulated_delay_days": 7
+        "simulated_delay_days": 7,
+        "cognis_save_endpoint": "/api/v1/cognis/milestones/save"
       }
     },
     {
@@ -162,6 +163,7 @@
       ],
       "cognis_client": "backend/services/cognis_client.py",
       "cognis_namespace": "bharatcredit_case_financials",
+      "cognis_nudge_endpoint": "/api/v1/cognis/nudge-7d",
       "consent_revocation_fail_closed": true
     },
     {

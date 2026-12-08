@@ -61,7 +61,11 @@
         cognisPill.textContent = "Cognis: Purged";
       } else if (BC.state.consent_status === "ACTIVE") {
         cognisPill.className = "badge badge-primary mono";
-        cognisPill.textContent = `Cognis: ${BC.state.case_id}`;
+        if (BC.state.cognis_milestones_saved_count > 0) {
+          cognisPill.textContent = `Cognis Memory: Active — ${BC.state.cognis_milestones_saved_count} Milestones Saved`;
+        } else {
+          cognisPill.textContent = `Cognis: ${BC.state.case_id}`;
+        }
       } else {
         cognisPill.className = "badge badge-neutral mono";
         cognisPill.textContent = "Cognis: Ready";
@@ -371,6 +375,7 @@
       await syncPolicyAndUli();
       if (BC.state.persona_id === "REKHA") {
         await loadRekhaCounterfactuals();
+        await persistRekhaCognisMilestones();
       }
       updateStepper(5);
     } catch (err) {
@@ -572,8 +577,112 @@
     }
   }
 
+  async function persistRekhaCognisMilestones() {
+    if (BC.state.persona_id !== "REKHA" || BC.state.consent_status !== "ACTIVE") {
+      return null;
+    }
+    const milestones =
+      BC.state.latest_counterfactuals &&
+      Array.isArray(BC.state.latest_counterfactuals.pending_milestones) &&
+      BC.state.latest_counterfactuals.pending_milestones.length > 0
+        ? BC.state.latest_counterfactuals.pending_milestones
+        : [
+            "Clear ₹1,800 gold-loan overdue (RBI/2024-25/60 fortnightly CIC update)",
+            "Right-size loan request from ₹3.0L to ₹2.4L (Core DSCR 1.65x PASS)",
+            "Route +₹18,000/month tailoring collections onto UPI QR",
+          ];
+    try {
+      const saved = await BC.api.saveCognisMilestones({
+        case_id: BC.state.case_id,
+        owner_id: BC.state.owner_id,
+        consent_artefact_id: BC.state.consent_artefact_id,
+        session_id: BC.state.session_id,
+        case_stage: "S6_COACHING",
+        informal_debt_detected: false,
+        target_loan_inr: 240000.0,
+        pending_milestones: milestones,
+      });
+      BC.setState({
+        cognis_milestones_saved_count: saved.saved_facts.pending_milestones.length,
+        latest_cognis_save: saved,
+      });
+      renderPersonaChrome();
+      return saved;
+    } catch (err) {
+      const nudgeOut = document.getElementById("rekha-nudge-output");
+      BC.api.renderErrorBanner(nudgeOut, err, persistRekhaCognisMilestones);
+      return null;
+    }
+  }
+
+  async function handleSimulate7dNudge() {
+    const nudgeOut = document.getElementById("rekha-nudge-output");
+    const revBanner = document.getElementById("revoked-403-banner");
+
+    if (BC.state.consent_status === "PENDING") {
+      if (nudgeOut) {
+        nudgeOut.classList.remove("hidden");
+        nudgeOut.className = "callout callout-warning";
+        nudgeOut.innerHTML =
+          "<strong>Gate S1 Consent Required:</strong> Approve Purpose Code 103 consent first so Rekha's allowlisted milestones are persisted in Cognis memory before simulating the +7 days follow-up.";
+      }
+      return;
+    }
+
+    try {
+      const resp = await BC.api.triggerCognis7dNudge({
+        case_id: BC.state.case_id,
+        owner_id: BC.state.owner_id,
+        session_id: BC.state.session_id,
+        persona_id: "REKHA",
+        simulated_days_elapsed: 7,
+      });
+      BC.setState({
+        latest_cognis_nudge: resp,
+        latest_counterfactuals: resp.counterfactual_progression,
+      });
+      renderCounterfactualLadder(resp.counterfactual_progression);
+
+      if (nudgeOut) {
+        const esc = BC.escapeHtml;
+        const milestonesList = (resp.pending_milestones || [])
+          .map(function (m) {
+            return `<li>${esc(m)}</li>`;
+          })
+          .join("");
+        nudgeOut.classList.remove("hidden");
+        nudgeOut.className = "callout callout-primary";
+        nudgeOut.innerHTML =
+          `<div class="row-between"><strong>Cognis +${esc(resp.simulated_days_elapsed)} Days Follow-Up (${esc(resp.namespace)})</strong>` +
+          `<span class="badge badge-primary mono">${esc(resp.case_stage)}</span></div>` +
+          `<div class="kn-lg" style="margin-top:8px;">${esc(resp.kannada_nudge_message)}</div>` +
+          `<p style="margin:6px 0 0;font-size:12px;">${esc(resp.english_nudge_summary)}</p>` +
+          `<ul style="margin:8px 0 8px 18px;font-size:12px;">${milestonesList}</ul>` +
+          `<div class="disclaimer-box">${esc(resp.recourse_disclaimer)}</div>`;
+      }
+
+      BC.voice.runTts({
+        caseId: BC.state.case_id,
+        voiceMode: BC.state.voice_mode,
+        textKn: resp.kannada_nudge_message,
+        clipId: "turn_01_intake_kn",
+      });
+    } catch (err) {
+      if (err && err.status === 403 && err.error_code === "CONSENT_REVOKED") {
+        if (nudgeOut) {
+          nudgeOut.innerHTML = "";
+          nudgeOut.classList.add("hidden");
+        }
+        BC.api.renderErrorBanner(revBanner, err);
+      } else {
+        BC.api.renderErrorBanner(nudgeOut, err, handleSimulate7dNudge);
+      }
+    }
+  }
+
   function resetUiForFreshSession(personaId) {
     BC.resetCaseSession(personaId);
+    BC.setState({ cognis_milestones_saved_count: 0, latest_cognis_nudge: null });
     const revBanner = document.getElementById("revoked-403-banner");
     const modal = document.getElementById("erasure-receipt-modal");
     const receiptCard = document.getElementById("sandbox-receipt-card");
@@ -792,21 +901,8 @@
     }
 
     const nudgeBtn = document.getElementById("btn-simulate-7d-nudge");
-    const nudgeOut = document.getElementById("rekha-nudge-output");
-    if (nudgeBtn && nudgeOut) {
-      nudgeBtn.addEventListener("click", function () {
-        const milestones =
-          BC.state.latest_counterfactuals &&
-          Array.isArray(BC.state.latest_counterfactuals.pending_milestones)
-            ? BC.state.latest_counterfactuals.pending_milestones.join(" | ")
-            : "Clear Rs 1,800 gold-loan overdue | Route Rs 18,000/mo onto UPI QR";
-        nudgeOut.classList.remove("hidden");
-        nudgeOut.className = "callout callout-warning";
-        nudgeOut.innerHTML =
-          `<strong>Scenario 4 (+7d Cognis Nudge Preview — Full Orchestration in Task T2.1):</strong> ` +
-          `Pending milestones tracked for <span class="mono">${BC.escapeHtml(BC.state.case_id)}</span>: ` +
-          `${BC.escapeHtml(milestones)}`;
-      });
+    if (nudgeBtn) {
+      nudgeBtn.addEventListener("click", handleSimulate7dNudge);
     }
 
     if (BC.tab2) {

@@ -6,7 +6,7 @@ from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
-from backend.routers import economics, mock_dpi, voice
+from backend.routers import cognis, economics, mock_dpi, voice
 from backend.state_store import StateStore
 from backend.tools import (
     tool_a_consent,
@@ -50,6 +50,7 @@ app.include_router(tool_d_bcri.router)
 app.include_router(tool_e_dossier.router)
 app.include_router(mock_dpi.router)
 app.include_router(mock_dpi.doc_audit_router)
+app.include_router(cognis.router)
 app.include_router(economics.router)
 app.include_router(voice.router)
 
