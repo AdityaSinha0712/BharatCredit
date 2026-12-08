@@ -1,0 +1,554 @@
+(function (global) {
+  "use strict";
+
+  const BC = (global.BharatCredit = global.BharatCredit || {});
+
+  let bcriChartInstance = null;
+  let fairnessChartInstance = null;
+
+  function statusBadgeClass(status) {
+    if (status === "Verified-Mock" || status === "OCR-Checked") {
+      return "badge-primary";
+    }
+    if (status === "DIC-Routed" || status === "Pending") {
+      return "badge-warning";
+    }
+    return "badge-neutral";
+  }
+
+  function renderBcriChart(breakdown) {
+    const canvas = document.getElementById("bcri-attribution-chart");
+    if (!canvas || typeof global.Chart !== "function") {
+      return;
+    }
+    if (bcriChartInstance) {
+      bcriChartInstance.destroy();
+      bcriChartInstance = null;
+    }
+    const items = Array.isArray(breakdown) ? breakdown : [];
+    const labels = items.map(function (row) {
+      return `${row.feature_key.toUpperCase()} ${row.description}`;
+    });
+    const deltas = items.map(function (row) {
+      return Number(row.delta_vs_median);
+    });
+    const colors = deltas.map(function (val) {
+      return val >= 0 ? "#0B5D4B" : "#B42318";
+    });
+
+    bcriChartInstance = new global.Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "Delta vs. Population Median (53.26)",
+            data: deltas,
+            backgroundColor: colors,
+            borderRadius: 3,
+          },
+        ],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                const v = Number(ctx.parsed.x);
+                const sign = v >= 0 ? "+" : "";
+                return ` ${sign}${v.toFixed(2)} pts vs. median`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: "#DDD9CE" },
+            ticks: { font: { family: "IBM Plex Mono, monospace", size: 11 } },
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { family: "IBM Plex Sans, sans-serif", size: 11 } },
+          },
+        },
+      },
+    });
+  }
+
+  function initFairnessPlaceholderChart() {
+    const canvas = document.getElementById("fairness-audit-chart");
+    if (!canvas || typeof global.Chart !== "function" || fairnessChartInstance) {
+      return;
+    }
+    fairnessChartInstance = new global.Chart(canvas.getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["Awaiting Offline Synthetic Audit Artifact (Task T2.2)"],
+        datasets: [
+          {
+            label: "DIR Guardrail (0.80)",
+            data: [0.8],
+            backgroundColor: "#C5C0B3",
+            borderRadius: 3,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true },
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 1.2,
+            grid: { color: "#DDD9CE" },
+          },
+        },
+      },
+    });
+  }
+
+  function renderPnlSliderLabels() {
+    const bindings = [
+      {
+        id: "slider-hourly-rate",
+        fmt: function (v) {
+          return `₹${Number(v).toLocaleString("en-IN")}/hr`;
+        },
+      },
+      {
+        id: "slider-annual-enquiries",
+        fmt: function (v) {
+          return `${Number(v)} / yr`;
+        },
+      },
+      {
+        id: "slider-npa-stress",
+        fmt: function (v) {
+          return `${Number(v).toFixed(2)}%`;
+        },
+      },
+    ];
+    bindings.forEach(function (cfg) {
+      const input = document.getElementById(cfg.id);
+      const display = document.querySelector(`[data-slider-display="${cfg.id}"]`);
+      if (!input || !display) {
+        return;
+      }
+      display.textContent = cfg.fmt(input.value);
+      input.addEventListener("input", function () {
+        display.textContent = cfg.fmt(input.value);
+      });
+    });
+  }
+
+  function renderAuditDrawer() {
+    const logsEl = document.getElementById("audit-verbatim-logs");
+    const rebitEl = document.getElementById("audit-rebit-json");
+    const matrixEl = document.getElementById("audit-compliance-matrix");
+    const metaEl = document.getElementById("audit-trace-meta");
+
+    const policy = BC.state.latest_policy;
+    if (logsEl) {
+      if (BC.state.consent_status === "REVOKED") {
+        logsEl.textContent = "HTTP 403 CONSENT_REVOKED — Policy trace cleared for revoked session.";
+      } else if (policy && Array.isArray(policy.verified_citations)) {
+        logsEl.textContent = JSON.stringify(policy.verified_citations, null, 2);
+      } else {
+        logsEl.textContent = "Awaiting Tool B policy verification output...";
+      }
+    }
+
+    if (rebitEl) {
+      if (BC.state.consent_status === "REVOKED") {
+        rebitEl.textContent =
+          "PURGED: Raw ReBIT DEPOSIT v1.1.3 payload deleted from rebit_raw store per RBI Para 12.ii / 13.i.";
+      } else if (BC.state.latest_rebit_aa) {
+        const acct = BC.state.latest_rebit_aa.Account || {};
+        const txns =
+          acct.Transactions && Array.isArray(acct.Transactions.Transaction)
+            ? acct.Transactions.Transaction.slice(0, 3)
+            : [];
+        rebitEl.textContent = JSON.stringify(
+          {
+            sandbox_badge: BC.state.latest_rebit_aa.sandbox_badge,
+            purpose_code: BC.state.latest_rebit_aa.purpose_code,
+            fi_type: BC.state.latest_rebit_aa.fi_type,
+            schema_version: BC.state.latest_rebit_aa.schema_version,
+            maskedAccNumber: acct.maskedAccNumber,
+            summary: acct.Summary,
+            sample_transactions_first_3: txns,
+          },
+          null,
+          2
+        );
+      } else {
+        rebitEl.textContent = "Awaiting Purpose Code 103 ReBIT AA fetch...";
+      }
+    }
+
+    if (matrixEl) {
+      matrixEl.textContent = JSON.stringify(
+        {
+          sahamati_v2_2_0: "Purpose Code 103 ONETIME (CC016, CC017, CC032)",
+          rbi_digital_lending_2025: "RBI/2025-26/36 Para 6, 8, 9, 10, 12, 13",
+          rbi_mse_zero_collateral: "RBI/2025-26/206 (<= Rs 20 Lakh)",
+          dpdp_reconciliation:
+            "LSP immediate purge (rebit_raw, ocr_images, cognis_financial_facts) vs. RE 365-day non-financial audit log",
+        },
+        null,
+        2
+      );
+    }
+
+    if (metaEl) {
+      metaEl.textContent = JSON.stringify(
+        {
+          case_id: BC.state.case_id,
+          session_id: BC.state.session_id,
+          consent_artefact_id: BC.state.consent_artefact_id,
+          consent_status: BC.state.consent_status,
+          policy_as_of_date: BC.state.policy_as_of_date,
+          selected_guarantee: BC.state.selected_guarantee,
+          connectivity_mode: BC.state.connectivity_mode,
+          erasure_receipt_id: BC.state.latest_erasure_receipt
+            ? BC.state.latest_erasure_receipt.erasure_receipt_id
+            : null,
+        },
+        null,
+        2
+      );
+    }
+  }
+
+  function renderRevokedTab2() {
+    const dscrBadge = document.getElementById("tab2-dscr-badge");
+    const bcriScore = document.getElementById("tab2-bcri-score");
+    const bcriTier = document.getElementById("tab2-bcri-tier");
+    const diffBanner = document.getElementById("policy-date-diff-banner");
+    const kfsBtn = document.getElementById("btn-download-kfs-pdf");
+    const cmaBtn = document.getElementById("btn-download-cma-xlsx");
+
+    if (dscrBadge) {
+      dscrBadge.className = "badge badge-danger mono";
+      dscrBadge.textContent = "403 CONSENT_REVOKED";
+    }
+    if (bcriScore) {
+      bcriScore.className = "badge badge-danger mono";
+      bcriScore.textContent = "PURGED";
+    }
+    if (bcriTier) {
+      bcriTier.className = "badge badge-danger mono";
+      bcriTier.textContent = "BLOCKED";
+    }
+    if (diffBanner) {
+      diffBanner.className = "callout callout-danger";
+      diffBanner.innerHTML =
+        "<strong>HTTP 403 CONSENT_REVOKED:</strong> Borrower revoked consent; financial underwriting outputs purged and downloads fail closed.";
+    }
+    if (kfsBtn) {
+      kfsBtn.setAttribute("href", "#revoked");
+      kfsBtn.classList.add("disabled");
+    }
+    if (cmaBtn) {
+      cmaBtn.setAttribute("href", "#revoked");
+      cmaBtn.classList.add("disabled");
+    }
+    if (bcriChartInstance) {
+      bcriChartInstance.destroy();
+      bcriChartInstance = null;
+    }
+    renderAuditDrawer();
+  }
+
+  function renderDossier(dossier) {
+    if (!dossier) {
+      return;
+    }
+    const cf = dossier.cashflow_summary;
+    const bcri = dossier.bcri_summary;
+    const ge = dossier.guarantee_election;
+    const esc = BC.escapeHtml;
+    const fmt = BC.formatInr;
+
+    const dscrBadge = document.getElementById("tab2-dscr-badge");
+    if (dscrBadge) {
+      dscrBadge.className = `badge ${cf.dscr_pass ? "badge-primary" : "badge-danger"} mono`;
+      dscrBadge.textContent = `Core DSCR ${Number(cf.core_dscr).toFixed(2)}x · ${cf.dscr_pass ? "PASS" : "FAIL"}`;
+    }
+
+    const breakdownEl = document.getElementById("tab2-turnover-breakdown");
+    if (breakdownEl) {
+      breakdownEl.innerHTML =
+        `<div class="kpi-box"><div class="kpi-label">Denoised UPI (R_UPI)</div><div class="kpi-value">${esc(fmt(cf.r_upi))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">Recognized Cash (λ=${esc(cf.lambda_trust)})</div><div class="kpi-value">${esc(fmt(cf.recognized_cash))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">Cloth Capacity (C_phys)</div><div class="kpi-value">${esc(fmt(cf.c_phys))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">Synthesized (R_synth)</div><div class="kpi-value">${esc(fmt(cf.r_synth))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">Nayak 20% MPBF</div><div class="kpi-value">${esc(fmt(cf.mpbf_nayak, 2))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">5% Borrower WC Margin</div><div class="kpi-value">${esc(fmt(cf.borrower_wc_margin, 2))}</div></div>` +
+        `<div class="kpi-box"><div class="kpi-label">Post-EMI Free Surplus</div><div id="tab2-free-surplus" class="kpi-value">${esc(fmt(cf.post_emi_free_surplus_annual, 2))}/yr</div></div>`;
+    }
+
+    const omittedEl = document.getElementById("tab2-omitted-interest-callout");
+    if (omittedEl) {
+      omittedEl.innerHTML =
+        `<strong>Informal Interest Sensitivity Callout:</strong> Omitting ${esc(fmt(cf.informal_debt_interest))}/yr ` +
+        `informal hand-loan interest falsely inflates Core DSCR to <span class="mono">${Number(cf.omitted_interest_false_pass_dscr).toFixed(2)}x</span> ` +
+        `(True Core DSCR: <span class="mono">${Number(cf.core_dscr).toFixed(2)}x</span>; ` +
+        `Sanity double-deducted: <span class="mono">${Number(cf.double_deducted_sanity_dscr).toFixed(2)}x</span>).`;
+    }
+
+    const lockEl = document.getElementById("tab2-end-use-lock-badge");
+    if (lockEl) {
+      lockEl.textContent = `LOCKED: ${cf.end_use_control.disbursement_mode} (${cf.end_use_control.citation})`;
+    }
+
+    const bcriScoreEl = document.getElementById("tab2-bcri-score");
+    if (bcriScoreEl) {
+      bcriScoreEl.className = `badge ${bcri.tier === "TIER_1_BANK_READY" ? "badge-primary" : "badge-warning"} mono`;
+      bcriScoreEl.textContent = `${Number(bcri.bcri).toFixed(2)} / 100`;
+    }
+
+    const bcriTierEl = document.getElementById("tab2-bcri-tier");
+    if (bcriTierEl) {
+      bcriTierEl.className = `badge ${bcri.tier === "TIER_1_BANK_READY" ? "badge-primary" : bcri.tier === "TIER_2_MANUAL_REVIEW" ? "badge-warning" : "badge-danger"} mono`;
+      bcriTierEl.textContent = bcri.tier;
+    }
+
+    renderBcriChart(bcri.feature_breakdown);
+
+    const optCgtmse = ge.options[0];
+    const optCgfmu = ge.options[1];
+    const radioCgtmse = document.getElementById("guarantee-radio-cgtmse");
+    const radioCgfmu = document.getElementById("guarantee-radio-cgfmu");
+
+    if (radioCgtmse && optCgtmse) {
+      radioCgtmse.value = optCgtmse.guarantee_id;
+      radioCgtmse.disabled = optCgtmse.eligible === false;
+      radioCgtmse.checked = ge.effective_guarantee === optCgtmse.guarantee_id;
+      const cardA = radioCgtmse.closest(".guarantee-card");
+      if (cardA) {
+        cardA.title =
+          optCgtmse.eligible === false
+            ? "Disabled: CGTMSE requires verified Udyam/UAC registration. Use CGFMU for zero-delay sanction."
+            : "Option A: CGTMSE Revamped CGS-I (90% Women Cover)";
+        const subA = cardA.querySelector(".card-subtitle");
+        if (subA) {
+          subA.textContent =
+            `${optCgtmse.guarantee_cover_pct}% cover · ${optCgtmse.annual_fee_pct}% AGF ` +
+            `(Yr-1 est. ${fmt(optCgtmse.estimated_year1_fee_inr, 2)}) · ${optCgtmse.coverage_basis} · ${optCgtmse.citation}`;
+        }
+      }
+    }
+
+    if (radioCgfmu && optCgfmu) {
+      radioCgfmu.value = optCgfmu.guarantee_id;
+      radioCgfmu.checked = ge.effective_guarantee === optCgfmu.guarantee_id;
+      const cardB = radioCgfmu.closest(".guarantee-card");
+      if (cardB) {
+        const badgeB = cardB.querySelector(".badge");
+        if (badgeB) {
+          badgeB.textContent =
+            ge.policy_as_of_date === "2026-11-15"
+              ? `${optCgfmu.annual_fee_pct}% Fee · Dual Basis`
+              : `${optCgfmu.annual_fee_pct}% Fee · Pre-Nov Legacy`;
+        }
+        const subB = cardB.querySelector(".card-subtitle");
+        if (subB) {
+          subB.textContent =
+            `${optCgfmu.guarantee_cover_pct}% baseline effective cover · ${optCgfmu.annual_fee_pct}% p.a. ` +
+            `(Yr-1 est. ${fmt(optCgfmu.estimated_year1_fee_inr, 2)}) · ${optCgfmu.coverage_basis} · ${optCgfmu.citation}`;
+        }
+      }
+    }
+
+    const diffBanner = document.getElementById("policy-date-diff-banner");
+    if (diffBanner) {
+      if (ge.policy_as_of_date === "2026-11-01") {
+        diffBanner.className = "callout callout-warning";
+        diffBanner.innerHTML =
+          `<strong>Policy Date Diff (2026-11-01 Pre-Revision):</strong> Legacy CGFMU fee <span class="mono">${esc(ge.cgfmu_fee_pct)}%</span> ` +
+          `(${esc(ge.cgfmu_coverage_basis)}). Switch Policy Date to <span class="mono">2026-11-15</span> to see 11 Nov 2026 0.75% fee cut &amp; dual coverage basis.`;
+      } else {
+        diffBanner.className = "callout callout-primary";
+        diffBanner.innerHTML =
+          `<strong>Policy Date Diff (2026-11-15 Post-11 Nov CGFMU Revision):</strong> Active CGFMU fee cut from ` +
+          `<span class="mono">1.00%</span> to <span class="mono">${esc(ge.cgfmu_fee_pct)}%</span> with ${esc(ge.cgfmu_coverage_basis)}.`;
+      }
+    }
+
+    const fallbackBanner = document.getElementById("zero-delay-fallback-banner");
+    if (fallbackBanner) {
+      if (ge.zero_delay_fallback_banner) {
+        fallbackBanner.classList.remove("hidden");
+        fallbackBanner.innerHTML = `<strong>Zero-Delay Credit Fallback Active:</strong> ${esc(ge.zero_delay_fallback_banner)}`;
+      } else {
+        fallbackBanner.classList.add("hidden");
+      }
+    }
+
+    const kfsBtn = document.getElementById("btn-download-kfs-pdf");
+    const cmaBtn = document.getElementById("btn-download-cma-xlsx");
+    const base = BC.state.api_base_url || "";
+    if (kfsBtn && dossier.download_urls) {
+      kfsBtn.href = `${base}${dossier.download_urls.kfs_pdf_url}`;
+      kfsBtn.classList.remove("disabled");
+    }
+    if (cmaBtn && dossier.download_urls) {
+      cmaBtn.href = `${base}${dossier.download_urls.cma_xlsx_url}`;
+      cmaBtn.classList.remove("disabled");
+    }
+
+    const tevEl = document.getElementById("card-tev-dpr");
+    if (tevEl && dossier.tev_dpr_card) {
+      const t = dossier.tev_dpr_card;
+      tevEl.innerHTML =
+        `<div class="row-between"><strong>Zero-Diversion TEV-DPR</strong><span class="badge badge-neutral mono">PRINTABLE CARD 1</span></div>` +
+        `<p class="card-subtitle" style="margin-top:6px;">${esc(t.business_name)} (${esc(t.district)}) · ` +
+        `TL ${esc(fmt(t.term_loan_inr))} + WC ${esc(fmt(t.working_capital_inr))} · ` +
+        `Core DSCR ${Number(t.core_dscr).toFixed(2)}x · ${esc(t.summary)}</p>`;
+    }
+
+    const nwEl = document.getElementById("card-net-worth");
+    if (nwEl && dossier.net_worth_card) {
+      const n = dossier.net_worth_card;
+      nwEl.innerHTML =
+        `<div class="row-between"><strong>Net-Worth Statement</strong><span class="badge badge-neutral mono">PRINTABLE CARD 2</span></div>` +
+        `<p class="card-subtitle" style="margin-top:6px;">Assets ${esc(fmt(n.indicative_machinery_and_assets_inr))} · ` +
+        `Informal Liability ${esc(fmt(n.informal_hand_loan_principal_inr))} (${esc(fmt(n.informal_debt_interest_annual_inr))}/yr) · ` +
+        `Indicative Net Worth ${esc(fmt(n.indicative_net_worth_inr))}. ${esc(n.disclosure_note)}</p>`;
+    }
+
+    const udyamEl = document.getElementById("card-udyam-dic");
+    if (udyamEl && dossier.udyam_dic_card) {
+      const u = dossier.udyam_dic_card;
+      const officeStr = u.dic_office
+        ? `${u.dic_office.office_name} (${u.dic_office.address}, ${u.dic_office.email})`
+        : `${u.district} · Udyam ${u.udyam_registration_number || "Verified"}`;
+      udyamEl.innerHTML =
+        `<div class="row-between"><strong>Udyam / DIC Packet</strong><span class="badge ${u.udyam_status === "MISSING" ? "badge-warning" : "badge-primary"} mono">${esc(u.udyam_status)}</span></div>` +
+        `<p class="card-subtitle" style="margin-top:6px;">NIC ${esc(u.nic_2008_code)} · ${esc(officeStr)}. ${esc(u.sidbi_uap_draft_summary)}</p>`;
+    }
+
+    const tbody = document.getElementById("statutory-checklist-tbody");
+    if (tbody && Array.isArray(dossier.statutory_checklist)) {
+      tbody.innerHTML = dossier.statutory_checklist
+        .map(function (item) {
+          const num = String(item.item_number).padStart(2, "0");
+          return (
+            `<tr>` +
+            `<td class="mono">${esc(num)}</td>` +
+            `<td>${esc(item.document_name)} <span class="card-subtitle">(${esc(item.category)})</span></td>` +
+            `<td class="mono">${esc(item.evidence_ref)}</td>` +
+            `<td><span class="badge ${statusBadgeClass(item.status)}">${esc(item.status)}</span></td>` +
+            `</tr>`
+          );
+        })
+        .join("");
+    }
+
+    renderAuditDrawer();
+  }
+
+  async function syncBranchDossier() {
+    if (BC.state.consent_status === "REVOKED") {
+      renderRevokedTab2();
+      return null;
+    }
+
+    const activeGuarantee =
+      BC.state.selected_guarantee === "CGTMSE_WOMEN_90"
+        ? "CGTMSE_WOMEN_90"
+        : BC.state.policy_as_of_date === "2026-11-01"
+          ? "CGFMU_PRE_NOV2026"
+          : "CGFMU_POST_NOV2026";
+
+    try {
+      const dossier = await BC.api.compileDossier({
+        case_id: BC.state.case_id,
+        persona_id: BC.state.persona_id,
+        district: BC.state.district,
+        missing_udyam: BC.state.missing_udyam_toggle,
+        selected_guarantee: activeGuarantee,
+        policy_as_of_date: BC.state.policy_as_of_date,
+        vendor_gstin_verified: BC.state.vendor_gstin_verified,
+        ocr_audit_passed: BC.state.ocr_audit_passed,
+      });
+      BC.setState({
+        latest_dossier: dossier,
+        selected_guarantee: dossier.guarantee_election.effective_guarantee,
+      });
+      renderDossier(dossier);
+      return dossier;
+    } catch (err) {
+      if (err && err.status === 403 && err.error_code === "CONSENT_REVOKED") {
+        BC.setState({ consent_status: "REVOKED" });
+        renderRevokedTab2();
+      } else {
+        const diffBanner = document.getElementById("policy-date-diff-banner");
+        BC.api.renderErrorBanner(diffBanner, err, syncBranchDossier);
+      }
+      return null;
+    }
+  }
+
+  function wireTab2Controls() {
+    const radioCgtmse = document.getElementById("guarantee-radio-cgtmse");
+    const radioCgfmu = document.getElementById("guarantee-radio-cgfmu");
+
+    function handleGuaranteeChange(evt) {
+      const target = evt.target;
+      if (!target || !target.checked) {
+        return;
+      }
+      const chosen =
+        target.id === "guarantee-radio-cgtmse"
+          ? "CGTMSE_WOMEN_90"
+          : BC.state.policy_as_of_date === "2026-11-01"
+            ? "CGFMU_PRE_NOV2026"
+            : "CGFMU_POST_NOV2026";
+      BC.setState({ selected_guarantee: chosen });
+      syncBranchDossier();
+    }
+
+    if (radioCgtmse) {
+      radioCgtmse.addEventListener("change", handleGuaranteeChange);
+    }
+    if (radioCgfmu) {
+      radioCgfmu.addEventListener("change", handleGuaranteeChange);
+    }
+
+    const drawerBtn = document.getElementById("btn-toggle-audit-drawer");
+    const drawerPanel = document.getElementById("audit-drawer-panel");
+    if (drawerBtn && drawerPanel) {
+      drawerBtn.addEventListener("click", function () {
+        const willOpen = drawerPanel.classList.contains("hidden");
+        drawerPanel.classList.toggle("hidden", !willOpen);
+        drawerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        drawerBtn.textContent = willOpen
+          ? "Close Back-Stage Audit Drawer"
+          : "Open Back-Stage Audit Drawer";
+        if (willOpen) {
+          renderAuditDrawer();
+        }
+      });
+    }
+
+    renderPnlSliderLabels();
+    initFairnessPlaceholderChart();
+  }
+
+  BC.tab2 = {
+    wire: wireTab2Controls,
+    syncBranchDossier: syncBranchDossier,
+    renderDossier: renderDossier,
+    renderRevokedTab2: renderRevokedTab2,
+    renderAuditDrawer: renderAuditDrawer,
+  };
+})(window);

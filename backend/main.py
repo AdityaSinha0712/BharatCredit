@@ -49,6 +49,7 @@ app.include_router(tool_c_cashflow.router)
 app.include_router(tool_d_bcri.router)
 app.include_router(tool_e_dossier.router)
 app.include_router(mock_dpi.router)
+app.include_router(mock_dpi.doc_audit_router)
 app.include_router(voice.router)
 
 app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

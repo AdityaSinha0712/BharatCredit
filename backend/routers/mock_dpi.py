@@ -10,7 +10,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from backend.schemas.consent import ConsentVerifyRequest
 from backend.schemas.rebit_deposit import ReBITAccount, ReBITDepositPayload
-from backend.services.gstin_validator import GSTINValidationResult, validate_gstin
+from backend.services.gstin_validator import (
+    DocumentAuditInput,
+    DocumentAuditVerdict,
+    GSTINValidationResult,
+    audit_document_evidence,
+    validate_gstin,
+)
 from backend.state_store import StateStore
 from backend.tools.tool_a_consent import (
     discard_if_revoked,
@@ -29,6 +35,7 @@ NON_SANCTION_DISCLAIMER = (
 )
 
 router = APIRouter(prefix="/api/v1/mock", tags=["mock-dpi"])
+doc_audit_router = APIRouter(prefix="/api/v1/tools", tags=["doc-audit"])
 
 
 class MockAARequest(BaseModel):
@@ -396,3 +403,19 @@ def mock_cbs_gateway(
         timestamp_ist=ts_ist,
         non_sanction_disclaimer=NON_SANCTION_DISCLAIMER,
     )
+
+
+@doc_audit_router.post("/doc-audit", response_model=DocumentAuditVerdict)
+def document_audit_endpoint(
+    payload: DocumentAuditInput,
+    store: StateStore = Depends(get_state_store),
+) -> DocumentAuditVerdict:
+    discard_if_revoked(case_id=payload.case_id, session_id=None, store=store)
+    verdict = audit_document_evidence(payload)
+    store.ocr_image_store[payload.case_id] = {
+        "fixture_id": payload.fixture_id,
+        "status": verdict.status,
+        "ocr_confidence": verdict.ocr_confidence,
+        "timestamp_ist": now_ist().isoformat(),
+    }
+    return verdict

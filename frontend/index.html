@@ -155,7 +155,7 @@
                   </div>
                 </div>
                 <div id="informal-debt-card" class="callout callout-warning">
-                  <strong>Informal Hand-Loan Disclosed:</strong> Principal <span class="mono">₹50,000</span> at <span class="mono">5%/mo</span> (<span class="mono">₹2,500/mo</span> | <span class="mono">₹30,000/yr</span>). Included strictly in Tool C Core DSCR numerator.
+                  <strong>Informal Hand-Loan Disclosed:</strong> Principal <span class="mono">₹1,00,000</span> at <span class="mono">2.5%/mo</span> (<span class="mono">₹2,500/mo</span> | <span class="mono">₹30,000/yr</span>). Included strictly in Tool C Core DSCR numerator.
                 </div>
               </div>
             </div>
@@ -534,7 +534,7 @@
             <label class="guarantee-card" for="guarantee-radio-cgtmse">
               <div class="row-between">
                 <span>
-                  <input id="guarantee-radio-cgtmse" type="radio" name="guarantee_election" value="CGTMSE" checked />
+                  <input id="guarantee-radio-cgtmse" type="radio" name="guarantee_election" value="CGTMSE_WOMEN_90" checked />
                   <strong>Option A — CGTMSE Revamped CGS-I</strong>
                 </span>
                 <span class="badge badge-primary mono">90% Women Cover</span>
@@ -547,7 +547,7 @@
             <label class="guarantee-card" for="guarantee-radio-cgfmu">
               <div class="row-between">
                 <span>
-                  <input id="guarantee-radio-cgfmu" type="radio" name="guarantee_election" value="CGFMU" />
+                  <input id="guarantee-radio-cgfmu" type="radio" name="guarantee_election" value="CGFMU_POST_NOV2026" />
                   <strong>Option B — CGFMU (Post-11 Nov 2026)</strong>
                 </span>
                 <span class="badge badge-warning mono">0.75% Fee · Dual Basis</span>
@@ -744,35 +744,10 @@
   </main>
 
   <script src="/assets/vendor/chart.umd.min.js"></script>
-  <script>
-    (function () {
-      var tabs = document.querySelectorAll("[data-tab-target]");
-      var panels = document.querySelectorAll(".tab-panel");
-      tabs.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var targetId = btn.getAttribute("data-tab-target");
-          tabs.forEach(function (t) {
-            var active = t === btn;
-            t.classList.toggle("is-active", active);
-            t.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          panels.forEach(function (p) {
-            p.classList.toggle("is-active", p.id === targetId);
-          });
-        });
-      });
-
-      var drawerBtn = document.getElementById("btn-toggle-audit-drawer");
-      var drawerPanel = document.getElementById("audit-drawer-panel");
-      if (drawerBtn && drawerPanel) {
-        drawerBtn.addEventListener("click", function () {
-          var willOpen = drawerPanel.classList.contains("hidden");
-          drawerPanel.classList.toggle("hidden", !willOpen);
-          drawerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
-          drawerBtn.textContent = willOpen ? "Close Back-Stage Audit Drawer" : "Open Back-Stage Audit Drawer";
-        });
-      }
-    })();
-  </script>
+  <script src="/js/state.js"></script>
+  <script src="/js/api_client.js"></script>
+  <script src="/js/voice_client.js"></script>
+  <script src="/js/tab2_branch_mgr.js"></script>
+  <script src="/js/tab1_facilitator.js"></script>
 </body>
 </html>

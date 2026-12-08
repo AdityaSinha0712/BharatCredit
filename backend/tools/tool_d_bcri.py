@@ -1,7 +1,12 @@
 """Deterministic Tool D: 12-Feature BCRI Scorecard & Counterfactual Engine."""
 
+import calendar
+import copy
+from datetime import date, timedelta
+import json
+from pathlib import Path
 from typing import Literal
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 import numpy as np
 
 from backend.schemas.bcri import (
@@ -13,9 +18,13 @@ from backend.schemas.bcri import (
     CounterfactualOutput,
 )
 from backend.schemas.cashflow import CashflowInput
+from backend.schemas.rebit_deposit import ReBITDepositPayload, ReBITTransaction
 from backend.state_store import StateStore
 from backend.tools.tool_a_consent import discard_if_revoked, get_state_store
 from backend.tools.tool_c_cashflow import evaluate_cashflow
+
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+FIXTURES_DIR = REPO_ROOT / "data" / "fixtures"
 
 BCRI_DISCLAIMER = (
     "BCRI (0-100) measures alternative cashflow readiness for branch packaging — "
@@ -213,3 +222,89 @@ def bcri_endpoint(
 ) -> BCRIOutput:
     discard_if_revoked(case_id=payload.case_id, session_id=None, store=store)
     return evaluate_bcri(payload)
+
+
+def _shift_rekha_upi_credits(
+    base_payload: ReBITDepositPayload,
+    month_indices: list[int],
+    delta_per_month: float,
+) -> ReBITDepositPayload:
+    cloned = copy.deepcopy(base_payload)
+    start = date.fromisoformat(cloned.Account.Transactions.startDate)
+    for m_idx in month_indices:
+        total_months = start.year * 12 + (start.month - 1) + m_idx
+        year = total_months // 12
+        month = (total_months % 12) + 1
+        max_day = calendar.monthrange(year, month)[1]
+        tx_date = date(year, month, min(start.day, max_day)) + timedelta(days=12)
+        cloned.Account.Transactions.Transaction.append(
+            ReBITTransaction(
+                txnId=f"TXN-QR-SHIFT-M{m_idx + 1:02d}",
+                type="CREDIT",
+                mode="UPI",
+                amount=delta_per_month,
+                currentBalance=cloned.Account.Summary.currentBalance + delta_per_month,
+                transactionTimestamp=f"{tx_date.isoformat()}T16:15:00+05:30",
+                valueDate=tx_date.isoformat(),
+                narration=f"UPI/CR/TAILORING-QR-ROUTING-M{m_idx + 1:02d}",
+                reference=f"REF-QR-M{m_idx + 1:02d}",
+            )
+        )
+    return cloned
+
+
+@router.get("/counterfactuals/{case_id}", response_model=CounterfactualOutput)
+def counterfactuals_endpoint(
+    case_id: str,
+    persona_id: Literal["REKHA"] = Query(default="REKHA"),
+    store: StateStore = Depends(get_state_store),
+) -> CounterfactualOutput:
+    discard_if_revoked(case_id=case_id, session_id=None, store=store)
+    _ = persona_id
+    profile = json.loads(
+        (FIXTURES_DIR / "rekha_profile.json").read_text(encoding="utf-8")
+    )
+    rek_rebit_t0 = ReBITDepositPayload.model_validate_json(
+        (FIXTURES_DIR / "rekha_rebit_deposit.json").read_text(encoding="utf-8")
+    )
+
+    milestone_configs: list[
+        tuple[
+            Literal["T0", "T+3M", "T+6M"],
+            CashflowInput,
+            dict[str, float | int],
+            list[str],
+        ]
+    ] = []
+    for label in ("T0", "T+3M", "T+6M"):
+        m_cfg = profile["milestones"][label]
+        rebit_m = (
+            rek_rebit_t0
+            if not m_cfg["upi_qr_shifted_months"]
+            else _shift_rekha_upi_credits(
+                rek_rebit_t0,
+                m_cfg["upi_qr_shifted_months"],
+                m_cfg["upi_qr_delta_per_month"],
+            )
+        )
+        cf_in = CashflowInput(
+            case_id=case_id,
+            rebit_deposit=rebit_m,
+            monthly_ledger_cash=m_cfg["monthly_ledger_cash"],
+            seasonal_indices=profile["seasonal_indices"],
+            lambda_trust=m_cfg["lambda_trust"],
+            owner_household_draw_annual=profile["owner_household_draw_annual"],
+            tax_annual=profile["tax_annual"],
+            loan_amount_inr=m_cfg["loan_amount_inr"],
+            annual_interest_rate=profile["annual_interest_rate"],
+            tenure_months=profile["tenure_months"],
+        )
+        milestone_configs.append(
+            (label, cf_in, m_cfg["non_tool_c_features"], m_cfg["actions"])
+        )
+
+    return evaluate_counterfactual_milestones(
+        case_id=case_id,
+        milestone_configs=milestone_configs,
+        pending_milestones=profile["cognis_scenario_4"]["pending_milestones"],
+    )
