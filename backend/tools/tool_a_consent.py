@@ -8,7 +8,7 @@ import logging
 import sqlite3
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 import httpx
 
 from backend.config import get_settings
@@ -17,6 +17,8 @@ from backend.schemas.consent import (
     ConsentVerifyRequest,
     ConsentVerifyResponse,
     ErasureReceiptResponse,
+    ReComplianceAuditEvent,
+    ReComplianceAuditLogResponse,
     RevokePurgeRequest,
 )
 from backend.state_store import StateStore, StateStoreUnavailableError
@@ -552,4 +554,31 @@ async def revoke_purge_endpoint(
         store=store,
         superflow_canceller=superflow_canceller,
         cognis_purger=cognis_purger,
+    )
+
+
+@router.get("/audit-log", response_model=ReComplianceAuditLogResponse)
+def list_re_compliance_audit_log(
+    consent_artefact_id: str | None = Query(default=None),
+    limit: int = Query(default=25, ge=1, le=200),
+    store: StateStore = Depends(get_state_store),
+) -> ReComplianceAuditLogResponse:
+    try:
+        raw_rows = store.list_audit_events(consent_artefact_id=consent_artefact_id)
+    except StateStoreUnavailableError as exc:
+        _raise_service_unavailable(exc)
+        raise
+
+    selected_rows = raw_rows[-limit:]
+    events = [ReComplianceAuditEvent.model_validate(row) for row in selected_rows]
+    return ReComplianceAuditLogResponse(
+        dpdp_reconciliation_note=(
+            "LSP immediately purges raw ReBIT financial payloads, OCR images, and "
+            "Cognis financial facts upon revocation (RBI Para 12.ii/13.i), while "
+            "the RE retains only non-financial compliance audit metadata (SHA-256 "
+            "case_id_hash only) for 365 days per DPDP Rules 6(1)(e) and 8(3)."
+        ),
+        retention_days=RE_AUDIT_RETENTION_DAYS,
+        total_events=len(raw_rows),
+        events=events,
     )

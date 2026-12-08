@@ -65,3 +65,24 @@ class ErasureReceiptResponse(BaseModel):
     timestamp_ist: str
     re_audit_log_retention_days: int
     scope_disclaimer: str
+
+
+class ReComplianceAuditEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    audit_event_id: str
+    case_id_hash: str
+    consent_artefact_id: str
+    event_type: str
+    timestamp_ist: str
+    erasure_receipt_id: str | None = None
+    retention_days: int
+
+
+class ReComplianceAuditLogResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dpdp_reconciliation_note: str
+    retention_days: int
+    total_events: int
+    events: list[ReComplianceAuditEvent]

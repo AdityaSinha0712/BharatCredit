@@ -320,6 +320,16 @@
     });
   }
 
+  async function refreshReAuditLog() {
+    try {
+      const logResp = await BC.api.getConsentAuditLog(null, 25);
+      BC.setState({ latest_re_audit_log: logResp });
+      return logResp;
+    } catch (_err) {
+      return null;
+    }
+  }
+
   function renderAuditDrawer() {
     const logsEl = document.getElementById("audit-verbatim-logs");
     const rebitEl = document.getElementById("audit-rebit-json");
@@ -330,8 +340,17 @@
     if (logsEl) {
       if (BC.state.consent_status === "REVOKED") {
         logsEl.textContent = "HTTP 403 CONSENT_REVOKED — Policy trace cleared for revoked session.";
-      } else if (policy && Array.isArray(policy.verified_citations)) {
-        logsEl.textContent = JSON.stringify(policy.verified_citations, null, 2);
+      } else if (policy && Array.isArray(policy.verified_citations) && policy.verified_citations.length > 0) {
+        const formatted = policy.verified_citations.map(function (c) {
+          return {
+            circular_id: c.circular_id,
+            clause_ref: c.clause_ref,
+            source_file: c.source_file,
+            verbatim_match: c.verbatim_match ? "PASS" : "FAIL",
+            verbatim_excerpt: c.verbatim_excerpt,
+          };
+        });
+        logsEl.textContent = JSON.stringify(formatted, null, 2);
       } else {
         logsEl.textContent = "Awaiting Tool B policy verification output...";
       }
@@ -340,7 +359,7 @@
     if (rebitEl) {
       if (BC.state.consent_status === "REVOKED") {
         rebitEl.textContent =
-          "PURGED: Raw ReBIT DEPOSIT v1.1.3 payload deleted from rebit_raw store per RBI Para 12.ii / 13.i.";
+          "PURGED — 403 CONSENT_REVOKED: Raw ReBIT DEPOSIT v1.1.3 payload deleted from rebit_raw store per RBI Digital Lending Para 12.ii / 13.i.";
       } else if (BC.state.latest_rebit_aa) {
         const acct = BC.state.latest_rebit_aa.Account || {};
         const txns =
@@ -349,7 +368,8 @@
             : [];
         rebitEl.textContent = JSON.stringify(
           {
-            sandbox_badge: BC.state.latest_rebit_aa.sandbox_badge,
+            sandbox_badge: BC.state.latest_rebit_aa.sandbox_badge || "SANDBOX / SIMULATED",
+            provenance_badge: BC.state.latest_rebit_aa.provenance_badge || "ILLUSTRATIVE (SYNTHETIC)",
             purpose_code: BC.state.latest_rebit_aa.purpose_code,
             fi_type: BC.state.latest_rebit_aa.fi_type,
             schema_version: BC.state.latest_rebit_aa.schema_version,
@@ -361,18 +381,28 @@
           2
         );
       } else {
-        rebitEl.textContent = "Awaiting Purpose Code 103 ReBIT AA fetch...";
+        rebitEl.textContent = "Awaiting Purpose Code 103 ReBIT AA fetch (SANDBOX / SIMULATED)...";
       }
     }
 
     if (matrixEl) {
+      const liveLog = BC.state.latest_re_audit_log;
       matrixEl.textContent = JSON.stringify(
         {
-          sahamati_v2_2_0: "Purpose Code 103 ONETIME (CC016, CC017, CC032)",
-          rbi_digital_lending_2025: "RBI/2025-26/36 Para 6, 8, 9, 10, 12, 13",
-          rbi_mse_zero_collateral: "RBI/2025-26/206 (<= Rs 20 Lakh)",
-          dpdp_reconciliation:
-            "LSP immediate purge (rebit_raw, ocr_images, cognis_financial_facts) vs. RE 365-day non-financial audit log",
+          compliance_matrix: {
+            sahamati_v2_2_0: "Purpose Code 103 ONETIME (CC016 revocable, CC017 data life separated, CC032 no wrapper consent)",
+            rbi_digital_lending_2025: "RBI/2025-26/36 Para 6, 8, 9, 9.iv, 10, 12, 13",
+            rbi_mse_zero_collateral: "RBI/2025-26/206 (<= Rs 20 Lakh, w.e.f. 01 Apr 2026)",
+            dpdp_rules_2025: "Rule 3 itemized notice, Rule 6(1)(e) & Rule 8(3) 365-day RE non-financial audit log vs. immediate LSP financial purge",
+          },
+          re_compliance_audit_log_live: liveLog
+            ? {
+                retention_days: liveLog.retention_days,
+                total_events: liveLog.total_events,
+                dpdp_reconciliation_note: liveLog.dpdp_reconciliation_note,
+                events: liveLog.events,
+              }
+            : "Open drawer or approve/revoke consent to load live SQLite non-financial RE audit log (SHA-256 case_id_hash only).",
         },
         null,
         2
@@ -382,16 +412,25 @@
     if (metaEl) {
       metaEl.textContent = JSON.stringify(
         {
-          case_id: BC.state.case_id,
-          session_id: BC.state.session_id,
-          consent_artefact_id: BC.state.consent_artefact_id,
-          consent_status: BC.state.consent_status,
-          policy_as_of_date: BC.state.policy_as_of_date,
-          selected_guarantee: BC.state.selected_guarantee,
-          connectivity_mode: BC.state.connectivity_mode,
-          erasure_receipt_id: BC.state.latest_erasure_receipt
-            ? BC.state.latest_erasure_receipt.erasure_receipt_id
-            : null,
+          superflow_dag: {
+            flow_name: "BharatCredit_Underwriting_SuperFlow",
+            version: "1.3.0",
+            approval_gates: ["GATE_S1_CONSENT", "GATE_S8_KFS_OTP"],
+            cognis_namespace: "bharatcredit_case_financials",
+            zero_llm_math_enforced: true,
+          },
+          runtime_session: {
+            case_id: BC.state.case_id,
+            session_id: BC.state.session_id,
+            consent_artefact_id: BC.state.consent_artefact_id,
+            consent_status: BC.state.consent_status,
+            policy_as_of_date: BC.state.policy_as_of_date,
+            selected_guarantee: BC.state.selected_guarantee,
+            connectivity_mode: BC.state.connectivity_mode,
+            erasure_receipt_id: BC.state.latest_erasure_receipt
+              ? BC.state.latest_erasure_receipt.erasure_receipt_id
+              : null,
+          },
         },
         null,
         2
@@ -707,7 +746,7 @@
     const drawerBtn = document.getElementById("btn-toggle-audit-drawer");
     const drawerPanel = document.getElementById("audit-drawer-panel");
     if (drawerBtn && drawerPanel) {
-      drawerBtn.addEventListener("click", function () {
+      drawerBtn.addEventListener("click", async function () {
         const willOpen = drawerPanel.classList.contains("hidden");
         drawerPanel.classList.toggle("hidden", !willOpen);
         drawerBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
@@ -715,6 +754,7 @@
           ? "Close Back-Stage Audit Drawer"
           : "Open Back-Stage Audit Drawer";
         if (willOpen) {
+          await refreshReAuditLog();
           renderAuditDrawer();
         }
       });
@@ -723,6 +763,7 @@
     renderPnlSliderLabels();
     syncFairnessAudit();
     syncBranchPnl();
+    refreshReAuditLog().then(renderAuditDrawer);
   }
 
   BC.tab2 = {
@@ -730,6 +771,7 @@
     syncBranchDossier: syncBranchDossier,
     syncBranchPnl: syncBranchPnl,
     syncFairnessAudit: syncFairnessAudit,
+    refreshReAuditLog: refreshReAuditLog,
     renderDossier: renderDossier,
     renderRevokedTab2: renderRevokedTab2,
     renderAuditDrawer: renderAuditDrawer,

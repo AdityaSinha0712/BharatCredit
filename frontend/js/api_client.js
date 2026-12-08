@@ -142,6 +142,18 @@
       });
     },
 
+    getConsentAuditLog: function (consentArtefactId, limit) {
+      const params = new URLSearchParams();
+      if (consentArtefactId) {
+        params.set("consent_artefact_id", consentArtefactId);
+      }
+      if (typeof limit === "number") {
+        params.set("limit", String(limit));
+      }
+      const qs = params.toString();
+      return requestJson(`/api/v1/tools/a/consent/audit-log${qs ? `?${qs}` : ""}`);
+    },
+
     fetchMockAA: function (payload) {
       return requestJson("/api/v1/mock/aa", {
         method: "POST",

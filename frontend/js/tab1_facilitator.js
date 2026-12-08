@@ -185,6 +185,18 @@
     const esc = BC.escapeHtml;
     const fmt = BC.formatInr;
     const base = BC.state.api_base_url || "";
+    const citation = cbsResp.regulatory_citation || "RBI/2025-26/36 Para 6";
+
+    let caption = table.querySelector("caption");
+    if (!caption) {
+      caption = document.createElement("caption");
+      caption.style.textAlign = "left";
+      caption.style.marginBottom = "8px";
+      table.prepend(caption);
+    }
+    caption.innerHTML =
+      `<span class="badge badge-primary mono">${esc(citation)}</span> ` +
+      `<span class="card-subtitle">Unbiased Multi-Lender View — Matched &amp; Explicitly Named Unmatched Lenders (Zero Dark Patterns · ₹0 Borrower Fee)</span>`;
 
     const matchedRows = (cbsResp.matched_lenders || []).map(function (item, idx) {
       const checked =
@@ -198,7 +210,7 @@
         `<td><span class="badge badge-primary">MATCHED</span></td>` +
         `<td class="num">${Number(item.apr_pct).toFixed(2)}%</td>` +
         `<td class="num">${esc(fmt(item.emi_inr, 2))}</td>` +
-        `<td>${esc(item.scheme_name)} · Fee ${esc(fmt(item.processing_fee_inr))} · ` +
+        `<td>${esc(item.scheme_name)} (${esc(item.tenure_months)}m) · Processing Fee ${esc(fmt(item.processing_fee_inr))} · ` +
         `<a href="${esc(base + item.kfs_preview_path)}?persona_id=${esc(BC.state.persona_id)}" target="_blank" rel="noopener">KFS PDF</a></td>` +
         `</tr>`
       );
