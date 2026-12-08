@@ -5,6 +5,7 @@
 
   let bcriChartInstance = null;
   let fairnessChartInstance = null;
+  let pnlDebounceTimer = null;
 
   function statusBadgeClass(status) {
     if (status === "Verified-Mock" || status === "OCR-Checked") {
@@ -114,6 +115,114 @@
     });
   }
 
+  function resolveActiveGuaranteeChoice() {
+    if (BC.state.selected_guarantee === "CGTMSE_WOMEN_90") {
+      return "CGTMSE_WOMEN_90";
+    }
+    return BC.state.policy_as_of_date === "2026-11-01"
+      ? "CGFMU_PRE_NOV2026"
+      : "CGFMU_POST_NOV2026";
+  }
+
+  function renderBranchPnl(pnl) {
+    if (!pnl) {
+      return;
+    }
+    const cap = pnl.officer_capacity;
+    const y1 = pnl.single_cohort_year1;
+    const lc = pnl.single_cohort_lifecycle_36m;
+    const ss = pnl.steady_state_reference;
+    const funnel = pnl.funnel;
+
+    const hoursEl = document.getElementById("pnl-hours-freed");
+    if (hoursEl) {
+      hoursEl.textContent = `${Number(cap.hours_freed_per_year).toLocaleString("en-IN", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      })} hrs/yr`;
+    }
+
+    const capEl = document.getElementById("pnl-capacity-value");
+    if (capEl) {
+      capEl.textContent = `₹${Number(cap.net_officer_capacity_freed_lakhs).toFixed(2)}L/yr`;
+    }
+
+    const singleEl = document.getElementById("pnl-single-cohort-value");
+    if (singleEl) {
+      singleEl.textContent = `₹${Number(y1.total_branch_value_lakhs).toFixed(2)}L–₹${Number(
+        lc.total_branch_value_lakhs
+      ).toFixed(2)}L`;
+    }
+
+    const badgeEl = document.getElementById("roi-calibration-badge");
+    if (badgeEl && pnl.roi_calibration_badge) {
+      badgeEl.textContent = pnl.roi_calibration_badge;
+      badgeEl.className = pnl.field_calibrated ? "badge badge-primary" : "badge badge-warning";
+    }
+
+    const pnlCard = document.getElementById("module-tab2-pnl");
+    if (pnlCard) {
+      const summaryEl = pnlCard.querySelector("details.verbatim-snippet summary");
+      const quoteEl = pnlCard.querySelector("details.verbatim-snippet blockquote");
+      if (summaryEl) {
+        summaryEl.textContent =
+          `Steady-State Maturity Reference (Secondary Footnote — ₹${Number(ss.avg_balance_crores).toFixed(2)} Cr Avg. Balance)`;
+      }
+      if (quoteEl) {
+        quoteEl.textContent =
+          `Funnel: ${funnel.annual_enquiries} enquiries -> ${funnel.total_disbursed_loans} disbursed ` +
+          `(+${funnel.incremental_disbursed_loans} incremental; ${funnel.year2_pipeline_graduations} Yr-2 graduations separate) | ` +
+          `Active (${pnl.selected_guarantee}, ${Number(pnl.npa_stress_pct).toFixed(2)}% NPA): ` +
+          `Yr-1 net credit profit ₹${Number(y1.net_credit_profit_lakhs).toFixed(2)}L / 36m ₹${Number(lc.net_credit_profit_lakhs).toFixed(2)}L | ` +
+          `Steady-State Ref: CGTMSE ₹${Number(ss.cgtmse_total_lakhs).toFixed(2)}L/yr | ` +
+          `CGFMU Post-11 Nov ₹${Number(ss.cgfmu_post_nov2026_total_lakhs).toFixed(2)}L/yr | ` +
+          `CGFMU Pre-11 Nov ₹${Number(ss.cgfmu_pre_nov2026_total_lakhs).toFixed(2)}L/yr.`;
+      }
+    }
+  }
+
+  async function syncBranchPnl() {
+    const rateInput = document.getElementById("slider-hourly-rate");
+    const enquiriesInput = document.getElementById("slider-annual-enquiries");
+    const npaInput = document.getElementById("slider-npa-stress");
+
+    const payload = {
+      hourly_officer_rate_inr: rateInput ? Number(rateInput.value) : 750.0,
+      annual_enquiries: enquiriesInput ? parseInt(enquiriesInput.value, 10) : 600,
+      npa_stress_pct: npaInput ? Number(npaInput.value) : 4.0,
+      nii_spread_pct: 5.5,
+      selected_guarantee: resolveActiveGuaranteeChoice(),
+      field_calibrated: false,
+    };
+
+    try {
+      const pnl = await BC.api.computeBranchPnl(payload);
+      BC.setState({
+        roi_calibration_badge: pnl.roi_calibration_badge,
+        latest_pnl: pnl,
+      });
+      renderBranchPnl(pnl);
+      return pnl;
+    } catch (err) {
+      const pnlCard = document.getElementById("module-tab2-pnl");
+      const quoteEl = pnlCard ? pnlCard.querySelector("details.verbatim-snippet blockquote") : null;
+      if (quoteEl) {
+        quoteEl.textContent = `P&L service unavailable: ${err.message || err}`;
+      }
+      return null;
+    }
+  }
+
+  function scheduleBranchPnlSync() {
+    if (pnlDebounceTimer) {
+      clearTimeout(pnlDebounceTimer);
+    }
+    pnlDebounceTimer = setTimeout(function () {
+      pnlDebounceTimer = null;
+      syncBranchPnl();
+    }, 120);
+  }
+
   function renderPnlSliderLabels() {
     const bindings = [
       {
@@ -144,6 +253,11 @@
       display.textContent = cfg.fmt(input.value);
       input.addEventListener("input", function () {
         display.textContent = cfg.fmt(input.value);
+        scheduleBranchPnlSync();
+      });
+      input.addEventListener("change", function () {
+        display.textContent = cfg.fmt(input.value);
+        syncBranchPnl();
       });
     });
   }
@@ -515,6 +629,7 @@
             : "CGFMU_POST_NOV2026";
       BC.setState({ selected_guarantee: chosen });
       syncBranchDossier();
+      syncBranchPnl();
     }
 
     if (radioCgtmse) {
@@ -522,6 +637,13 @@
     }
     if (radioCgfmu) {
       radioCgfmu.addEventListener("change", handleGuaranteeChange);
+    }
+
+    const policyDateSel = document.getElementById("policy-date-toggle");
+    if (policyDateSel) {
+      policyDateSel.addEventListener("change", function () {
+        scheduleBranchPnlSync();
+      });
     }
 
     const drawerBtn = document.getElementById("btn-toggle-audit-drawer");
@@ -542,11 +664,13 @@
 
     renderPnlSliderLabels();
     initFairnessPlaceholderChart();
+    syncBranchPnl();
   }
 
   BC.tab2 = {
     wire: wireTab2Controls,
     syncBranchDossier: syncBranchDossier,
+    syncBranchPnl: syncBranchPnl,
     renderDossier: renderDossier,
     renderRevokedTab2: renderRevokedTab2,
     renderAuditDrawer: renderAuditDrawer,

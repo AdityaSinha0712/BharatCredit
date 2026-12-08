@@ -189,6 +189,13 @@
       });
     },
 
+    computeBranchPnl: function (payload) {
+      return requestJson("/api/v1/economics/pnl", {
+        method: "POST",
+        body: payload,
+      });
+    },
+
     voiceAsr: function (payload) {
       return requestJson("/api/v1/voice/asr", {
         method: "POST",
