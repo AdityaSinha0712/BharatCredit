@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     LYZR_API_KEY: str = ""
     LYZR_SUPERFLOW_CANCEL_URL: str = ""
     LYZR_COGNIS_API_URL: str = ""
+    LYZR_SUPERFLOW_WEBHOOK_URL: str = ""
+    LYZR_APPROVAL_BASE_URL: str = "https://inference.studio.lyzr.ai"
     BHARATCREDIT_API_KEY: str = ""
     BHASHINI_USER_ID: str = ""
     BHASHINI_API_KEY: str = ""
