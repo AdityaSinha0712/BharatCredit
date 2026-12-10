@@ -40,7 +40,8 @@ def test_all_four_demo_audio_clips_exist_and_stream_wav() -> None:
         assert resp.status_code == 200
         assert resp.headers["content-type"] == "audio/wav"
         assert resp.content.startswith(b"RIFF")
-        assert len(resp.content) < 20_000
+        assert resp.content[8:12] == b"WAVE"
+        assert 50_000 <= len(resp.content) <= 5_000_000
 
 
 def test_all_four_offline_replay_traces_are_valid_and_already_sanitized() -> None:
