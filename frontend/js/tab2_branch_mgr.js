@@ -218,6 +218,12 @@
       badgeEl.className = pnl.field_calibrated ? "badge badge-primary" : "badge badge-warning";
     }
 
+    const cardBadgeEl = document.getElementById("pnl-card-calibration-badge");
+    if (cardBadgeEl && pnl.roi_calibration_badge) {
+      cardBadgeEl.textContent = pnl.roi_calibration_badge;
+      cardBadgeEl.className = pnl.field_calibrated ? "badge badge-primary mono" : "badge badge-warning mono";
+    }
+
     const pnlCard = document.getElementById("module-tab2-pnl");
     if (pnlCard) {
       const summaryEl = pnlCard.querySelector("details.verbatim-snippet summary");
@@ -243,6 +249,8 @@
     const rateInput = document.getElementById("slider-hourly-rate");
     const enquiriesInput = document.getElementById("slider-annual-enquiries");
     const npaInput = document.getElementById("slider-npa-stress");
+    const calibSelect = document.getElementById("pnl-calibration-select");
+    const isFieldCalibrated = !calibSelect || calibSelect.value === "SBI_FIELD_CALIBRATED";
 
     const payload = {
       hourly_officer_rate_inr: rateInput ? Number(rateInput.value) : 750.0,
@@ -250,7 +258,9 @@
       npa_stress_pct: npaInput ? Number(npaInput.value) : 4.0,
       nii_spread_pct: 5.5,
       selected_guarantee: resolveActiveGuaranteeChoice(),
-      field_calibrated: false,
+      field_calibrated: isFieldCalibrated,
+      legacy_clean_hours_per_file: isFieldCalibrated ? 4.0 : 11.5,
+      legacy_stalled_hours_per_file: isFieldCalibrated ? 10.0 : 8.25,
     };
 
     try {
@@ -740,6 +750,13 @@
     if (policyDateSel) {
       policyDateSel.addEventListener("change", function () {
         scheduleBranchPnlSync();
+      });
+    }
+
+    const calibSel = document.getElementById("pnl-calibration-select");
+    if (calibSel) {
+      calibSel.addEventListener("change", function () {
+        syncBranchPnl();
       });
     }
 

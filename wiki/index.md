@@ -1,7 +1,7 @@
 ---
 title: Wiki Index
 type: index
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Wiki Index
@@ -33,7 +33,7 @@ See `AGENTS.md` (Operating Schema) for rules and [[log|Activity Log]] for chrono
 - [[memex|Memex]] — Vannevar Bush's 1945 conceptual personal knowledge store built on associative trails; historical inspiration for the LLM Wiki. *(updated: 2026-12-02 | sources: 1)*
 
 ## Field Evidence
-- [[q1_q7_field_ledger|Problem 3.2 Field Validation Ledger (Q1-Q6 + Derived Metric Q7)]] — Wave 1 peri-urban Bengaluru field interviews (`Tailor-01`, `Worker-02`) mapped against Q1–Q6 and derived metric Q7. *(updated: 2026-12-08 | status: in-progress)*
+- [[q1_q7_field_ledger|Problem 3.2 Field Validation Ledger (Q1-Q6 + Derived Metric Q7)]] — Wave 1 & Wave 2 field interviews (`Tailor-01`, `Worker-02`, `Banker-03` SBI Branch Manager) closing Q5 & Q7 calibration; Q3 kept open/desk-modeled. *(updated: 2026-12-10 | status: partially-calibrated)*
 
 ## Syntheses
 *(No syntheses or filed query answers yet.)*

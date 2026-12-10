@@ -641,7 +641,15 @@
               <h2 class="card-title">5. Amortizing Credit-Cost P&amp;L &amp; Officer Capacity Calculator</h2>
               <p class="card-subtitle">600-Enquiry Hub Branch Model · Single-Cohort Amortizing Headline</p>
             </div>
-            <span class="badge badge-warning mono">MODELED ROI</span>
+            <span id="pnl-card-calibration-badge" class="badge badge-primary mono">FIELD-CALIBRATED (NOV–DEC 2026)</span>
+          </div>
+
+          <div class="row-between" style="margin-bottom: 12px;">
+            <label for="pnl-calibration-select" class="kpi-label">Calibration Profile</label>
+            <select id="pnl-calibration-select" class="select-input mono" data-control="pnl-calibration">
+              <option value="SBI_FIELD_CALIBRATED" selected>SBI Field-Calibrated (Dec 2026: 4h clean / 10h stalled)</option>
+              <option value="DESK_BASELINE">Desk Modeled Baseline (prd.md §10: 11.5h / 8.25h)</option>
+            </select>
           </div>
 
           <div class="slider-grid" style="margin-bottom: 14px;">

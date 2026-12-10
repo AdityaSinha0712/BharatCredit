@@ -1,7 +1,7 @@
 ---
 title: Wiki Activity Log
 type: log
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Wiki Activity Log
@@ -56,3 +56,10 @@ Format: `## [YYYY-MM-DD] <operation> | <title>`
 - **Auditor:** Added deterministic `scripts/lint_wiki.py` and locked automated checks in `tests/test_wiki_and_repo_integrity.py`.
 - **Wiki Fixes Applied:** Replaced stale broken `[[CLAUDE|Operating Schema]]` wikilinks in `wiki/index.md` and `wiki/overview.md` with canonical `AGENTS.md` references; updated `updated: 2026-12-09` frontmatter.
 - **Verified Clean:** Zero broken wikilinks, zero orphan wiki pages, valid YAML frontmatter across all `wiki/**/*.md`, all 14 `citations/manifest.json` SHA-256 hashes and PDF paths verified, all 9 `schemes_temporal_graph.json` nodes linked to valid manifest IDs with verbatim local excerpts, zero forbidden secondary URLs or hype claims, and zero tracked `.env` or raw `.mp4`/`.m4a` field media.
+
+## [2026-12-10] ingest | Wave 2 Field Interview (Banker-03 SBI Manager) — Q5 & Q7 Calibration
+- **Respondent:** `Banker-03` (SBI Branch Manager, Karnataka — anonymized, zero PII).
+- **Q7 Calibration:** Clean PMMY Kishore ₹3L file takes `3–5` working hours (midpoint `4.0h`), whereas an incomplete/stalled file takes `8–12` working hours (midpoint `10.0h`, `2.5x` rework bottleneck). Recalibrated Tab 2 P&L from desk baseline (`4,984.8 hrs/yr`, `₹33.86L/yr`, `₹44.30L–₹45.16L`) to SBI Field-Calibrated (`3,814.8 hrs/yr` freed, `₹24.21L/yr` capacity freed, `₹34.65L–₹35.51L/branch/yr` single-cohort value).
+- **Q5 Validated:** Missing/incomplete docs, undisclosed existing loans/liabilities, CIBIL/credit bureau issues, and incorrect declared income/bank transaction errors map 1:1 to Agent 3 + `gstin_validator.py` + Tool E, Agent 2 + Tool C Core DSCR, Scenario 4 + `RBI/2024-25/60`, and ReBIT AA de-noising + `C_phys`.
+- **Open Gap Retained:** Q3 (Bank Mitra/middleman fee) remains honestly marked open/desk-modeled pending `Boutique-04 / BC-04`.
+- **Updated:** `wiki/field-evidence/q1_q7_field_ledger.md`, `wiki/index.md`, `wiki/log.md`, `frontend/index.html`, `frontend/js/tab2_branch_mgr.js`, `README.md`, and `tests/test_economics_pnl.py`.

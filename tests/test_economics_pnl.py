@@ -175,3 +175,29 @@ def test_branch_pnl_request_strictly_forbids_extra_fields() -> None:
         json={"annual_enquiries": 600, "rogue_field": True},
     )
     assert resp.status_code == 422
+
+
+def test_sbi_manager_field_calibrated_preset_reconciles_exact_values() -> None:
+    resp = client.post(
+        "/api/v1/economics/pnl",
+        json={
+            "legacy_clean_hours_per_file": 4.0,
+            "legacy_stalled_hours_per_file": 10.0,
+            "field_calibrated": True,
+        },
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+
+    assert body["field_calibrated"] is True
+    assert body["roi_calibration_badge"] == BADGE_FIELD_CALIBRATED
+
+    cap = body["officer_capacity"]
+    assert cap["legacy_hours_per_year"] == 4560.0
+    assert cap["hours_freed_per_year"] == 3814.8
+    assert cap["hours_freed_pct"] == 83.7
+    assert cap["net_officer_capacity_freed_lakhs"] == 24.21
+
+    assert body["single_cohort_year1"]["total_branch_value_lakhs"] == 34.65
+    assert body["single_cohort_lifecycle_36m"]["total_branch_value_lakhs"] == 35.51
+    assert body["steady_state_reference"]["cgtmse_total_lakhs"] == 45.66
