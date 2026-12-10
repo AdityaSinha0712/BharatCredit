@@ -677,7 +677,7 @@
         caseId: BC.state.case_id,
         voiceMode: BC.state.voice_mode,
         textKn: resp.kannada_nudge_message,
-        clipId: "turn_01_intake_kn",
+        clipId: "turn_04_rekha_nudge_kn",
       });
     } catch (err) {
       if (err && err.status === 403 && err.error_code === "CONSENT_REVOKED") {
@@ -806,10 +806,14 @@
       micBtn.addEventListener("click", async function () {
         updateStepper(1);
         try {
+          const intakeClipId =
+            BC.state.persona_id === "REKHA"
+              ? "turn_04_rekha_nudge_kn"
+              : "turn_01_intake_kn";
           const res = await BC.voice.runAsr({
             caseId: BC.state.case_id,
             voiceMode: BC.state.voice_mode,
-            clipId: "turn_01_intake_kn",
+            clipId: intakeClipId,
             onStatus: function (note) {
               appendTranscript("ಧ್ವನಿ ಮೋಡ್ ಬದಲಾವಣೆ", note, "VOICE_FAILOVER");
             },

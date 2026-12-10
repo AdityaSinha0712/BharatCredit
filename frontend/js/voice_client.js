@@ -90,6 +90,18 @@
     }
   }
 
+  function defaultAsrClipId() {
+    return BC.state && BC.state.persona_id === "REKHA"
+      ? "turn_04_rekha_nudge_kn"
+      : "turn_01_intake_kn";
+  }
+
+  function defaultTtsClipId() {
+    return BC.state && BC.state.persona_id === "REKHA"
+      ? "turn_04_rekha_nudge_kn"
+      : "turn_03_kfs_readout_kn";
+  }
+
   async function fallbackToDemoAsr(caseId, clipId, reason, onStatus) {
     if (typeof onStatus === "function" && reason) {
       onStatus(`${reason} Falling back cleanly to DEMO_CACHED_AUDIO.`);
@@ -97,7 +109,7 @@
     const resp = await BC.api.voiceAsr({
       case_id: caseId,
       voice_mode: "DEMO_CACHED_AUDIO",
-      clip_id: clipId || "turn_01_intake_kn",
+      clip_id: clipId || defaultAsrClipId(),
       source_language: "kn",
     });
     if (resp.audio_url) {
@@ -114,7 +126,7 @@
       case_id: caseId,
       voice_mode: "DEMO_CACHED_AUDIO",
       text_kn: textKn,
-      clip_id: clipId || "turn_03_kfs_readout_kn",
+      clip_id: clipId || defaultTtsClipId(),
       gender: "female",
     });
     if (resp.audio_url) {
@@ -127,7 +139,7 @@
     const opts = options || {};
     const caseId = opts.caseId || BC.state.case_id;
     const mode = opts.voiceMode || BC.state.voice_mode || "DEMO_CACHED_AUDIO";
-    const clipId = opts.clipId || "turn_01_intake_kn";
+    const clipId = opts.clipId || defaultAsrClipId();
     const onStatus = opts.onStatus;
 
     if (mode === "DEMO_CACHED_AUDIO") {
@@ -196,7 +208,7 @@
     const textKn =
       opts.textKn ||
       "ಪ್ರಧಾನ ಮಂತ್ರಿ ಮುದ್ರಾ ಯೋಜನೆ - ಕಿಶೋರ್ ಸಾಲ ₹3,00,000, ಅಡಮಾನ ರಹಿತ ಹಕ್ಕು (RBI/2025-26/206), ಮತ್ತು ಮಾಸಿಕ ಕಂತು ₹9,822.";
-    const clipId = opts.clipId || "turn_03_kfs_readout_kn";
+    const clipId = opts.clipId || defaultTtsClipId();
     const audioEl = opts.audioEl || null;
     const onStatus = opts.onStatus;
 

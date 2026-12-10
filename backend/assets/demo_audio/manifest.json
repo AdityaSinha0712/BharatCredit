@@ -5,9 +5,9 @@
       "clip_id": "turn_01_intake_kn",
       "filename": "turn_01_intake_kn.wav",
       "speaker": "AGENT_2_KANNADA_INTAKE",
-      "kannada_transcript": "ನಮಸ್ಕಾರ ರೇಖಾ ಅವರೇ, ನಿಮ್ಮ ₹1,800 ಚಿನ್ನದ ಸಾಲ ಬಾಕಿ ಪಾವತಿ ಮತ್ತು ಪ್ರತಿ ತಿಂಗಳು ₹18,000 ಯುಪಿಐ ಕ್ಯೂಆರ್ ಬಳಕೆ ಪ್ರಗತಿ ಹೇಗಿದೆ?",
-      "english_translation": "Hello Rekha, how is your progress on clearing the Rs 1,800 gold-loan overdue and routing Rs 18,000 per month onto UPI QR?",
-      "scenario_tag": "SCENARIO_4"
+      "kannada_transcript": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ, ನಿಮ್ಮ ರಾಮನಗರ ಟೈಲರಿಂಗ್ ಬೂಟಿಕ್‌ಗಾಗಿ ₹3,00,000 ಮುದ್ರಾ ಕಿಶೋರ್ ಸಾಲಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸುತ್ತಿದ್ದೀರಾ? ಈಗಿರುವ ಕೈಸಾಲದ ಬಡ್ಡಿ ಮತ್ತು ಮನೆ ಖರ್ಚಿನ ವಿವರ ತಿಳಿಸಿ.",
+      "english_translation": "Hello Savitha, are you applying for a Rs 3,00,000 PMMY Kishore loan for your Ramanagara tailoring boutique? Please share any existing hand-loan interest and monthly household draw.",
+      "scenario_tag": "SCENARIO_1"
     },
     "turn_02_retake_kn": {
       "clip_id": "turn_02_retake_kn",

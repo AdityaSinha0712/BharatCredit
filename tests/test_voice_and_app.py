@@ -373,3 +373,76 @@ def test_demo_cached_audio_manifest_streaming_and_traversal_guard(
 
     traversal_clip = client.get("/api/v1/voice/demo-audio/..%2F..%2FDockerfile")
     assert traversal_clip.status_code == 404
+
+
+def test_savitha_intake_transcript_and_persona_aware_clip_resolution(
+    isolated_client: tuple[TestClient, StateStore],
+) -> None:
+    client, _ = isolated_client
+
+    savitha_explicit = client.post(
+        "/api/v1/voice/asr",
+        json={
+            "case_id": "SAVITHA_CASE_01",
+            "voice_mode": "DEMO_CACHED_AUDIO",
+            "clip_id": "turn_01_intake_kn",
+        },
+    )
+    assert savitha_explicit.status_code == 200
+    s_body = savitha_explicit.json()
+    assert s_body["audio_url"] == "/api/v1/voice/demo-audio/turn_01_intake_kn"
+    assert "ಸವಿತಾ" in s_body["transcript_kn"]
+    assert "Savitha" in s_body["english_translation"]
+    assert "tailoring" in s_body["english_translation"].lower()
+    assert "ರೇಖಾ" not in s_body["transcript_kn"]
+    assert "1,800" not in s_body["transcript_kn"]
+    assert "Rekha" not in s_body["english_translation"]
+    assert "gold-loan" not in s_body["english_translation"].lower()
+
+    savitha_default = client.post(
+        "/api/v1/voice/asr",
+        json={
+            "case_id": "SAVITHA_CASE_02",
+            "voice_mode": "DEMO_CACHED_AUDIO",
+        },
+    )
+    assert savitha_default.status_code == 200
+    assert (
+        savitha_default.json()["audio_url"]
+        == "/api/v1/voice/demo-audio/turn_01_intake_kn"
+    )
+
+    rekha_default = client.post(
+        "/api/v1/voice/asr",
+        json={
+            "case_id": "REKHA_CASE_02",
+            "voice_mode": "DEMO_CACHED_AUDIO",
+        },
+    )
+    assert rekha_default.status_code == 200
+    r_body = rekha_default.json()
+    assert r_body["audio_url"] == "/api/v1/voice/demo-audio/turn_04_rekha_nudge_kn"
+    assert "ರೇಖಾ" in r_body["transcript_kn"]
+    assert "1,800" in r_body["english_translation"]
+
+
+def test_favicon_and_rekha_nudge_clip_wiring(
+    isolated_client: tuple[TestClient, StateStore],
+) -> None:
+    client, _ = isolated_client
+
+    favicon_resp = client.get("/favicon.ico")
+    assert favicon_resp.status_code in (200, 204)
+    assert favicon_resp.status_code != 404
+
+    index_resp = client.get("/")
+    assert index_resp.status_code == 200
+    assert 'rel="icon" type="image/svg+xml" href="data:image/svg+xml,' in index_resp.text
+
+    tab1_js = (REPO_ROOT / "frontend" / "js" / "tab1_facilitator.js").read_text(
+        encoding="utf-8"
+    )
+    assert 'clipId: "turn_04_rekha_nudge_kn"' in tab1_js
+    assert 'BC.state.persona_id === "REKHA"' in tab1_js
+    assert 'clipId: intakeClipId' in tab1_js
+

@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from typing import Literal
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
@@ -53,5 +53,10 @@ app.include_router(mock_dpi.doc_audit_router)
 app.include_router(cognis.router)
 app.include_router(economics.router)
 app.include_router(voice.router)
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> Response:
+    return Response(status_code=204)
+
 
 app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

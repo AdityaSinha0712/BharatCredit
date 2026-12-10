@@ -42,7 +42,7 @@ class VoiceAsrRequest(BaseModel):
     case_id: str = Field(..., min_length=1)
     voice_mode: VoiceMode = "LIVE_BHASHINI"
     audio_base64: str | None = None
-    clip_id: str = "turn_01_intake_kn"
+    clip_id: str | None = None
     source_language: Literal["kn"] = "kn"
 
 
@@ -65,7 +65,7 @@ class VoiceTtsRequest(BaseModel):
     case_id: str = Field(..., min_length=1)
     voice_mode: VoiceMode = "LIVE_BHASHINI"
     text_kn: str = Field(..., min_length=1)
-    clip_id: str = "turn_03_kfs_readout_kn"
+    clip_id: str | None = None
     gender: Literal["female"] = "female"
 
 
@@ -120,6 +120,22 @@ class BhashiniVoiceAdapter:
                 },
             )
         return clip
+
+    @staticmethod
+    def resolve_asr_clip_id(case_id: str, clip_id: str | None) -> str:
+        if clip_id and clip_id.strip():
+            return clip_id.strip()
+        if "REKHA" in case_id.upper():
+            return "turn_04_rekha_nudge_kn"
+        return "turn_01_intake_kn"
+
+    @staticmethod
+    def resolve_tts_clip_id(case_id: str, clip_id: str | None) -> str:
+        if clip_id and clip_id.strip():
+            return clip_id.strip()
+        if "REKHA" in case_id.upper():
+            return "turn_04_rekha_nudge_kn"
+        return "turn_03_kfs_readout_kn"
 
     async def _get_ulca_pipeline_config(
         self, client: httpx.AsyncClient, settings: Settings
@@ -182,7 +198,10 @@ class BhashiniVoiceAdapter:
 
     async def transcribe_asr(self, payload: VoiceAsrRequest) -> VoiceAsrResponse:
         if payload.voice_mode == "DEMO_CACHED_AUDIO":
-            clip = self.get_demo_clip(payload.clip_id)
+            resolved_clip_id = self.resolve_asr_clip_id(
+                payload.case_id, payload.clip_id
+            )
+            clip = self.get_demo_clip(resolved_clip_id)
             return VoiceAsrResponse(
                 case_id=payload.case_id,
                 requested_mode=payload.voice_mode,
@@ -293,7 +312,10 @@ class BhashiniVoiceAdapter:
 
     async def synthesize_tts(self, payload: VoiceTtsRequest) -> VoiceTtsResponse:
         if payload.voice_mode == "DEMO_CACHED_AUDIO":
-            clip = self.get_demo_clip(payload.clip_id)
+            resolved_clip_id = self.resolve_tts_clip_id(
+                payload.case_id, payload.clip_id
+            )
+            clip = self.get_demo_clip(resolved_clip_id)
             return VoiceTtsResponse(
                 case_id=payload.case_id,
                 requested_mode=payload.voice_mode,
