@@ -1,0 +1,697 @@
+{
+  "case_id": "SAVITHA_01",
+  "workflow_id": "cc1b8f78-6c7c-4ece-90f5-a03b6be927cc",
+  "run_id": "e628a5f228644dd78fba877fd51e60f4",
+  "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+  "approval_id": "a569d525-49b5-41f2-b4be-08f250f1ece4",
+  "awakeable_id": "apv_a569d525-49b5-41f2-b4be-08f250f1ece4",
+  "gate_id": "GATE_S1_CONSENT",
+  "pause_sec": 5.0,
+  "resolve_url": "https://inference.studio.lyzr.ai/api/approvals/a569d525-49b5-41f2-b4be-08f250f1ece4/resolve",
+  "trace_id": "e628a5f228644dd78fba877fd51e60f4",
+  "status": "success",
+  "trigger_response": {
+    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "status": "running"
+  },
+  "approval_record": {
+    "id": "a569d525-49b5-41f2-b4be-08f250f1ece4",
+    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "node_name": "GATE_S1_CONSENT",
+    "awakeable_id": "apv_a569d525-49b5-41f2-b4be-08f250f1ece4",
+    "status": "pending",
+    "workflow_name": "cc1b8f78-6c7c-4ece-90f5-a03b6be927cc",
+    "created_at": "2026-12-14T16:37:49.509186Z"
+  },
+  "resolve_response": {
+    "message": "approval approved"
+  },
+  "execution_summary": {
+    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "status": "success",
+    "outputs": {
+      "Tool_A_Consent_Grant": {
+        "0": [
+          {
+            "body": {
+              "detail": {
+                "error_code": "CONSENT_ALREADY_EXISTS",
+                "message": "Consent artefact ID already registered."
+              }
+            },
+            "headers": {
+              "Content-Length": "102",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+            },
+            "statusCode": 409
+          }
+        ]
+      }
+    },
+    "node_outputs": {
+      "Agent1_Orchestrator_S1": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "approval_gate_required": "GATE_S1_CONSENT",
+              "case_id": "SAVITHA_01",
+              "cognis_update": null,
+              "next_state": "GATE_S1",
+              "tool_invocations": []
+            },
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "Agent2_Intake_Consent": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "captured_slots": {
+                "business_type": "Blouse-stitching tailoring shop",
+                "district": "Ramanagara",
+                "informal_monthly_interest_inr": 2500,
+                "informal_principal_inr": 100000,
+                "loan_amount_inr": 300000,
+                "monthly_household_draw_inr": 18000
+              },
+              "consent_ready": false,
+              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+              "informal_debt_detected": true,
+              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+            },
+            "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "GATE_S1_CONSENT": {
+        "0": [
+          {
+            "approved": true,
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "approval_gate_required": "GATE_S1_CONSENT",
+              "case_id": "SAVITHA_01",
+              "cognis_update": null,
+              "next_state": "GATE_S1",
+              "tool_invocations": []
+            },
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "Health_Check": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "statusCode": 200
+          }
+        ]
+      },
+      "Tool_A_Consent_Grant": {
+        "0": [
+          {
+            "body": {
+              "detail": {
+                "error_code": "CONSENT_ALREADY_EXISTS",
+                "message": "Consent artefact ID already registered."
+              }
+            },
+            "headers": {
+              "Content-Length": "102",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+            },
+            "statusCode": 409
+          }
+        ]
+      },
+      "Trigger": {
+        "0": [
+          {
+            "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+            "case_id": "SAVITHA_01",
+            "district": "Ramanagara",
+            "owner_id": "OWNER_SAVITHA_01",
+            "policy_as_of_date": "2026-11-15",
+            "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+            "voice_mode": "DEMO_CACHED_AUDIO"
+          }
+        ]
+      }
+    },
+    "node_inputs": {
+      "Agent1_Orchestrator_S1": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "captured_slots": {
+                "business_type": "Blouse-stitching tailoring shop",
+                "district": "Ramanagara",
+                "informal_monthly_interest_inr": 2500,
+                "informal_principal_inr": 100000,
+                "loan_amount_inr": 300000,
+                "monthly_household_draw_inr": 18000
+              },
+              "consent_ready": false,
+              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+              "informal_debt_detected": true,
+              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+            },
+            "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "Agent2_Intake_Consent": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "statusCode": 200
+          }
+        ]
+      },
+      "GATE_S1_CONSENT": {
+        "0": [
+          {
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "approval_gate_required": "GATE_S1_CONSENT",
+              "case_id": "SAVITHA_01",
+              "cognis_update": null,
+              "next_state": "GATE_S1",
+              "tool_invocations": []
+            },
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "Health_Check": {
+        "0": [
+          {
+            "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+            "case_id": "SAVITHA_01",
+            "district": "Ramanagara",
+            "owner_id": "OWNER_SAVITHA_01",
+            "policy_as_of_date": "2026-11-15",
+            "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+            "voice_mode": "DEMO_CACHED_AUDIO"
+          }
+        ]
+      },
+      "Tool_A_Consent_Grant": {
+        "0": [
+          {
+            "approved": true,
+            "body": {
+              "sqlite_status": "ready",
+              "status": "ok",
+              "version": "1.3.0"
+            },
+            "headers": {
+              "Content-Length": "57",
+              "Content-Type": "application/json",
+              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Server": "railway-hikari",
+              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Railway-Edge": "jfk1",
+              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+            },
+            "output": {
+              "approval_gate_required": "GATE_S1_CONSENT",
+              "case_id": "SAVITHA_01",
+              "cognis_update": null,
+              "next_state": "GATE_S1",
+              "tool_invocations": []
+            },
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "status": "completed",
+            "statusCode": 200
+          }
+        ]
+      },
+      "Trigger": {
+        "0": [
+          {
+            "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+            "case_id": "SAVITHA_01",
+            "district": "Ramanagara",
+            "owner_id": "OWNER_SAVITHA_01",
+            "policy_as_of_date": "2026-11-15",
+            "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+            "voice_mode": "DEMO_CACHED_AUDIO"
+          }
+        ]
+      }
+    },
+    "node_runs": {
+      "Agent1_Orchestrator_S1": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "captured_slots": {
+                    "business_type": "Blouse-stitching tailoring shop",
+                    "district": "Ramanagara",
+                    "informal_monthly_interest_inr": 2500,
+                    "informal_principal_inr": 100000,
+                    "loan_amount_inr": 300000,
+                    "monthly_household_draw_inr": 18000
+                  },
+                  "consent_ready": false,
+                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+                  "informal_debt_detected": true,
+                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+                },
+                "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "case_id": "SAVITHA_01",
+                  "cognis_update": null,
+                  "next_state": "GATE_S1",
+                  "tool_invocations": []
+                },
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "duration_ms": 5480
+        }
+      ],
+      "Agent2_Intake_Consent": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "statusCode": 200
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "captured_slots": {
+                    "business_type": "Blouse-stitching tailoring shop",
+                    "district": "Ramanagara",
+                    "informal_monthly_interest_inr": 2500,
+                    "informal_principal_inr": 100000,
+                    "loan_amount_inr": 300000,
+                    "monthly_household_draw_inr": 18000
+                  },
+                  "consent_ready": false,
+                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+                  "informal_debt_detected": true,
+                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+                },
+                "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "duration_ms": 14345
+        }
+      ],
+      "GATE_S1_CONSENT": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "case_id": "SAVITHA_01",
+                  "cognis_update": null,
+                  "next_state": "GATE_S1",
+                  "tool_invocations": []
+                },
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "approved": true,
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "case_id": "SAVITHA_01",
+                  "cognis_update": null,
+                  "next_state": "GATE_S1",
+                  "tool_invocations": []
+                },
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "duration_ms": 11
+        }
+      ],
+      "Health_Check": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+                "case_id": "SAVITHA_01",
+                "district": "Ramanagara",
+                "owner_id": "OWNER_SAVITHA_01",
+                "policy_as_of_date": "2026-11-15",
+                "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+                "voice_mode": "DEMO_CACHED_AUDIO"
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "statusCode": 200
+              }
+            ]
+          },
+          "duration_ms": 82
+        }
+      ],
+      "Tool_A_Consent_Grant": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "approved": true,
+                "body": {
+                  "sqlite_status": "ready",
+                  "status": "ok",
+                  "version": "1.3.0"
+                },
+                "headers": {
+                  "Content-Length": "57",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                },
+                "output": {
+                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "case_id": "SAVITHA_01",
+                  "cognis_update": null,
+                  "next_state": "GATE_S1",
+                  "tool_invocations": []
+                },
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "status": "completed",
+                "statusCode": 200
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "body": {
+                  "detail": {
+                    "error_code": "CONSENT_ALREADY_EXISTS",
+                    "message": "Consent artefact ID already registered."
+                  }
+                },
+                "headers": {
+                  "Content-Length": "102",
+                  "Content-Type": "application/json",
+                  "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+                  "Server": "railway-hikari",
+                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Railway-Edge": "jfk1",
+                  "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+                },
+                "statusCode": 409
+              }
+            ]
+          },
+          "duration_ms": 107
+        }
+      ],
+      "Trigger": [
+        {
+          "run": 1,
+          "inputs": {
+            "0": [
+              {
+                "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+                "case_id": "SAVITHA_01",
+                "district": "Ramanagara",
+                "owner_id": "OWNER_SAVITHA_01",
+                "policy_as_of_date": "2026-11-15",
+                "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+                "voice_mode": "DEMO_CACHED_AUDIO"
+              }
+            ]
+          },
+          "outputs": {
+            "0": [
+              {
+                "bharatcredit_core_url": "https://bharatcredit-production.up.railway.app",
+                "case_id": "SAVITHA_01",
+                "district": "Ramanagara",
+                "owner_id": "OWNER_SAVITHA_01",
+                "policy_as_of_date": "2026-11-15",
+                "transcript_kn": "ನಮಸ್ಕಾರ, ನಾನು ಸವಿತಾ, ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ ನಡೆಸುತ್ತಿದ್ದೇನೆ. ₹3 ಲಕ್ಷ ಸಾಲ ಬೇಕು. ಮನೆ ಖರ್ಚು ₹18,000, ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ.",
+                "voice_mode": "DEMO_CACHED_AUDIO"
+              }
+            ]
+          },
+          "duration_ms": 51
+        }
+      ]
+    }
+  }
+}

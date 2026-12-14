@@ -25,9 +25,13 @@ APPROVAL_BASE = "https://inference.studio.lyzr.ai"
 
 def _settings(api_key: str, webhook: str) -> Settings:
     return Settings(
+        _env_file=None,
         LYZR_API_KEY=api_key,
         LYZR_SUPERFLOW_WEBHOOK_URL=webhook,
         LYZR_APPROVAL_BASE_URL=APPROVAL_BASE,
+        LYZR_WORKFLOW_ID="",
+        LYZR_WEBHOOK_SECRET="",
+        BHARATCREDIT_CORE_URL="",
     )
 
 
@@ -206,3 +210,95 @@ def test_cli_dry_run_exits_zero_and_labels_non_live() -> None:
     assert result.returncode == 0
     assert "DRY_RUN_PASS" in result.stdout
     assert "NOT a live verification" in result.stdout
+
+
+def test_normalize_approval_base_url_and_async_workflow_redaction(
+    tmp_path: Path,
+) -> None:
+    assert (
+        smoke.normalize_approval_base_url("https://inference.studio.lyzr.ai/api/")
+        == "https://inference.studio.lyzr.ai"
+    )
+    assert (
+        smoke.normalize_approval_base_url("https://inference.studio.lyzr.ai/api")
+        == "https://inference.studio.lyzr.ai"
+    )
+    assert (
+        smoke.normalize_approval_base_url("https://inference.studio.lyzr.ai/")
+        == "https://inference.studio.lyzr.ai"
+    )
+
+    seen_urls: list[str] = []
+    seen_bodies: list[dict[str, object]] = []
+
+    def async_handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        seen_urls.append(f"{request.method} {url}")
+        if request.method == "POST" and url == WEBHOOK_URL:
+            seen_bodies.append(json.loads(request.content))
+            return httpx.Response(
+                202, json={"execution_id": "EXEC_ASYNC_1", "status": "running"}
+            )
+        if request.method == "GET" and url == f"{APPROVAL_BASE}/api/approvals?execution_id=EXEC_ASYNC_1":
+            return httpx.Response(
+                200,
+                json=[
+                    {
+                        "id": "APR_ASYNC_1",
+                        "execution_id": "EXEC_ASYNC_1",
+                        "node_name": "GATE_S1_CONSENT",
+                        "awakeable_id": "apv_APR_ASYNC_1",
+                        "status": "pending",
+                    }
+                ],
+            )
+        if request.method == "POST" and url == f"{APPROVAL_BASE}/api/approvals/APR_ASYNC_1/resolve":
+            seen_bodies.append(json.loads(request.content))
+            return httpx.Response(200, json={"message": "approval approved"})
+        if request.method == "GET" and url == f"{APPROVAL_BASE}/api/executions/EXEC_ASYNC_1":
+            return httpx.Response(
+                200,
+                json={
+                    "execution_id": "EXEC_ASYNC_1",
+                    "status": "success",
+                    "echo_secret": "super-webhook-secret-999",
+                    "echo_key": "super-api-key-111",
+                },
+            )
+        return httpx.Response(404)
+
+    custom_settings = Settings(
+        LYZR_API_KEY="super-api-key-111",
+        LYZR_SUPERFLOW_WEBHOOK_URL=f" {WEBHOOK_URL} ",
+        LYZR_APPROVAL_BASE_URL=f"{APPROVAL_BASE}/api",
+        LYZR_WORKFLOW_ID="wf-uuid-123",
+        LYZR_WEBHOOK_SECRET="super-webhook-secret-999",
+        BHARATCREDIT_CORE_URL="https://bharatcredit-production.up.railway.app",
+    )
+    out_file = tmp_path / "async_trace.json"
+    code = smoke.main(
+        [
+            "--mode",
+            "live",
+            "--pause-sec",
+            "0",
+            "--case-id",
+            "SAVITHA_01",
+            "--out-trace",
+            str(out_file),
+        ],
+        settings=custom_settings,
+        transport=httpx.MockTransport(async_handler),
+    )
+    assert code == 0
+    assert seen_bodies[0]["workflow_id"] == "wf-uuid-123"
+    assert isinstance(seen_bodies[0]["input"], list)
+    assert seen_bodies[0]["input"][0]["case_id"] == "SAVITHA_01"
+    assert seen_bodies[1] == {"approved": True}
+    assert f"POST {APPROVAL_BASE}/api/approvals/APR_ASYNC_1/resolve" in seen_urls
+    assert "/api/api/" not in "".join(seen_urls)
+
+    raw_trace = out_file.read_text(encoding="utf-8")
+    assert "super-api-key-111" not in raw_trace
+    assert "super-webhook-secret-999" not in raw_trace
+
