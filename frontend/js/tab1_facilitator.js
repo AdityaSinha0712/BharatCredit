@@ -324,6 +324,269 @@
     }
   }
 
+  function renderSuperflowProgress(sfResp) {
+    const progressBox = document.getElementById("superflow-node-progress");
+    const s8Box = document.getElementById("superflow-s8-status");
+    const esc = BC.escapeHtml;
+    const nodes = (sfResp && Array.isArray(sfResp.node_progress)
+      ? sfResp.node_progress
+      : BC.state.superflow_node_progress) || [];
+    const halted = Boolean((sfResp && sfResp.halted) || BC.state.superflow_halted);
+    const statusText = (sfResp && (sfResp.next_state || sfResp.status)) || BC.state.superflow_status || "IDLE";
+    const execId = (sfResp && sfResp.execution_id) || BC.state.superflow_execution_id || "—";
+    const modeText = (sfResp && sfResp.mode) || BC.state.superflow_mode || "STANDBY";
+
+    if (progressBox) {
+      const badgeCls = halted
+        ? "badge-danger"
+        : statusText === "success" || statusText === "S9"
+          ? "badge-primary"
+          : statusText === "waiting_for_approval" || statusText === "GATE_S1_CONSENT" || statusText === "GATE_S8_KFS_OTP"
+            ? "badge-warning"
+            : "badge-neutral";
+      const pillsHtml = nodes.length
+        ? nodes
+            .map(function (n) {
+              const cls =
+                n.status === "S_HALT" || n.status === "failed" || n.status === "halted"
+                  ? "badge-danger"
+                  : n.status === "waiting_for_approval"
+                    ? "badge-warning"
+                    : n.status === "completed"
+                      ? "badge-primary"
+                      : "badge-neutral";
+              return `<span class="badge ${cls} mono" style="margin:2px 4px 2px 0;">${esc(n.node_name)}: ${esc(n.status)}</span>`;
+            })
+            .join("")
+        : `<span class="card-subtitle">Awaiting SuperFlow trigger...</span>`;
+
+      progressBox.innerHTML =
+        `<div class="row-between">` +
+        `<strong>Lyzr SuperFlow Live Node Progress (<span class="mono">${esc(modeText)}</span> · <span class="mono">${esc(execId)}</span>)</strong>` +
+        `<span id="superflow-status-badge" class="badge ${badgeCls} mono">${esc(statusText)}</span>` +
+        `</div>` +
+        `<div style="margin-top:6px;">${pillsHtml}</div>` +
+        (sfResp && sfResp.message
+          ? `<div class="card-subtitle" style="margin-top:6px;">${esc(sfResp.message)}</div>`
+          : "");
+    }
+
+    if (s8Box) {
+      if (halted) {
+        s8Box.className = "callout callout-danger";
+        s8Box.innerHTML = `<strong>S_HALT (Fail-Closed):</strong> ${(sfResp && sfResp.message) ? esc(sfResp.message) : "Workflow halted upon gate rejection."}`;
+      } else if (statusText === "S9" || statusText === "success") {
+        s8Box.className = "callout callout-primary";
+        s8Box.innerHTML = `<strong>Gate S8 Approved (${esc(modeText)}):</strong> Execution <span class="mono">${esc(execId)}</span> reached <span class="mono">S9</span>.`;
+      } else if (BC.state.superflow_execution_id) {
+        s8Box.className = "card-subtle";
+        s8Box.innerHTML = `Gate S8 SuperFlow Status (<span class="mono">${esc(modeText)}</span> · <span class="mono">${esc(execId)}</span>): <span class="mono">${esc(statusText)}</span>.`;
+      } else {
+        s8Box.className = "card-subtle";
+        s8Box.textContent = "Gate S8 SuperFlow Approval: Awaiting borrower KFS OTP confirmation.";
+      }
+    }
+  }
+
+  async function pollAndApproveGateS1(execId, caseId, ownerId, attempt) {
+    if (BC.state.superflow_halted || BC.state.consent_status === "REVOKED" || BC.state.case_id !== caseId) {
+      return;
+    }
+    try {
+      const traceResp = await BC.api.getSuperflowTrace(execId, caseId);
+      BC.setState({
+        superflow_status: traceResp.status,
+        superflow_approval_id: traceResp.pending_approval_id || BC.state.superflow_approval_id,
+        superflow_node_progress: traceResp.node_progress || [],
+        superflow_trace: traceResp.trace || null,
+      });
+      renderSuperflowProgress(traceResp);
+      if (traceResp.pending_approval_id && traceResp.pending_gate_id === "GATE_S1_CONSENT") {
+        const apvResp = await BC.api.approveSuperflow({
+          execution_id: execId,
+          approval_id: traceResp.pending_approval_id,
+          case_id: caseId,
+          owner_id: ownerId,
+          gate_id: "GATE_S1_CONSENT",
+          approved: true,
+        });
+        BC.setState({
+          superflow_status: apvResp.next_state || apvResp.status,
+          superflow_approval_id: apvResp.pending_approval_id || null,
+          superflow_node_progress: apvResp.node_progress || [],
+        });
+        renderSuperflowProgress(apvResp);
+        if (BC.tab2 && typeof BC.tab2.syncSuperflowTrace === "function") {
+          BC.tab2.syncSuperflowTrace();
+        }
+        return;
+      }
+      if (!traceResp.halted && traceResp.status !== "success" && attempt < 16) {
+        setTimeout(function () {
+          pollAndApproveGateS1(execId, caseId, ownerId, attempt + 1);
+        }, 2500);
+      }
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  async function syncSuperflowGateS1() {
+    const caseId = BC.state.case_id;
+    const ownerId = BC.state.owner_id;
+    try {
+      const trig = await BC.api.triggerSuperflow({
+        case_id: caseId,
+        owner_id: ownerId,
+        persona_id: BC.state.persona_id,
+        district: BC.state.district,
+        policy_as_of_date: BC.state.policy_as_of_date,
+        voice_mode: BC.state.voice_mode,
+        missing_udyam: BC.state.missing_udyam_toggle,
+        selected_guarantee: BC.state.selected_guarantee,
+      });
+      BC.setState({
+        superflow_execution_id: trig.execution_id,
+        superflow_approval_id: trig.approval_id,
+        superflow_mode: trig.mode,
+        superflow_status: trig.status,
+        superflow_halted: Boolean(trig.halted),
+        superflow_node_progress: trig.node_progress || [],
+      });
+      renderSuperflowProgress(trig);
+
+      if (trig.approval_id && trig.gate_id === "GATE_S1_CONSENT") {
+        const apv = await BC.api.approveSuperflow({
+          execution_id: trig.execution_id,
+          approval_id: trig.approval_id,
+          case_id: caseId,
+          owner_id: ownerId,
+          gate_id: "GATE_S1_CONSENT",
+          approved: true,
+        });
+        BC.setState({
+          superflow_status: apv.next_state || apv.status,
+          superflow_approval_id: apv.pending_approval_id || null,
+          superflow_halted: Boolean(apv.halted),
+          superflow_node_progress: apv.node_progress || [],
+        });
+        renderSuperflowProgress(apv);
+      } else if (!trig.halted && trig.mode === "LIVE_LYZR") {
+        setTimeout(function () {
+          pollAndApproveGateS1(trig.execution_id, caseId, ownerId, 0);
+        }, 2500);
+      }
+      if (BC.tab2 && typeof BC.tab2.syncSuperflowTrace === "function") {
+        BC.tab2.syncSuperflowTrace();
+      }
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  async function syncSuperflowGateS8(otp) {
+    const execId = BC.state.superflow_execution_id || `offline-${BC.state.case_id}`;
+    try {
+      const apv = await BC.api.approveSuperflow({
+        execution_id: execId,
+        approval_id: BC.state.superflow_approval_id,
+        case_id: BC.state.case_id,
+        owner_id: BC.state.owner_id,
+        gate_id: "GATE_S8_KFS_OTP",
+        approved: true,
+        otp_code: otp,
+      });
+      BC.setState({
+        superflow_execution_id: apv.execution_id,
+        superflow_mode: apv.mode,
+        superflow_status: apv.next_state || apv.status,
+        superflow_approval_id: apv.pending_approval_id || null,
+        superflow_halted: Boolean(apv.halted),
+        superflow_node_progress: apv.node_progress || [],
+      });
+      renderSuperflowProgress(apv);
+      if (BC.tab2 && typeof BC.tab2.syncSuperflowTrace === "function") {
+        BC.tab2.syncSuperflowTrace();
+      }
+      return apv;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  async function handleRejectSuperflowGate(gateId) {
+    const revBanner = document.getElementById("revoked-403-banner");
+    const receiptCard = document.getElementById("sandbox-receipt-card");
+    const submitCbsBtn = document.getElementById("btn-submit-sandbox-cbs");
+    let execId = BC.state.superflow_execution_id;
+    let approvalId = BC.state.superflow_approval_id;
+
+    try {
+      if (!execId) {
+        const trig = await BC.api.triggerSuperflow({
+          case_id: BC.state.case_id,
+          owner_id: BC.state.owner_id,
+          persona_id: BC.state.persona_id,
+          district: BC.state.district,
+          policy_as_of_date: BC.state.policy_as_of_date,
+          voice_mode: BC.state.voice_mode,
+          missing_udyam: BC.state.missing_udyam_toggle,
+          selected_guarantee: BC.state.selected_guarantee,
+        });
+        execId = trig.execution_id;
+        approvalId = trig.approval_id;
+      }
+
+      const haltResp = await BC.api.approveSuperflow({
+        execution_id: execId,
+        approval_id: approvalId,
+        case_id: BC.state.case_id,
+        owner_id: BC.state.owner_id,
+        gate_id: gateId,
+        approved: false,
+        rejection_reason: `Fail-closed rejection by operator/borrower at ${gateId}.`,
+      });
+
+      BC.setState({
+        consent_status: "REVOKED",
+        superflow_execution_id: haltResp.execution_id,
+        superflow_mode: haltResp.mode,
+        superflow_status: "S_HALT",
+        superflow_halted: true,
+        superflow_approval_id: null,
+        superflow_node_progress: haltResp.node_progress || [],
+        latest_rebit_aa: null,
+        latest_dossier: null,
+      });
+      renderSuperflowProgress(haltResp);
+      renderPersonaChrome();
+
+      if (submitCbsBtn) {
+        submitCbsBtn.disabled = true;
+      }
+      if (revBanner) {
+        revBanner.classList.remove("hidden");
+        revBanner.className = "callout callout-danger";
+        revBanner.innerHTML =
+          `<strong>S_HALT (Fail-Closed at ${BC.escapeHtml(gateId)}):</strong> ${BC.escapeHtml(haltResp.message)}`;
+      }
+      if (gateId === "GATE_S8_KFS_OTP" && receiptCard) {
+        receiptCard.classList.remove("hidden");
+        receiptCard.className = "callout callout-danger";
+        receiptCard.innerHTML =
+          `<strong>S_HALT — Gate S8 Rejected:</strong> ${BC.escapeHtml(haltResp.message)} CBS submission blocked fail-closed.`;
+      }
+      if (BC.tab2) {
+        BC.tab2.renderRevokedTab2();
+      }
+    } catch (err) {
+      BC.api.renderErrorBanner(
+        gateId === "GATE_S8_KFS_OTP" ? receiptCard : revBanner,
+        err
+      );
+    }
+  }
+
   async function handleApproveConsent() {
     const revBanner = document.getElementById("revoked-403-banner");
     const preview = document.getElementById("rebit-summary-preview");
@@ -389,6 +652,7 @@
         await loadRekhaCounterfactuals();
         await persistRekhaCognisMilestones();
       }
+      syncSuperflowGateS1();
       updateStepper(5);
     } catch (err) {
       BC.api.renderErrorBanner(revBanner, err, handleApproveConsent);
@@ -549,6 +813,16 @@
     const receiptCard = document.getElementById("sandbox-receipt-card");
     const otp = otpInput ? otpInput.value.trim() : "";
 
+    if (BC.state.superflow_halted || BC.state.consent_status === "REVOKED") {
+      if (receiptCard) {
+        receiptCard.classList.remove("hidden");
+        receiptCard.className = "callout callout-danger";
+        receiptCard.innerHTML =
+          "<strong>S_HALT / 403 CONSENT_REVOKED:</strong> Session halted fail-closed; sandbox CBS submission is blocked.";
+      }
+      return;
+    }
+
     if (!/^\d{6}$/.test(otp)) {
       if (receiptCard) {
         receiptCard.classList.remove("hidden");
@@ -570,6 +844,7 @@
         gate_s8_otp_verified: true,
       });
       BC.setState({ latest_cbs_receipt: resp });
+      syncSuperflowGateS8(otp);
       updateStepper(8);
 
       if (receiptCard) {
@@ -700,11 +975,14 @@
     const receiptCard = document.getElementById("sandbox-receipt-card");
     const nudgeOut = document.getElementById("rekha-nudge-output");
     const preview = document.getElementById("rebit-summary-preview");
+    const submitCbsBtn = document.getElementById("btn-submit-sandbox-cbs");
 
     if (revBanner) revBanner.classList.add("hidden");
     if (modal) modal.classList.add("hidden");
     if (receiptCard) receiptCard.classList.add("hidden");
     if (nudgeOut) nudgeOut.classList.add("hidden");
+    if (submitCbsBtn) submitCbsBtn.disabled = false;
+    renderSuperflowProgress(null);
     if (preview) {
       preview.innerHTML =
         `<div class="row-between"><strong>ReBIT DEPOSIT v1.1.3 Summary (Sandbox)</strong>` +
@@ -839,6 +1117,13 @@
       approveBtn.addEventListener("click", handleApproveConsent);
     }
 
+    const rejectS1Btn = document.getElementById("btn-reject-consent-s1");
+    if (rejectS1Btn) {
+      rejectS1Btn.addEventListener("click", function () {
+        handleRejectSuperflowGate("GATE_S1_CONSENT");
+      });
+    }
+
     const revokeBtn = document.getElementById("btn-revoke-purge");
     if (revokeBtn) {
       revokeBtn.addEventListener("click", handleRevokePurge);
@@ -916,6 +1201,13 @@
       submitCbsBtn.addEventListener("click", handleSubmitSandboxCbs);
     }
 
+    const rejectS8Btn = document.getElementById("btn-reject-gate-s8");
+    if (rejectS8Btn) {
+      rejectS8Btn.addEventListener("click", function () {
+        handleRejectSuperflowGate("GATE_S8_KFS_OTP");
+      });
+    }
+
     const nudgeBtn = document.getElementById("btn-simulate-7d-nudge");
     if (nudgeBtn) {
       nudgeBtn.addEventListener("click", handleSimulate7dNudge);
@@ -938,6 +1230,9 @@
     syncPolicyAndUli: syncPolicyAndUli,
     handleApproveConsent: handleApproveConsent,
     handleRevokePurge: handleRevokePurge,
+    handleRejectSuperflowGate: handleRejectSuperflowGate,
+    syncSuperflowGateS1: syncSuperflowGateS1,
+    syncSuperflowGateS8: syncSuperflowGateS8,
     runDocAudit: runDocAudit,
   };
 })(window);

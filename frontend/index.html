@@ -185,9 +185,20 @@
               <button id="btn-approve-consent-103" class="btn btn-primary" type="button">
                 Approve Purpose Code 103 Fetch
               </button>
+              <button id="btn-reject-consent-s1" class="btn btn-warning" type="button">
+                Reject Gate S1 (Halt S_HALT)
+              </button>
               <button id="btn-revoke-purge" class="btn btn-danger" type="button">
                 Revoke Consent &amp; Delete My Data
               </button>
+            </div>
+
+            <div id="superflow-node-progress" class="card-subtle" style="margin-top: 10px;">
+              <div class="row-between">
+                <strong>Lyzr SuperFlow Live Node Progress</strong>
+                <span id="superflow-status-badge" class="badge badge-neutral mono">IDLE</span>
+              </div>
+              <p class="card-subtitle" style="margin-top: 6px;">Approve Purpose Code 103 to trigger SuperFlow DAG (S1 -> GATE_S1 -> Tool A-E -> GATE_S8).</p>
             </div>
 
             <div id="rebit-summary-preview" class="card-subtle" style="margin-top: 12px;">
@@ -403,6 +414,13 @@
               <button id="btn-submit-sandbox-cbs" class="btn btn-primary" type="button">
                 Approve &amp; Submit Sandbox Application
               </button>
+              <button id="btn-reject-gate-s8" class="btn btn-danger" type="button">
+                Reject KFS / OTP (Halt S_HALT)
+              </button>
+            </div>
+
+            <div id="superflow-s8-status" class="card-subtle" style="margin-top: 10px;">
+              Gate S8 SuperFlow Approval: Awaiting borrower KFS OTP confirmation.
             </div>
 
             <div id="sandbox-receipt-card" class="callout callout-primary hidden" style="margin-top: 12px;">

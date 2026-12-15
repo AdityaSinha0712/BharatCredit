@@ -340,6 +340,28 @@
     }
   }
 
+  async function syncSuperflowTrace() {
+    const execId = BC.state.superflow_execution_id || `offline-${BC.state.case_id}`;
+    try {
+      const traceResp = await BC.api.getSuperflowTrace(execId, BC.state.case_id);
+      BC.setState({
+        superflow_trace: traceResp.trace || null,
+        superflow_mode: traceResp.mode || BC.state.superflow_mode,
+        superflow_status: BC.state.superflow_halted
+          ? "S_HALT"
+          : traceResp.status || BC.state.superflow_status,
+        superflow_node_progress:
+          BC.state.superflow_node_progress && BC.state.superflow_node_progress.length > 0
+            ? BC.state.superflow_node_progress
+            : traceResp.node_progress || [],
+      });
+      renderAuditDrawer();
+      return traceResp;
+    } catch (_err) {
+      return null;
+    }
+  }
+
   function renderAuditDrawer() {
     const logsEl = document.getElementById("audit-verbatim-logs");
     const rebitEl = document.getElementById("audit-rebit-json");
@@ -441,6 +463,14 @@
               ? BC.state.latest_erasure_receipt.erasure_receipt_id
               : null,
           },
+          superflow_live_execution: {
+            execution_id: BC.state.superflow_execution_id,
+            mode: BC.state.superflow_mode,
+            status: BC.state.superflow_status,
+            halted: Boolean(BC.state.superflow_halted),
+            pending_approval_id: BC.state.superflow_approval_id,
+            node_progress: BC.state.superflow_node_progress || [],
+          },
         },
         null,
         2
@@ -458,7 +488,9 @@
 
     if (dscrBadge) {
       dscrBadge.className = "badge badge-danger mono";
-      dscrBadge.textContent = "403 CONSENT_REVOKED";
+      dscrBadge.textContent = BC.state.superflow_halted
+        ? "S_HALT · 403 BLOCKED"
+        : "403 CONSENT_REVOKED";
     }
     if (bcriScore) {
       bcriScore.className = "badge badge-danger mono";
@@ -771,7 +803,7 @@
           ? "Close Back-Stage Audit Drawer"
           : "Open Back-Stage Audit Drawer";
         if (willOpen) {
-          await refreshReAuditLog();
+          await Promise.all([refreshReAuditLog(), syncSuperflowTrace()]);
           renderAuditDrawer();
         }
       });
@@ -789,6 +821,7 @@
     syncBranchPnl: syncBranchPnl,
     syncFairnessAudit: syncFairnessAudit,
     refreshReAuditLog: refreshReAuditLog,
+    syncSuperflowTrace: syncSuperflowTrace,
     renderDossier: renderDossier,
     renderRevokedTab2: renderRevokedTab2,
     renderAuditDrawer: renderAuditDrawer,

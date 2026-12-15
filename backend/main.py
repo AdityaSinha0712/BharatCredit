@@ -6,7 +6,7 @@ from fastapi import Depends, FastAPI, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 
-from backend.routers import cognis, economics, mock_dpi, voice
+from backend.routers import cognis, economics, mock_dpi, superflow, voice
 from backend.state_store import StateStore
 from backend.tools import (
     tool_a_consent,
@@ -53,6 +53,7 @@ app.include_router(mock_dpi.doc_audit_router)
 app.include_router(cognis.router)
 app.include_router(economics.router)
 app.include_router(voice.router)
+app.include_router(superflow.router)
 
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> Response:

@@ -251,6 +251,25 @@
     getKfsPdfUrl: function (caseId, personaId) {
       return `${apiBase()}/api/v1/tools/e/download/kfs/${encodeURIComponent(caseId)}.pdf?persona_id=${encodeURIComponent(personaId || "SAVITHA")}`;
     },
+
+    triggerSuperflow: function (payload) {
+      return requestJson("/api/v1/superflow/trigger", {
+        method: "POST",
+        body: payload,
+      });
+    },
+
+    approveSuperflow: function (payload) {
+      return requestJson("/api/v1/superflow/approve", {
+        method: "POST",
+        body: payload,
+      });
+    },
+
+    getSuperflowTrace: function (executionId, caseId) {
+      const qs = caseId ? `?case_id=${encodeURIComponent(caseId)}` : "";
+      return requestJson(`/api/v1/superflow/trace/${encodeURIComponent(executionId)}${qs}`);
+    },
   };
 
   BC.api = api;

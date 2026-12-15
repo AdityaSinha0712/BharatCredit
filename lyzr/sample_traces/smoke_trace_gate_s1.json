@@ -1,54 +1,57 @@
 {
   "case_id": "SAVITHA_01",
   "workflow_id": "cc1b8f78-6c7c-4ece-90f5-a03b6be927cc",
-  "run_id": "e628a5f228644dd78fba877fd51e60f4",
-  "execution_id": "e628a5f228644dd78fba877fd51e60f4",
-  "approval_id": "a569d525-49b5-41f2-b4be-08f250f1ece4",
-  "awakeable_id": "apv_a569d525-49b5-41f2-b4be-08f250f1ece4",
+  "run_id": "f17549c3254335b81ee60b74e11a8ef5",
+  "execution_id": "f17549c3254335b81ee60b74e11a8ef5",
+  "approval_id": "7601a9b9-4504-4748-8e2c-dc352fbf8cac",
+  "awakeable_id": "apv_7601a9b9-4504-4748-8e2c-dc352fbf8cac",
   "gate_id": "GATE_S1_CONSENT",
   "pause_sec": 5.0,
-  "resolve_url": "https://inference.studio.lyzr.ai/api/approvals/a569d525-49b5-41f2-b4be-08f250f1ece4/resolve",
-  "trace_id": "e628a5f228644dd78fba877fd51e60f4",
+  "resolve_url": "https://inference.studio.lyzr.ai/api/approvals/7601a9b9-4504-4748-8e2c-dc352fbf8cac/resolve",
+  "trace_id": "f17549c3254335b81ee60b74e11a8ef5",
   "status": "success",
   "trigger_response": {
-    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "execution_id": "f17549c3254335b81ee60b74e11a8ef5",
     "status": "running"
   },
   "approval_record": {
-    "id": "a569d525-49b5-41f2-b4be-08f250f1ece4",
-    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "id": "7601a9b9-4504-4748-8e2c-dc352fbf8cac",
+    "execution_id": "f17549c3254335b81ee60b74e11a8ef5",
     "node_name": "GATE_S1_CONSENT",
-    "awakeable_id": "apv_a569d525-49b5-41f2-b4be-08f250f1ece4",
+    "awakeable_id": "apv_7601a9b9-4504-4748-8e2c-dc352fbf8cac",
     "status": "pending",
     "workflow_name": "cc1b8f78-6c7c-4ece-90f5-a03b6be927cc",
-    "created_at": "2026-12-14T16:37:49.509186Z"
+    "created_at": "2026-12-14T18:09:24.767059Z"
   },
   "resolve_response": {
     "message": "approval approved"
   },
   "execution_summary": {
-    "execution_id": "e628a5f228644dd78fba877fd51e60f4",
+    "execution_id": "f17549c3254335b81ee60b74e11a8ef5",
     "status": "success",
     "outputs": {
       "Tool_A_Consent_Grant": {
         "0": [
           {
             "body": {
-              "detail": {
-                "error_code": "CONSENT_ALREADY_EXISTS",
-                "message": "Consent artefact ID already registered."
-              }
+              "case_id": "SAVITHA_01",
+              "consent_artefact_id": "aa_SAVITHA_01_wf-Agent1_Orchestrator_S1-20261214180922",
+              "expires_at_ist": "2026-12-31T23:59:59+05:30",
+              "fetch_type": "ONETIME",
+              "purpose_code": "103",
+              "status": "ACTIVE",
+              "verified": true
             },
             "headers": {
-              "Content-Length": "102",
+              "Content-Length": "226",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:31 GMT",
               "Server": "railway-hikari",
-              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Hikari-Trace": "jfk1.aghq",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+              "X-Railway-Request-Id": "GqDcQkwbQaWKtYNnBT7zVQ"
             },
-            "statusCode": 409
+            "statusCode": 200
           }
         ]
       }
@@ -65,20 +68,20 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
-              "approval_gate_required": "GATE_S1_CONSENT",
+              "approval_gate_required": null,
               "case_id": "SAVITHA_01",
               "cognis_update": null,
-              "next_state": "GATE_S1",
+              "next_state": "S1",
               "tool_invocations": []
             },
-            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
             "status": "completed",
             "statusCode": 200
           }
@@ -95,11 +98,11 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
               "captured_slots": {
@@ -111,9 +114,9 @@
                 "monthly_household_draw_inr": 18000
               },
               "consent_ready": false,
-              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. This information helps avoid harmful EMI over-burden; no calculation or eligibility decision is made. The standalone DPDP Act 2023 / DPDP Rules 2025 Rule 3 notice is presented: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; Sahamati v2.2.0 protections CC016 (revocable anytime), CC017 (data life separate from consent life), and CC032 (standalone, no wrapper or bundled cross-sell); immediate fail-closed blocking and financial-memory purge on “Revoke Consent,” with comparable ease; no guarantee of loan sanction. The user has not explicitly affirmed consent, so consent is not ready.",
               "informal_debt_detected": true,
-              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ಮಾಹಿತಿ EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರ ಮಾಡುವುದಿಲ್ಲ.\n\n**DPDP Act 2023 / DPDP Rules 2025 — Rule 3 ಸ್ವತಂತ್ರ ಸೂಚನೆ:** ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು AA ಮೂಲಕ **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ ಪಡೆಯಲಾಗುತ್ತದೆ; ಮರುಮರು ಅಥವಾ ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. Sahamati v2.2.0 ರಕ್ಷಣೆಯಂತೆ ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ wrapper ಅಥವಾ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದೂ ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾತಿಗೆ lender ಅಥವಾ platform ಯಾವುದೇ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
             },
             "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
             "status": "completed",
@@ -133,20 +136,20 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
-              "approval_gate_required": "GATE_S1_CONSENT",
+              "approval_gate_required": null,
               "case_id": "SAVITHA_01",
               "cognis_update": null,
-              "next_state": "GATE_S1",
+              "next_state": "S1",
               "tool_invocations": []
             },
-            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
             "status": "completed",
             "statusCode": 200
           }
@@ -163,11 +166,11 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "statusCode": 200
           }
@@ -177,21 +180,24 @@
         "0": [
           {
             "body": {
-              "detail": {
-                "error_code": "CONSENT_ALREADY_EXISTS",
-                "message": "Consent artefact ID already registered."
-              }
+              "case_id": "SAVITHA_01",
+              "consent_artefact_id": "aa_SAVITHA_01_wf-Agent1_Orchestrator_S1-20261214180922",
+              "expires_at_ist": "2026-12-31T23:59:59+05:30",
+              "fetch_type": "ONETIME",
+              "purpose_code": "103",
+              "status": "ACTIVE",
+              "verified": true
             },
             "headers": {
-              "Content-Length": "102",
+              "Content-Length": "226",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:31 GMT",
               "Server": "railway-hikari",
-              "X-Hikari-Trace": "jfk1.pqzh",
+              "X-Hikari-Trace": "jfk1.aghq",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+              "X-Railway-Request-Id": "GqDcQkwbQaWKtYNnBT7zVQ"
             },
-            "statusCode": 409
+            "statusCode": 200
           }
         ]
       },
@@ -221,11 +227,11 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
               "captured_slots": {
@@ -237,9 +243,9 @@
                 "monthly_household_draw_inr": 18000
               },
               "consent_ready": false,
-              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+              "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. This information helps avoid harmful EMI over-burden; no calculation or eligibility decision is made. The standalone DPDP Act 2023 / DPDP Rules 2025 Rule 3 notice is presented: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; Sahamati v2.2.0 protections CC016 (revocable anytime), CC017 (data life separate from consent life), and CC032 (standalone, no wrapper or bundled cross-sell); immediate fail-closed blocking and financial-memory purge on “Revoke Consent,” with comparable ease; no guarantee of loan sanction. The user has not explicitly affirmed consent, so consent is not ready.",
               "informal_debt_detected": true,
-              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+              "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ಮಾಹಿತಿ EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರ ಮಾಡುವುದಿಲ್ಲ.\n\n**DPDP Act 2023 / DPDP Rules 2025 — Rule 3 ಸ್ವತಂತ್ರ ಸೂಚನೆ:** ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು AA ಮೂಲಕ **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ ಪಡೆಯಲಾಗುತ್ತದೆ; ಮರುಮರು ಅಥವಾ ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. Sahamati v2.2.0 ರಕ್ಷಣೆಯಂತೆ ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ wrapper ಅಥವಾ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದೂ ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾತಿಗೆ lender ಅಥವಾ platform ಯಾವುದೇ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
             },
             "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
             "status": "completed",
@@ -258,11 +264,11 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "statusCode": 200
           }
@@ -279,20 +285,20 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
-              "approval_gate_required": "GATE_S1_CONSENT",
+              "approval_gate_required": null,
               "case_id": "SAVITHA_01",
               "cognis_update": null,
-              "next_state": "GATE_S1",
+              "next_state": "S1",
               "tool_invocations": []
             },
-            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
             "status": "completed",
             "statusCode": 200
           }
@@ -323,20 +329,20 @@
             "headers": {
               "Content-Length": "57",
               "Content-Type": "application/json",
-              "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+              "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
               "Server": "railway-hikari",
               "X-Hikari-Trace": "jfk1.pqzh",
               "X-Railway-Edge": "jfk1",
-              "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+              "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
             },
             "output": {
-              "approval_gate_required": "GATE_S1_CONSENT",
+              "approval_gate_required": null,
               "case_id": "SAVITHA_01",
               "cognis_update": null,
-              "next_state": "GATE_S1",
+              "next_state": "S1",
               "tool_invocations": []
             },
-            "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+            "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
             "status": "completed",
             "statusCode": 200
           }
@@ -371,11 +377,11 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
                   "captured_slots": {
@@ -387,9 +393,9 @@
                     "monthly_household_draw_inr": 18000
                   },
                   "consent_ready": false,
-                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. This information helps avoid harmful EMI over-burden; no calculation or eligibility decision is made. The standalone DPDP Act 2023 / DPDP Rules 2025 Rule 3 notice is presented: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; Sahamati v2.2.0 protections CC016 (revocable anytime), CC017 (data life separate from consent life), and CC032 (standalone, no wrapper or bundled cross-sell); immediate fail-closed blocking and financial-memory purge on “Revoke Consent,” with comparable ease; no guarantee of loan sanction. The user has not explicitly affirmed consent, so consent is not ready.",
                   "informal_debt_detected": true,
-                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ಮಾಹಿತಿ EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರ ಮಾಡುವುದಿಲ್ಲ.\n\n**DPDP Act 2023 / DPDP Rules 2025 — Rule 3 ಸ್ವತಂತ್ರ ಸೂಚನೆ:** ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು AA ಮೂಲಕ **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ ಪಡೆಯಲಾಗುತ್ತದೆ; ಮರುಮರು ಅಥವಾ ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. Sahamati v2.2.0 ರಕ್ಷಣೆಯಂತೆ ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ wrapper ಅಥವಾ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದೂ ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾತಿಗೆ lender ಅಥವಾ platform ಯಾವುದೇ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
                 },
                 "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
                 "status": "completed",
@@ -408,26 +414,26 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
-                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "approval_gate_required": null,
                   "case_id": "SAVITHA_01",
                   "cognis_update": null,
-                  "next_state": "GATE_S1",
+                  "next_state": "S1",
                   "tool_invocations": []
                 },
-                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
                 "status": "completed",
                 "statusCode": 200
               }
             ]
           },
-          "duration_ms": 5480
+          "duration_ms": 2230
         }
       ],
       "Agent2_Intake_Consent": [
@@ -444,11 +450,11 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "statusCode": 200
               }
@@ -465,11 +471,11 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
                   "captured_slots": {
@@ -481,9 +487,9 @@
                     "monthly_household_draw_inr": 18000
                   },
                   "consent_ready": false,
-                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. The information supports avoiding harmful EMI over-burden; no calculation or eligibility determination is made. The standalone DPDP Rule 3 notice has been given: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; revocability anytime (CC016), data life separated (CC017), standalone consent without bundled cross-sell (CC032), and immediate fail-closed blocking plus financial-memory purge upon revocation, with comparable ease. Loan sanction is not guaranteed. This message repeats the intake facts but does not affirm consent; asking for explicit confirmation.",
+                  "english_summary": "Recorded: blouse-stitching shop in Ramanagara; requested loan ₹300,000; monthly household draw ₹18,000; informal hand-loan principal ₹100,000 with ₹2,500 monthly interest. This information helps avoid harmful EMI over-burden; no calculation or eligibility decision is made. The standalone DPDP Act 2023 / DPDP Rules 2025 Rule 3 notice is presented: one-time (ONETIME) AA fetch under Purpose Code 103 with no recurring monitoring; Sahamati v2.2.0 protections CC016 (revocable anytime), CC017 (data life separate from consent life), and CC032 (standalone, no wrapper or bundled cross-sell); immediate fail-closed blocking and financial-memory purge on “Revoke Consent,” with comparable ease; no guarantee of loan sanction. The user has not explicitly affirmed consent, so consent is not ready.",
                   "informal_debt_detected": true,
-                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ವಿವರಗಳು EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ; ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರವನ್ನು ಇಲ್ಲಿ ಮಾಡುತ್ತಿಲ್ಲ.\n\nನೀವು ಈಗಾಗಲೇ ನೋಡಿದ ಸ್ವತಂತ್ರ DPDP Rule 3 ಸೂಚನೆಯ ಮುಖ್ಯ ಅಂಶಗಳು: AA ಮೂಲಕ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವುದು **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ; ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಮುಂದಿನ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದು ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾಗುವ ಖಾತರಿ ಇಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
+                  "kannada_response": "ನಮಸ್ಕಾರ ಸವಿತಾ ಅವರೇ. ನಿಮ್ಮ ವಿವರಗಳು ದಾಖಲೆಯಲ್ಲಿವೆ: ರಾಮನಗರದಲ್ಲಿ ಬ್ಲೌಸ್ ಸ್ಟಿಚಿಂಗ್ ಅಂಗಡಿ, ₹3 ಲಕ್ಷ ಸಾಲದ ಬೇಡಿಕೆ, ತಿಂಗಳಿಗೆ ₹18,000 ಮನೆ ಖರ್ಚು, ಮತ್ತು ₹1 ಲಕ್ಷ ಕೈ ಸಾಲಕ್ಕೆ ತಿಂಗಳಿಗೆ ₹2,500 ಬಡ್ಡಿ. ಈ ಮಾಹಿತಿ EMI ಹೊರೆ ಹೆಚ್ಚಾಗದಂತೆ ಪರಿಶೀಲಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ; ಇಲ್ಲಿ ಯಾವುದೇ ಲೆಕ್ಕ ಅಥವಾ ಸಾಲದ ಅರ್ಹತೆ ನಿರ್ಧಾರ ಮಾಡುವುದಿಲ್ಲ.\n\n**DPDP Act 2023 / DPDP Rules 2025 — Rule 3 ಸ್ವತಂತ್ರ ಸೂಚನೆ:** ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು AA ಮೂಲಕ **ಒಂದು ಬಾರಿ ಮಾತ್ರ (ONETIME), Purpose Code 103** ಅಡಿಯಲ್ಲಿ ಪಡೆಯಲಾಗುತ್ತದೆ; ಮರುಮರು ಅಥವಾ ನಿರಂತರ ಖಾತೆ ಮೇಲ್ವಿಚಾರಣೆ ಇಲ್ಲ. Sahamati v2.2.0 ರಕ್ಷಣೆಯಂತೆ ಒಪ್ಪಿಗೆಯನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು (**CC016**), ಡೇಟಾ ಉಳಿಸುವ ಅವಧಿ ಒಪ್ಪಿಗೆಯ ಅವಧಿಯಿಂದ ಪ್ರತ್ಯೇಕ (**CC017**), ಮತ್ತು ಇದು ಯಾವುದೇ wrapper ಅಥವಾ bundled cross-sell ಒಪ್ಪಿಗೆಯಿಲ್ಲದ ಸ್ವತಂತ್ರ ಒಪ್ಪಿಗೆ (**CC032**). “Revoke Consent” ಮಾಡಿದರೆ backend ತಕ್ಷಣ fail-closed ಆಗಿ ಬಳಕೆಯನ್ನು ತಡೆದು ಹಣಕಾಸು ಮೆಮೊರಿಯನ್ನು ಅಳಿಸುತ್ತದೆ; ಹಿಂಪಡೆಯುವುದೂ ಒಪ್ಪಿಗೆ ನೀಡುವಷ್ಟೇ ಸುಲಭ. ಸಾಲ ಮಂಜೂರಾತಿಗೆ lender ಅಥವಾ platform ಯಾವುದೇ ಖಾತರಿ ನೀಡುವುದಿಲ್ಲ. ಈ ಒಂದು-ಬಾರಿಯ ಬ್ಯಾಂಕ್ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಪಡೆಯುವಿಕೆಗೆ ನೀವು ಸ್ಪಷ್ಟವಾಗಿ ಒಪ್ಪುತ್ತೀರಾ?"
                 },
                 "session_id": "wf-key-cc1b8f78-6c7c-4ece-90f5-a03b6be927cc-SAVITHA_01",
                 "status": "completed",
@@ -491,7 +497,7 @@
               }
             ]
           },
-          "duration_ms": 14345
+          "duration_ms": 6536
         }
       ],
       "GATE_S1_CONSENT": [
@@ -508,20 +514,20 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
-                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "approval_gate_required": null,
                   "case_id": "SAVITHA_01",
                   "cognis_update": null,
-                  "next_state": "GATE_S1",
+                  "next_state": "S1",
                   "tool_invocations": []
                 },
-                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
                 "status": "completed",
                 "statusCode": 200
               }
@@ -539,20 +545,20 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
-                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "approval_gate_required": null,
                   "case_id": "SAVITHA_01",
                   "cognis_update": null,
-                  "next_state": "GATE_S1",
+                  "next_state": "S1",
                   "tool_invocations": []
                 },
-                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
                 "status": "completed",
                 "statusCode": 200
               }
@@ -588,17 +594,17 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "statusCode": 200
               }
             ]
           },
-          "duration_ms": 82
+          "duration_ms": 144
         }
       ],
       "Tool_A_Consent_Grant": [
@@ -616,20 +622,20 @@
                 "headers": {
                   "Content-Length": "57",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:29 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:15 GMT",
                   "Server": "railway-hikari",
                   "X-Hikari-Trace": "jfk1.pqzh",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "t7ziDRlVSfmOj4G0O8poTA"
+                  "X-Railway-Request-Id": "BfKEJ5C-S-CNXOxhaP71AA"
                 },
                 "output": {
-                  "approval_gate_required": "GATE_S1_CONSENT",
+                  "approval_gate_required": null,
                   "case_id": "SAVITHA_01",
                   "cognis_update": null,
-                  "next_state": "GATE_S1",
+                  "next_state": "S1",
                   "tool_invocations": []
                 },
-                "session_id": "wf-Agent1_Orchestrator_S1-20261214163744",
+                "session_id": "wf-Agent1_Orchestrator_S1-20261214180922",
                 "status": "completed",
                 "statusCode": 200
               }
@@ -639,25 +645,28 @@
             "0": [
               {
                 "body": {
-                  "detail": {
-                    "error_code": "CONSENT_ALREADY_EXISTS",
-                    "message": "Consent artefact ID already registered."
-                  }
+                  "case_id": "SAVITHA_01",
+                  "consent_artefact_id": "aa_SAVITHA_01_wf-Agent1_Orchestrator_S1-20261214180922",
+                  "expires_at_ist": "2026-12-31T23:59:59+05:30",
+                  "fetch_type": "ONETIME",
+                  "purpose_code": "103",
+                  "status": "ACTIVE",
+                  "verified": true
                 },
                 "headers": {
-                  "Content-Length": "102",
+                  "Content-Length": "226",
                   "Content-Type": "application/json",
-                  "Date": "Mon, 14 Dec 2026 16:37:56 GMT",
+                  "Date": "Mon, 14 Dec 2026 18:09:31 GMT",
                   "Server": "railway-hikari",
-                  "X-Hikari-Trace": "jfk1.pqzh",
+                  "X-Hikari-Trace": "jfk1.aghq",
                   "X-Railway-Edge": "jfk1",
-                  "X-Railway-Request-Id": "p5FGbE7-T0ChGxA0O8poTA"
+                  "X-Railway-Request-Id": "GqDcQkwbQaWKtYNnBT7zVQ"
                 },
-                "statusCode": 409
+                "statusCode": 200
               }
             ]
           },
-          "duration_ms": 107
+          "duration_ms": 161
         }
       ],
       "Trigger": [
@@ -689,7 +698,7 @@
               }
             ]
           },
-          "duration_ms": 51
+          "duration_ms": 54
         }
       ]
     }
