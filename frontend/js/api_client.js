@@ -182,6 +182,34 @@
       });
     },
 
+    auditDocumentUpload: async function (formData) {
+      let response;
+      try {
+        response = await fetch(`${apiBase()}/api/v1/tools/doc-audit`, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        });
+      } catch (networkErr) {
+        throw new ApiError(
+          503,
+          "SERVICE_UNAVAILABLE",
+          `Backend unreachable: ${networkErr.message || "network error"}`,
+          null
+        );
+      }
+
+      const contentType = response.headers.get("content-type") || "";
+      const body = contentType.includes("application/json")
+        ? await response.json().catch(function () { return null; })
+        : await response.text();
+
+      if (!response.ok) {
+        throw parseErrorDetail(response.status, body);
+      }
+      return body;
+    },
+
     verifyPolicy: function (payload) {
       return requestJson("/api/v1/tools/b/policy/verify", {
         method: "POST",

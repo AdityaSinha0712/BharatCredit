@@ -740,10 +740,82 @@
     }
   }
 
+  async function renderDocAuditVerdict(verdict) {
+    const barEl = document.getElementById("ocr-confidence-bar");
+    const labelEl = document.getElementById("ocr-confidence-label");
+    const badgeEl = document.getElementById("gstin-status-badge");
+    const bubbleEl = document.getElementById("retake-coach-bubble");
+
+    BC.setState({
+      latest_doc_audit: verdict,
+      vendor_gstin_verified: Boolean(verdict.gstin_validation && verdict.gstin_validation.is_valid),
+      ocr_audit_passed: verdict.status === "PASS",
+    });
+
+    const confNum = Number(verdict.ocr_confidence || 0);
+    const pct = Math.round(confNum * 100);
+    if (barEl) {
+      barEl.style.width = `${pct}%`;
+      barEl.style.background = verdict.status === "PASS" ? "#0B5D4B" : "#B42318";
+    }
+    if (labelEl) {
+      labelEl.textContent = `${confNum.toFixed(2)} (Threshold ≥ 0.75)`;
+    }
+
+    if (badgeEl) {
+      if (verdict.status === "PASS") {
+        badgeEl.className = "badge badge-primary mono";
+        const gstinStr = verdict.gstin_validation && verdict.gstin_validation.gstin
+          ? `GSTIN ${verdict.gstin_validation.gstin}`
+          : "LEDGER VERIFIED";
+        badgeEl.textContent = `PASS · ${gstinStr}`;
+      } else {
+        badgeEl.className = "badge badge-danger mono";
+        const firstDefect =
+          (verdict.gstin_validation && !verdict.gstin_validation.is_valid && verdict.gstin_validation.error_code) ||
+          (Array.isArray(verdict.defect_codes) && verdict.defect_codes[0]) ||
+          "AUDIT_FAIL";
+        badgeEl.textContent = `FAIL · ${firstDefect}`;
+      }
+    }
+
+    if (bubbleEl) {
+      const esc = BC.escapeHtml;
+      if (verdict.status === "PASS") {
+        bubbleEl.className = "callout callout-primary";
+        const gstinLabel =
+          verdict.gstin_validation && verdict.gstin_validation.gstin
+            ? `15-ಅಕ್ಷರಗಳ GSTIN (${esc(verdict.gstin_validation.gstin)}) ಮಾನ್ಯವಾಗಿದೆ.`
+            : "ದಾಖಲೆಯ ಗುಣಮಟ್ಟ ಮತ್ತು ಬೆಳಕು ಸ್ಪಷ್ಟವಾಗಿದೆ.";
+        const varianceLabel =
+          verdict.upi_variance_pct !== null && verdict.upi_variance_pct !== undefined
+            ? `, UPI variance ${esc(verdict.upi_variance_pct)}%`
+            : "";
+        bubbleEl.innerHTML =
+          `<div class="kn">ದಾಖಲೆ ಪರಿಶೀಲನೆ ಯಶಸ್ವಿಯಾಗಿದೆ (PASS). OCR ${esc(pct)}%, ${gstinLabel}</div>` +
+          `<div class="card-subtitle" style="margin-top:4px;">Deterministic Python PASS: OCR ${esc(pct)}%${varianceLabel}.</div>`;
+        updateStepper(4);
+      } else {
+        bubbleEl.className = "callout callout-danger";
+        bubbleEl.innerHTML =
+          `<div class="kn">${esc(verdict.kannada_retake_instruction || "")}</div>` +
+          `<div class="card-subtitle" style="margin-top:4px;">Deterministic Python FAIL (OCR ${esc(pct)}%): ${esc((verdict.defect_codes || []).join(", "))}</div>`;
+        BC.voice.runTts({
+          caseId: BC.state.case_id,
+          voiceMode: BC.state.voice_mode,
+          textKn: verdict.kannada_retake_instruction,
+          clipId: "turn_02_retake_kn",
+        });
+      }
+    }
+
+    if (BC.state.consent_status === "ACTIVE" && BC.tab2) {
+      await BC.tab2.syncBranchDossier();
+    }
+  }
+
   async function runDocAudit(payload, previewSrc) {
     const imgEl = document.getElementById("doc-preview-img");
-    const barEl = document.getElementById("ocr-confidence-bar");
-    const badgeEl = document.getElementById("gstin-status-badge");
     const bubbleEl = document.getElementById("retake-coach-bubble");
 
     if (imgEl && previewSrc) {
@@ -754,56 +826,34 @@
       const verdict = await BC.api.auditDocument(
         Object.assign({ case_id: BC.state.case_id }, payload)
       );
-      BC.setState({
-        latest_doc_audit: verdict,
-        vendor_gstin_verified: Boolean(verdict.gstin_validation && verdict.gstin_validation.is_valid),
-        ocr_audit_passed: verdict.status === "PASS",
-      });
-
-      const pct = Math.round(Number(verdict.ocr_confidence) * 100);
-      if (barEl) {
-        barEl.style.width = `${pct}%`;
-        barEl.style.background = verdict.status === "PASS" ? "#0B5D4B" : "#B42318";
-      }
-
-      if (badgeEl) {
-        if (verdict.status === "PASS") {
-          badgeEl.className = "badge badge-primary mono";
-          badgeEl.textContent = `PASS · GSTIN ${verdict.gstin_validation.gstin}`;
-        } else {
-          badgeEl.className = "badge badge-danger mono";
-          badgeEl.textContent = `FAIL · ${verdict.gstin_validation.error_code || verdict.defect_codes.join(",")}`;
-        }
-      }
-
-      if (bubbleEl) {
-        const esc = BC.escapeHtml;
-        if (verdict.status === "PASS") {
-          bubbleEl.className = "callout callout-primary";
-          bubbleEl.innerHTML =
-            `<div class="kn">ದಾಖಲೆ ಪರಿಶೀಲನೆ ಯಶಸ್ವಿಯಾಗಿದೆ (PASS). OCR ${esc(pct)}%, 15-ಅಕ್ಷರಗಳ GSTIN (${esc(verdict.gstin_validation.gstin)}) ಮಾನ್ಯವಾಗಿದೆ.</div>` +
-            `<div class="card-subtitle" style="margin-top:4px;">Deterministic Python PASS: OCR ${esc(pct)}%, UPI variance ${esc(verdict.upi_variance_pct)}%.</div>`;
-          updateStepper(4);
-        } else {
-          bubbleEl.className = "callout callout-danger";
-          bubbleEl.innerHTML =
-            `<div class="kn">${esc(verdict.kannada_retake_instruction || "")}</div>` +
-            `<div class="card-subtitle" style="margin-top:4px;">Deterministic Python FAIL (OCR ${esc(pct)}%): ${esc(verdict.defect_codes.join(", "))}</div>`;
-          BC.voice.runTts({
-            caseId: BC.state.case_id,
-            voiceMode: BC.state.voice_mode,
-            textKn: verdict.kannada_retake_instruction,
-            clipId: "turn_02_retake_kn",
-          });
-        }
-      }
-
-      if (BC.state.consent_status === "ACTIVE" && BC.tab2) {
-        await BC.tab2.syncBranchDossier();
-      }
+      await renderDocAuditVerdict(verdict);
     } catch (err) {
       BC.api.renderErrorBanner(bubbleEl, err, function () {
         runDocAudit(payload, previewSrc);
+      });
+    }
+  }
+
+  async function runDocAuditUpload(file, previewSrc) {
+    const imgEl = document.getElementById("doc-preview-img");
+    const bubbleEl = document.getElementById("retake-coach-bubble");
+    const docTypeSel = document.getElementById("doc-type-select");
+
+    if (imgEl && previewSrc) {
+      imgEl.src = previewSrc;
+    }
+
+    const formData = new FormData();
+    formData.append("case_id", BC.state.case_id);
+    formData.append("document_type", docTypeSel ? docTypeSel.value : "naap_ledger");
+    formData.append("file", file, file.name || "uploaded_document.png");
+
+    try {
+      const verdict = await BC.api.auditDocumentUpload(formData);
+      await renderDocAuditVerdict(verdict);
+    } catch (err) {
+      BC.api.renderErrorBanner(bubbleEl, err, function () {
+        runDocAuditUpload(file, previewSrc);
       });
     }
   }
@@ -1157,24 +1207,7 @@
           return;
         }
         const previewUrl = URL.createObjectURL(file);
-        const manualGstin = (
-          global.prompt("Optional: Enter vendor GSTIN from uploaded quote (leave blank for fixture audit):", "") || ""
-        )
-          .trim()
-          .toUpperCase();
-        if (manualGstin) {
-          runDocAudit(
-            {
-              ocr_confidence: 0.9,
-              extracted_gstin: manualGstin,
-              extracted_cash_total_inr: 488000,
-              cropped_date_column: false,
-            },
-            previewUrl
-          );
-        } else {
-          runDocAudit({ fixture_id: "CLEAN_RETAKE_SAVITHA" }, previewUrl);
-        }
+        runDocAuditUpload(file, previewUrl);
       });
     }
 

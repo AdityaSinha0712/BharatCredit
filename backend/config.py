@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     LYZR_WEBHOOK_SECRET: str = ""
     BHARATCREDIT_CORE_URL: str = ""
     BHARATCREDIT_API_KEY: str = ""
+    GEMINI_API_KEY: str = ""
+    GEMINI_VISION_MODEL: str = "gemini-2.5-flash"
     BHASHINI_USER_ID: str = ""
     BHASHINI_API_KEY: str = ""
     BHASHINI_ULCA_URL: str = ""

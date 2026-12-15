@@ -233,6 +233,10 @@
             </div>
 
             <div class="row">
+              <select id="doc-type-select" class="select-input" aria-label="Uploaded document type">
+                <option value="naap_ledger" selected>Naap Ledger (Cash/Measurement)</option>
+                <option value="vendor_quotation">Vendor Machinery Quotation (GSTIN Required)</option>
+              </select>
               <input id="doc-upload-input" class="text-input" type="file" accept="image/*" aria-label="Upload naap ledger or quotation image" />
               <button id="btn-load-cropped-fixture" class="btn btn-warning" type="button" data-fixture="/assets/test_docs/cropped_naap_14digit_gstin.png">
                 Load Cropped Ledger + 14-Digit GSTIN
@@ -256,7 +260,7 @@
                 <div>
                   <div class="row-between" style="margin-bottom: 6px;">
                     <span class="kpi-label">OCR Confidence</span>
-                    <span class="mono" style="font-size: 12px;">0.94 (Threshold ≥ 0.75)</span>
+                    <span id="ocr-confidence-label" class="mono" style="font-size: 12px;">0.94 (Threshold ≥ 0.75)</span>
                   </div>
                   <div class="progress-track">
                     <div id="ocr-confidence-bar" class="progress-fill" style="width: 94%;"></div>

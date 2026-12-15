@@ -5,11 +5,14 @@ from pathlib import Path
 from typing import Literal
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi import APIRouter, Depends, HTTPException, Request
+import httpx
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from backend.config import Settings, get_settings
 from backend.schemas.consent import ConsentVerifyRequest
 from backend.schemas.rebit_deposit import ReBITAccount, ReBITDepositPayload
+from backend.services.doc_image_audit import audit_uploaded_document_image
 from backend.services.gstin_validator import (
     DocumentAuditInput,
     DocumentAuditVerdict,
@@ -405,11 +408,94 @@ def mock_cbs_gateway(
     )
 
 
+def get_doc_audit_settings() -> Settings:
+    return get_settings()
+
+
+def get_doc_audit_gemini_transport() -> httpx.BaseTransport | None:
+    return None
+
+
 @doc_audit_router.post("/doc-audit", response_model=DocumentAuditVerdict)
-def document_audit_endpoint(
-    payload: DocumentAuditInput,
+async def document_audit_endpoint(
+    request: Request,
     store: StateStore = Depends(get_state_store),
+    settings: Settings = Depends(get_doc_audit_settings),
+    gemini_transport: httpx.BaseTransport | None = Depends(
+        get_doc_audit_gemini_transport
+    ),
 ) -> DocumentAuditVerdict:
+    content_type = request.headers.get("content-type", "").lower()
+
+    if "multipart/form-data" in content_type:
+        form = await request.form()
+        case_id = str(form.get("case_id") or "").strip()
+        if not case_id:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "error_code": "MISSING_CASE_ID",
+                    "message": "case_id form field is required.",
+                },
+            )
+        discard_if_revoked(case_id=case_id, session_id=None, store=store)
+
+        upload = form.get("file")
+        if upload is None or not hasattr(upload, "read"):
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "error_code": "MISSING_IMAGE_FILE",
+                    "message": "Multipart image field 'file' is required.",
+                },
+            )
+        image_bytes = await upload.read()
+        document_type = str(form.get("document_type") or "naap_ledger").strip()
+        raw_ref = form.get("reference_cash_or_upi_inr")
+        try:
+            ref_amount = float(raw_ref) if raw_ref is not None else 488000.0
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={
+                    "error_code": "INVALID_REFERENCE_AMOUNT",
+                    "message": "reference_cash_or_upi_inr must be numeric.",
+                },
+            ) from exc
+
+        verdict = audit_uploaded_document_image(
+            case_id=case_id,
+            image_bytes=image_bytes,
+            filename=getattr(upload, "filename", None),
+            content_type=getattr(upload, "content_type", None),
+            document_type=document_type,
+            reference_cash_or_upi_inr=ref_amount,
+            settings=settings,
+            gemini_transport=gemini_transport,
+        )
+        store.ocr_image_store[case_id] = {
+            "fixture_id": None,
+            "document_type": document_type,
+            "status": verdict.status,
+            "ocr_confidence": verdict.ocr_confidence,
+            "timestamp_ist": now_ist().isoformat(),
+        }
+        return verdict
+
+    try:
+        raw_json = await request.json()
+        payload = DocumentAuditInput.model_validate(raw_json)
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=exc.errors()) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error_code": "INVALID_JSON_PAYLOAD",
+                "message": "Invalid JSON body for /api/v1/tools/doc-audit.",
+            },
+        ) from exc
+
     discard_if_revoked(case_id=payload.case_id, session_id=None, store=store)
     verdict = audit_document_evidence(payload)
     store.ocr_image_store[payload.case_id] = {
